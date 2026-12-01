@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nauči Dizajn: nađi prvog web dizajn klijenta za 90 dana</title>
+<meta name="description" content="Zajednica za web dizajn uz AI. Nauči da praviš sajtove, nađeš klijente i naplatiš. $99 mesečno, otkaži kad hoćeš.">
+<meta name="theme-color" content="#232421">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nauči Dizajn: nađi prvog web dizajn klijenta za 90 dana">
+<meta property="og:description" content="Zajednica za web dizajn uz AI. Nauči da praviš sajtove, nađeš klijente i naplatiš.">
+<meta property="og:image" content="https://www.naucidizajn.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/RaptorText-Medium.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="styles.css?v=48">
+<!-- ND-TRACKING:HEAD -->
+<script type="text/javascript">!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.agent='plwebflow';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '415729519579969');fbq('track', 'PageView');</script>
+<script defer src="https://app.optibase.io/script.js" public-api-key="cm52sjkvq003vnru4cozo1zex"></script>
+<script>
+  //Values will be hashed automatically by the pixel using SHA-256
+  fbq('init', '415729519579969', {
+    em: 'email@email.com',
+    fn: 'first_name',    
+    ln: 'last_name'
+  });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "b3n6683dn6");
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                            })(window,document,'script','dataLayer','GTM-WP745VW');
+</script>
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+   n.queue=[];t=b.createElement(e);t.async=!0;
+   t.src=v;s=b.getElementsByTagName(e)[0];
+   s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1165483327696186');
+  fbq('track', 'PageView');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none"
+       src="https://www.facebook.com/tr?id=1165483327696186&ev=PageView&noscript=1"/>
+</noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P2HN5BF7YY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-P2HN5BF7YY");
+
+  // Function to send custom events to GA
+  function sendCustomEventToGA(event_category, eventAction) {
+    gtag("event", eventAction, { event_category });
+  }
+
+  // Function to track form appearance in the viewport
+  function trackFormAppearance(formId) {
+    sendCustomEventToGA("Form Appearance", "dg-form-view_" + formId);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // Tracking link clicks
+    const aTags = document.querySelectorAll("a");
+    aTags.forEach((aTag) => {
+      aTag.addEventListener("click", function () {
+        const linkText = aTag.getAttribute("href") || "#";
+        sendCustomEventToGA("Link Click", "dg-click_" + linkText);
+      });
+    });
+
+    // Tracking form submissions
+    const forms = document.querySelectorAll("form");
+    forms.forEach((form) => {
+      form.addEventListener("submit", function () {
+        const formId = form.id || "Form";
+        sendCustomEventToGA("Form Submission", "dg-submit_" + formId);
+      });
+    });
+
+    // Intersection Observer to track form appearance
+    const formObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const formId = entry.target.id || "Form";
+          trackFormAppearance(formId);
+          // Stop observing once the form appears to avoid multiple triggers
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    const formsToObserve = document.querySelectorAll("form");
+    formsToObserve.forEach((form) => {
+      formObserver.observe(form);
+    });
+  });
+</script>
+<script>
+  (function(h,o,t,j,a,r){
+    h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+    h._hjSettings={hjid:5252096,hjsv:6};
+    a=o.getElementsByTagName('head')[0];
+    r=o.createElement('script');r.async=1;
+    r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+    a.appendChild(r);
+  })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+<script>!(function(p,i,x,f,l,o,w){p["PixelFlowObject"]=f;p[f]=p[f]||function(){(p[f].q=p[f].q||[]).push(arguments);};p[f].l=1*new Date();o=i.createElement(x);w=i.getElementsByTagName(x)[0];o.src=l;o.async=1;p[f].apiKey="1a3744920b8e8aacf034cf727b37716ede217bf1e922979fe2fefdb09254f78b";p[f].siteId="6114c0249ef45bc2232a4788";p[f].apiEndpoint="https://api.pixelflow.so/event";w.parentNode.insertBefore(o,w);})(window,document,"script","pixelFlow","https://slrgkgulru.pixelflow.so/pfm.js");</script>
+<script>
+var head = document.head;
+var script = document.createElement('script');
+script.type = 'text/javascript';
+script.src = "https://t.naucidizajn.com/v1/lst/universal-script?ph=78b14713443328c83fb71fa6b0ba96fc551bbe94931f9882fbbe79eb1a23b2ac&tag=!clicked&ref_url=" + encodeURI(document.URL);
+head.appendChild(script);
+</script>
+<script nonce="74bb202a800bc58c408b72eaa8d0862e">  
+  !function(m,a,i,t,r,e){if(m.RH)return;r=m.RH={},r.uuid=t,r.loaded=0,r.base_url=i,r.queue=[],m.rht=function(){r.queue.push(arguments)};e=a.getElementsByTagName('script')[0],c=a.createElement('script');c.async=!0,c.src='https://d7zve4d3u0dfm.cloudfront.net/'+'production'+'/'+t+'.js',e.parentNode.insertBefore(c,e)}(window,document,'https://app.referralhero.com','RH10b2774a30');
+
+</script>
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+  ttq.load('D6717RJC77U3SSVRPKBG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<script type="text/javascript" src="https://app.iclosed.io/assets/widget.js" data-cta-widget="fVlka4riywwo" async></script>
+<!-- /ND-TRACKING:HEAD -->
+</head>
+<body>
+<!-- ND-TRACKING:BODY -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WP745VW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- /ND-TRACKING:BODY -->
+
+
+<!-- ========== NAV ========== -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top"><img src="assets/nd-logo.svg" alt="Nauči Dizajn"></a>
+    <ul>
+      <li><a href="#kako-radi">Kako radi</a></li>
+      <li><a href="#pobede">Pobede</a></li>
+      <li><a href="#cena">Cena</a></li>
+      <li><a href="#pitanja">Pitanja</a></li>
+    </ul>
+    <a class="btn btn-sm" href="https://www.skool.com/nauci-dizajn/about">Uđi u zajednicu</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ========== 1. HERO ========== -->
+<section class="hero dark">
+  <div class="wrap">
+    <div class="social" data-fade><img src="assets/avatars.png" alt="" width="46" height="22"><span>200+ članova zajednice</span></div>
+    <h1 data-split>Nađi prvog web dizajn klijenta za <em>90&nbsp;dana</em></h1>
+    <p class="lead" data-fade>Učiš da praviš brutalne sajtove uz AI, vežbaš prodaju sa mnom i dobijaš pristup poslovima koje ti ja dovodim. Sve na jednom mestu.</p>
+    <div class="cta-row" data-fade>
+      <a class="btn" href="https://www.skool.com/nauci-dizajn/about">Želim prvog klijenta <span class="arr">→</span></a>
+      <p class="micro">Ako ne nađeš klijenta za 90 dana, vraćam ti sav novac.</p>
+    </div>
+    <div class="vsl has-video" id="vsl">
+      <iframe src="https://app.vidzflow.com/v/Tmb7LUQHRi?dq=576&amp;ap=false&amp;muted=false&amp;loop=false&amp;ctp=true&amp;bv=false&amp;piv=false&amp;playsinline=false&amp;bc=%23d7fd4e&amp;controls=play-large%2Cplay%2Cprogress%2Ccurrent-time%2Cmute%2Cvolume%2Csettings%2Cfullscreen" title="Pogledaj kako izgleda edukacija" frameborder="0" scrolling="no" allow="fullscreen" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. CASE STUDIES ========== -->
+<!-- SAKRIVENO do stizanja slika: izbriši atribut hidden da se sekcija vrati -->
+<section class="cases dark" hidden>
+  <div class="wrap">
+    <div class="head-row">
+      <h2 data-reveal>Krenuli su od nule.<br><em>Evo gde su sad.</em></h2>
+      
+    </div>
+    <div class="case-track" id="caseTrack">
+      <article class="case" data-stagger>
+        <div class="portrait g1"><span class="ph">Foto</span><span class="initial">D</span>
+          <div class="result">1.800&nbsp;€<small>od web dizajna</small></div></div>
+        <h3>Dragana</h3>
+      </article>
+      <article class="case" data-stagger>
+        <div class="portrait g2"><span class="ph">Foto</span><span class="initial">A</span>
+          <div class="result">$5.000<small>od web dizajna</small></div></div>
+        <h3>Antonio</h3>
+      </article>
+      <article class="case" data-stagger>
+        <div class="portrait g3"><span class="ph">Foto</span><span class="initial">J</span>
+          <div class="result">3.000+ €<small>5+ klijenata</small></div></div>
+        <h3>Jovan</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. PROBLEM ========== -->
+<section class="light problem">
+  <div class="wrap">
+    <div class="section-head center"><h2 data-reveal>Zvuči <em>poznato?</em></h2><p class="lead" data-reveal>Ovo nam ljudi najčešće pišu pre nego što uđu u zajednicu.</p></div>
+    <div class="fears">
+      <div class="fear" data-stagger>
+        <div class="fear-top"><span class="disc c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span></div>
+        <p>„Ima li uopšte smisla da učim ovo kad AI sve radi?“</p>
+      </div>
+      <div class="fear" data-stagger>
+        <div class="fear-top"><span class="disc c-brown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></div>
+        <p>„Gledam tutorijale mesecima, a nemam nijednog klijenta.“</p>
+      </div>
+      <div class="fear" data-stagger>
+        <div class="fear-top"><span class="disc c-olive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span></div>
+        <p>„Ne znam gde da nađem klijente, a kamoli kako da im se javim.“</p>
+      </div>
+      <div class="fear" data-stagger>
+        <div class="fear-top"><span class="disc c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 011-1h7.7l8.3 8.3-8.5 8.5z"/><circle cx="8" cy="8" r="1.4"/></svg></span></div>
+        <p>„Neprijatno mi je da kažem cenu. Šta ako kažu da je skupo?“</p>
+      </div>
+      <div class="fear" data-stagger>
+        <div class="fear-top"><span class="disc c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span></div>
+        <p>„Radim ceo dan. Nemam vremena za još jedan kurs od 100 sati.“</p>
+      </div>
+      <div class="fear" data-stagger>
+        <div class="fear-top"><span class="disc c-brown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 114.2 1.8c-.9.7-1.8 1.2-1.8 2.4"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></span></div>
+        <p>„Šta ako se ne snađem i odustanem, kao i sa svim ostalim?“</p>
+      </div>
+    </div>
+    <p class="problem-close">Nisi ti problem. Fali ti <span class="hl">sistem</span>, neko ko te vodi i prvi klijent koji ti dokaže da može.</p>
+  </div>
+</section>
+
+<!-- ========== 4. AI REFRAME ========== -->
+<section class="dark">
+  <div class="wrap cmp-grid">
+    <div class="cmp-intro">
+      <h2 data-reveal>AI ti ne uzima posao. On je <em>najbolja stvar</em> koja se desila dizajnerima.</h2>
+      <p class="lead" data-reveal style="margin-top:24px">Klijenta ne zanima čime praviš sajt, zanima ga samo rezultat. A ti taj rezultat možeš da napraviš brže i samostalnije nego ikad.</p>
+    </div>
+    <div class="cmp" data-reveal>
+      <div class="cmp-head">
+        <div></div>
+        <div class="cmp-col old">Dizajner bez AI</div>
+        <div class="cmp-col new">Dizajner sa AI</div>
+      </div>
+        <div class="cmp-row" data-cmp>
+          <div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Vreme izrade sajta</span></div>
+          <div class="cmp-cell old"><i class="mk no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>3–4 nedelje</span></div>
+          <div class="cmp-cell new"><i class="mk ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>1–2 dana</span></div>
+        </div>
+        <div class="cmp-row" data-cmp>
+          <div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg><span>Programiranje sajta</span></div>
+          <div class="cmp-cell old"><i class="mk no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Ne može bez programera</span></div>
+          <div class="cmp-cell new"><i class="mk ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Sajt radi i bez koda</span></div>
+        </div>
+        <div class="cmp-row" data-cmp>
+          <div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20l1-4.5L16 4.5a2 2 0 012.8 0l.7.7a2 2 0 010 2.8L8.5 19z"/><path d="M14 7l3 3"/></svg><span>Pisanje copyja</span></div>
+          <div class="cmp-cell old"><i class="mk no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Čeka tekst od klijenta</span></div>
+          <div class="cmp-cell new"><i class="mk ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Piše copy uz AI</span></div>
+        </div>
+        <div class="cmp-row" data-cmp>
+          <div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4.5 3.5"/></svg><span>Slike i asseti</span></div>
+          <div class="cmp-cell old"><i class="mk no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Kupuje ili čeka fotografa</span></div>
+          <div class="cmp-cell new"><i class="mk ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Generiše ih sam</span></div>
+        </div>
+        <div class="cmp-row" data-cmp>
+          <div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12a8 8 0 11-2.3-5.6M20 4.5v4h-4"/></svg><span>Izmene za klijenta</span></div>
+          <div class="cmp-cell old tbd"><i class="mk no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Danima</span></div>
+          <div class="cmp-cell new tbd"><i class="mk ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Za par minuta</span></div>
+        </div>
+        <div class="cmp-row" data-cmp>
+          <div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Traženje klijenata</span></div>
+          <div class="cmp-cell old"><i class="mk no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Ručno, poruku po poruku</span></div>
+          <div class="cmp-cell new"><i class="mk ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Automatski, dok spava</span></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5. KAKO RADI ========== -->
+<section class="light" id="kako-radi">
+  <div class="wrap">
+    <div class="section-head center"><h2 data-reveal>Tri koraka od nule do <em>prvog klijenta</em></h2></div>
+    <div class="branch-wrap"><span class="branch-dot" aria-hidden="true"></span>
+    <svg class="branch-svg" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+      <path class="branch" d="M600 10 V60 Q600 80 580 80 H220 Q200 80 200 100 V140" fill="none" stroke="#232421" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <path class="branch" d="M600 10 V140" fill="none" stroke="#232421" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <path class="branch" d="M600 10 V60 Q600 80 620 80 H980 Q1000 80 1000 100 V140" fill="none" stroke="#232421" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg></div>
+    <div class="steps">
+      <div class="step" data-stagger>
+        <div class="visual"><span class="num">01</span>
+          <div class="mini-browser"><div class="bar"><i></i><i></i><i></i></div><div class="hero-b"></div><div class="lines"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="body"><h3>Napravi</h3><p>Kroz 10 zadataka učiš da praviš brutalne sajtove uz AI. Svaki rad pregledamo mentor i ja.</p></div>
+      </div>
+      <div class="step" data-stagger>
+        <div class="visual"><span class="num">02</span>
+          <div class="mini-dm"><div>Ćao! Video sam da nemate sajt…</div><div>Zanima nas, koliko košta?</div></div>
+        </div>
+        <div class="body"><h3>Nađi</h3><p>Učiš gde su klijenti i kako da im se javiš. Plus poslovi iz mojih reklama i NEO od 3. meseca.</p></div>
+      </div>
+      <div class="step" data-stagger>
+        <div class="visual"><span class="num">03</span>
+          <div class="mini-pay"><small>Uplata primljena</small><b>+ 450&nbsp;€</b></div>
+        </div>
+        <div class="body"><h3>Prodaj</h3><p>Kroz edukaciju i vežbanje prodaje sa mnom dolaziš do toga da prodaješ sa punim samopouzdanjem.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. BRIEFOVI ========== -->
+<section class="dark">
+  <div class="wrap briefs-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--fluo)">Sistem korak po korak</span>
+      <h2 data-reveal style="margin-top:16px">10 zadataka. 10 veština koje možeš da <em>naplatiš.</em></h2>
+      <p class="lead" data-reveal style="margin-top:24px">Tri meseca, 10 zadataka: prvo praviš sajtove, onda nalaziš i osvajaš klijenta, a na kraju imaš portfolio koji prodaje. Svaki zadatak je veština koju možeš da naplatiš.</p>
+      <a class="btn" href="https://www.skool.com/nauci-dizajn/about" style="margin-top:36px">Uči po našem sistemu <span class="arr">→</span></a>
+    </div>
+    <div class="brief-wrap" id="briefPanel">
+    <div class="brief-panel bp-3">
+      <div class="brief-col" data-speed="-40">
+        <div class="brief"><span class="bn">ZADATAK 01</span><h4>Moj prvi sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 04</span><h4>Zameni postojeći sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 07</span><h4>Tvoj prvi klijent</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 10</span><h4>Portfolio koji prodaje</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 03</span><h4>Landing page koji prodaje</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 06</span><h4>Predstavi i prodaj svoj sajt</h4></div>
+      </div>
+      <div class="brief-col" data-speed="50">
+        <div class="brief"><span class="bn">ZADATAK 02</span><h4>Redizajn stvarnog biznisa</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 05</span><h4>Pronađi klijenta i snimi Loom</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 08</span><h4>E-commerce sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 01</span><h4>Moj prvi sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 04</span><h4>Zameni postojeći sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 09</span><h4>Pokreni Google Ads kampanju</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 10</span><h4>Portfolio koji prodaje</h4></div>
+      </div>
+      <div class="brief-col" data-speed="-20">
+        <div class="brief"><span class="bn">ZADATAK 03</span><h4>Landing page koji prodaje</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 06</span><h4>Predstavi i prodaj svoj sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 09</span><h4>Pokreni Google Ads kampanju</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 02</span><h4>Redizajn stvarnog biznisa</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 05</span><h4>Pronađi klijenta i snimi Loom</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 08</span><h4>E-commerce sajt</h4></div>
+      </div>
+    </div>
+    <div class="brief-panel bp-2" aria-hidden="true">
+      <div class="brief-col" data-speed="-40">
+        <div class="brief"><span class="bn">ZADATAK 01</span><h4>Moj prvi sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 03</span><h4>Landing page koji prodaje</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 05</span><h4>Pronađi klijenta i snimi Loom</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 07</span><h4>Tvoj prvi klijent</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 09</span><h4>Pokreni Google Ads kampanju</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 01</span><h4>Moj prvi sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 03</span><h4>Landing page koji prodaje</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 05</span><h4>Pronađi klijenta i snimi Loom</h4></div>
+      </div>
+      <div class="brief-col" data-speed="50">
+        <div class="brief"><span class="bn">ZADATAK 02</span><h4>Redizajn stvarnog biznisa</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 04</span><h4>Zameni postojeći sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 06</span><h4>Predstavi i prodaj svoj sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 08</span><h4>E-commerce sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 10</span><h4>Portfolio koji prodaje</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 02</span><h4>Redizajn stvarnog biznisa</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 04</span><h4>Zameni postojeći sajt</h4></div>
+        <div class="brief"><span class="bn">ZADATAK 06</span><h4>Predstavi i prodaj svoj sajt</h4></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7. POSLOVI ========== -->
+<section class="light">
+  <div class="wrap">
+    <div class="section-head center"><h2 data-reveal>Ja plaćam reklame. Ti dobijaš <em>šansu za posao.</em></h2><p class="lead" data-reveal>Puštam reklame svojim parama, a poslovi stižu pravo u zajednicu. Evo kako to izgleda.</p></div>
+    <div class="jobsteps">
+      <div class="jstep" data-stagger>
+        <div class="visual fluo"><div class="mini-promo">
+            <div class="pr-head"><i></i><div><b>Nikola · AI Web Designer</b><small>Sponzorisano</small></div></div>
+            <div class="pr-img">Treba ti sajt?</div>
+            <div class="pr-cta">Saznaj više</div>
+          </div>
+        </div>
+        <div class="body"><h3>Puštam reklame</h3><p>Svojim parama puštam reklame i dovodim vlasnike biznisa kojima treba sajt.</p></div>
+      </div>
+      <div class="jstep" data-stagger>
+        <div class="visual fluo"><div class="mini-form">
+            <label>Delatnost<span>Stomatološka ordinacija</span></label>
+            <div class="mf-row"><label>Budžet<span>500&nbsp;€</span></label><label>Rok<span>7 dana</span></label></div>
+            <div class="mf-btn">Pošalji upit</div>
+          </div>
+        </div>
+        <div class="body"><h3>Klijent kaže šta mu treba</h3><p>Klijent popuni kratak upitnik: kakav sajt mu treba, budžet i rok.</p></div>
+      </div>
+      <div class="jstep" data-stagger>
+        <div class="visual fluo"><div class="mini-job">
+            <div class="mj-top"><span>Poslovi · Zajednica</span><span class="new">Novo</span></div>
+            <b>Sajt za ordinaciju</b><span class="mj-meta">500&nbsp;€ · rok 7 dana</span>
+            <div class="mj-subs"><div class="avatars"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>12 rešenja</div>
+            <div class="mj-btn">Pošalji rešenje →</div>
+          </div>
+        </div>
+        <div class="body"><h3>Posao stiže u zajednicu</h3><p>Pošalješ svoje rešenje, klijent bira koje mu se najviše sviđa, a ti naplaćuješ.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. NEO ========== -->
+<section class="dark">
+  <div class="wrap">
+    <div class="neo-grid">
+      <div>
+        <span class="neo-badge eyebrow"><span class="dot"></span>Od 3. meseca</span>
+        <h2 data-reveal style="margin-top:16px">Upoznaj NEA. AI agenta koji traži klijente <em>dok ti spavaš.</em></h2>
+        <p class="lead tbd" data-reveal style="margin-top:24px">Najteži deo frilensa nije dizajn, nego javljanje nepoznatim ljudima. NEO to radi umesto tebe: pronalazi potencijalne klijente i šalje im poruke, a ti uskačeš kad neko odgovori.</p>
+      </div>
+      <div class="neo-console tbd" data-reveal>
+        <div class="hdr"><b class="neo-name"><img class="neo-bot" src="assets/neo-bot.png" alt="NEO bot" width="32" height="32">NEO</b><span>● radi</span></div>
+        <div class="neo-row" data-neo><span class="ic">01</span><div class="t"><b>Pekara Zrno</b><small>Nema sajt · 4,8★ na Google-u</small></div><span class="st">Poruka poslata</span></div>
+        <div class="neo-row" data-neo><span class="ic">02</span><div class="t"><b>Studio Forma</b><small>Sajt iz 2016. · spor na mobilnom</small></div><span class="st">Poruka poslata</span></div>
+        <div class="neo-row" data-neo><span class="ic">03</span><div class="t"><b>Dr Marić, ordinacija</b><small>Samo Instagram profil</small></div><span class="st ok">Odgovorio ✓</span></div>
+        <div class="neo-row" data-neo><span class="ic">04</span><div class="t"><b>Kafe Leto</b><small>Nema online meni</small></div><span class="st">U redu čekanja</span></div>
+        <div class="neo-foot"><span>Danas: <b>38 poruka</b></span><span>Odgovori: <b>5</b></span></div>
+      </div>
+    </div>
+    <div class="neo-shots">
+      <figure class="neo-shot" data-stagger><img src="assets/neo-1.png" alt="Nenad Vilček u zajednici: Neo radi! Dobio sam dva odgovora na mail koji je NEO sastavio."></figure>
+      <figure class="neo-shot" data-stagger><img src="assets/neo-2.png" alt="Petar Ivanović u zajednici: Prvi NEO klijent, privatni vrtić, 565&nbsp;€."></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9. FEATURES ========== -->
+<section class="light" id="sve-sto-dobijas">
+  <div class="wrap">
+    <div class="section-head center"><h2 data-reveal>Ceo sistem do <em>prvog klijenta</em>, na jednom mestu</h2></div>
+    <div class="tabs-wrap">
+      <div class="tabs" id="tabs">
+        <span class="tab-ind" id="tabInd"></span>
+        <button class="tab active" data-tab="uci">Učiš</button>
+        <button class="tab" data-tab="podrska">Podrška</button>
+        <button class="tab" data-tab="klijenti">Klijenti</button>
+        <button class="tab" data-tab="bonusi">Bonusi</button>
+      </div>
+    </div>
+    <div class="fgrid" id="fgrid">
+      <div class="fcard" data-cat="uci" tabindex="0"><div class="art art-1"></div><span class="lbl">Edukacija</span><div class="mock"><div class="mk-gen2">
+  <div class="g2-you">Napravi sajt za kreativni studio. Neka izgleda kao sa Awwwardsa.</div>
+  <div class="g2-ai"><span class="g2-bot">✦</span>Važi, pravim…<i class="g2-prog"><em></em></i></div>
+  <div class="g2-site">
+    <div class="g2-nav"><b>NOIR®</b><span>Radovi</span><span>Studio</span><span class="g2-menu">Kontakt</span></div>
+    <div class="g2-hero"><h6>NOIR</h6><span class="g2-orb"></span><p>Brendovi koji<br>se pamte.</p><span class="g2-yr">©26</span></div>
+    <div class="g2-marq"><span>BRANDING ✦ WEB ✦ MOTION ✦ BRANDING ✦ WEB ✦ MOTION ✦</span></div>
+  </div>
+</div></div><div class="info"><h3>Brutalni sajtovi uz AI</h3><div class="meta">Od nule<span>·</span>korak po korak</div><p class="desc">Naučiš da praviš sajtove koji izgledaju kao da ih je radio studio. AI radi teži deo posla, ti odlučuješ kako sajt izgleda i šta prodaje.</p></div></div>
+      <div class="fcard" data-cat="uci" tabindex="0"><div class="art art-2"></div><span class="lbl">Sistem</span><div class="mock"><div class="mk-stack"><div class="mk-row done"><span>ZADATAK 01</span><b>Moj prvi sajt</b><i>✓</i></div><div class="mk-row done"><span>ZADATAK 02</span><b>Redizajn biznisa</b><i>✓</i></div><div class="mk-row"><span>ZADATAK 03</span><b>Landing page</b><i></i></div><div class="mk-prog"><em style="width:30%"></em></div></div></div><div class="info"><h3>10 zadataka</h3><div class="meta">Korak po korak<span>·</span>10 veština</div><p class="desc">Jasan put, korak po korak. Svaki zadatak te nauči jednu veštinu koju odmah možeš da naplatiš. Nikad ne pitaš „šta sad?“.</p></div></div>
+      <div class="fcard" data-cat="uci" tabindex="0"><div class="art art-3"></div><span class="lbl">Resursi</span><div class="mock"><div class="mk-card"><span class="mk-cap">Prompt</span><p class="mk-mono">Napiši hero sekciju za stomatološku ordinaciju. Ton: topao, stručan…</p><div class="mk-btn">Kopiraj</div></div></div><div class="info"><h3>Promptovi, alati i templejti</h3><div class="meta">Spremno za copy-paste</div><p class="desc">Sve što ja koristim u radu, spremno za tebe. Ne gubiš vreme na traženje, nego odmah praviš.</p></div></div>
+
+      <div class="fcard hidden" data-cat="podrska" tabindex="0"><div class="art art-4"></div><span class="lbl">Feedback</span><div class="mock"><div class="mk-loom"><div class="ml-screen"><i class="l1"></i><i class="l2"></i><i class="l3"></i><span class="ml-mark">1</span></div><img class="ml-face" src="assets/nikola-face.jpg?v=2" alt=""><div class="ml-bar"><em style="width:38%"></em></div><div class="ml-note"><b>2:14</b> Naslov je preslab, povećaj ga i skrati na jednu poruku.</div></div></div><div class="info"><h3>Mentor review</h3><div class="meta">Pregledamo svaki tvoj rad</div><p class="desc">Ne učiš u prazno. Svaki rad koji predaš pregledamo mentor i ja: šta je dobro, šta da popraviš i kako da izgleda kao sajt za koji klijent plaća.</p></div></div>
+      <div class="fcard hidden" data-cat="podrska" tabindex="0"><div class="art art-5"></div><span class="lbl">Uživo</span><div class="mock"><div class="mk-call"><span class="mk-live">● LIVE</span><div class="mk-tiles"><div class="tile host"><img src="assets/nikola-face.jpg?v=2" alt=""><span>Nikola</span></div><div class="tile"><img src="assets/st-1.jpg" alt=""></div><div class="tile"><img src="assets/st-2.jpg" alt=""></div><div class="tile"><img src="assets/st-3.jpg" alt=""></div></div><div class="mk-callbar"><i></i><i></i><i class="end"></i></div></div></div><div class="info"><h3>Live pozivi</h3><div class="meta">Svake nedelje</div><p class="desc">Pitaš šta te muči, pokažeš rad i dobiješ odgovor odmah. Nema zaglavljivanja danima sam ispred ekrana.</p></div></div>
+      <div class="fcard hidden" data-cat="podrska" tabindex="0"><div class="art art-6"></div><span class="lbl">Zajednica</span><div class="mock"><div class="mk-thread"><div class="mt-msg"><span class="av c-purple">M</span><div><b>Milica</b><p>Ćao ljudi, gde da kupim .rs domen za klijenta?</p></div></div><div class="mt-msg reply"><span class="av c-olive">M</span><div><b>Milan <small>· pre 3 min</small></b><p>Ja kupujem na Loopia.rs, sve završiš za 5 minuta.</p></div></div><div class="mt-msg reply"><span class="av c-purple">M</span><div><b>Milica</b><p>Super, hvala puno!</p></div></div></div></div><div class="info"><h3>200+ dizajnera</h3><div class="meta">Niko ne kreće sam</div><p class="desc">Ljudi na istom putu kao ti. Deliš radove, pitaš, slaviš prve klijente. Kad tebi padne motivacija, nekome drugom je baš krenulo.</p></div></div>
+
+      <div class="fcard hidden" data-cat="klijenti" tabindex="0"><div class="art art-7"></div><span class="lbl">Klijenti</span><div class="mock"><div class="mk-map"><div class="mp-search">Stomatolog, Novi Sad</div><span class="pin p1"></span><span class="pin p2"></span><span class="pin p3 on"></span><div class="mp-card"><b>Dental Studio Lux</b><small>★ 4,9 · 128 recenzija</small><span class="tag">Nema sajt</span></div></div></div><div class="info"><h3>Gde i kako da nađeš klijente</h3><div class="meta">Konkretno, bez teorije</div><p class="desc">Tačno gde da tražiš, šta da pošalješ i kako da započneš razgovor. Deo koji svi drugi preskaču, a kod nas je u centru.</p></div></div>
+      <div class="fcard hidden" data-cat="klijenti" tabindex="0"><div class="art art-8"></div><span class="lbl">Prodaja</span><div class="mock"><div class="mk-funnel"><div class="mf-step done"><i>✓</i>Outreach</div><div class="mf-step done"><i>✓</i>Discovery poziv</div><div class="mf-step done"><i>✓</i>Sales poziv</div><div class="mf-step now"><i>4</i>Prodaja i naplata<span>+ 600&nbsp;€</span></div></div></div><div class="info"><h3>Kako da prodaš svoj dizajn</h3><div class="meta">Cena<span>·</span>ponuda<span>·</span>zatvaranje</div><p class="desc">Kako da formiraš cenu, napišeš ponudu i kažeš broj bez izvinjavanja. Da ne radiš za „pa koliko daš“.</p></div></div>
+      <div class="fcard hidden" data-cat="klijenti" tabindex="0"><div class="art art-9"></div><span class="lbl">Vežba</span><div class="mock"><div class="mk-chat"><div class="b l"><span class="av c-blue">S</span><p>Nikola, klijent kaže da mu je skupo. Šta da mu kažem?</p></div><div class="b r"><p>Ne spuštaj cenu. Pitaj ga: skupo u odnosu na šta? Pa mu pokaži šta tačno dobija.</p><img class="av" src="assets/nikola-face.jpg?v=2" alt=""></div><div class="b l"><span class="av c-blue">S</span><p>Hvala, to mi je bilo potrebno!</p></div></div></div><div class="info"><h3>Sales roleplay sa mnom</h3><div class="meta">Pre pravog poziva</div><p class="desc">Glumimo razgovor sa klijentom dok ti ne postane normalan. Kad dođe pravi poziv, znaš šta da kažeš i kako da odgovoriš na „skupo je“.</p></div></div>
+
+      <div class="fcard hidden" data-cat="bonusi" tabindex="0"><div class="art art-10"></div><span class="lbl">Uživo</span><div class="mock"><div class="mk-ticket"><div><span class="mk-cap">Uživo</span><b class="mk-title">Nauči Dizajn event</b><small>Zajednica se upoznaje uživo</small></div><div class="mk-stub">ULAZ</div></div></div><div class="info"><h3>Eventovi</h3><div class="meta">Upoznaš ekipu</div><p class="desc">Vidimo se i van ekrana. Eventovi gde upoznaš ljude iz zajednice, učiš i praviš kontakte koji vrede.</p></div></div>
+      <div class="fcard hidden" data-cat="bonusi" tabindex="0"><div class="art art-11"></div><span class="lbl">Nagrade</span><div class="mock"><div class="mk-gift"><span class="mk-cap">Giveaway</span><b>1.000+ €</b><small>u nagradama za članove</small></div></div><div class="info"><h3>Giveaway</h3><div class="meta">Nekoliko puta godišnje<span>·</span>1.000+ €</div><p class="desc">Nekoliko puta godišnje delimo nagrade vredne preko 1.000&nbsp;€, samo za članove zajednice.</p></div></div>
+      <div class="fcard hidden" data-cat="bonusi" tabindex="0"><div class="art art-12"></div><span class="lbl">AI agent</span><div class="mock"><div class="mk-card"><div class="mk-user"><img src="assets/neo-bot.png" alt="" width="28" height="28"><div><b>NEO</b><small>radi dok spavaš</small></div></div><div class="mk-meta big"><span><b>38</b> poruka danas</span><span><b>5</b> odgovora</span></div></div></div><div class="info"><h3>NEO</h3><div class="meta">Od 3. meseca</div><p class="desc">AI agent koji radi outreach umesto tebe. Dok ti dizajniraš, on javlja potencijalnim klijentima.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10. NIKOLA ========== -->
+<section class="dark">
+  <div class="wrap about">
+    <div class="portrait photo" data-reveal><img src="assets/nikola.jpg" alt="Nikola, osnivač Nauči Dizajn"></div>
+    <div>
+      <h2 data-reveal>Ćao, ja sam <em>Nikola.</em></h2>
+      <p data-reveal>Web dizajnom se bavim 6 godina. Za to vreme mentorisao sam preko 2.500 ljudi i video sam gde skoro svi zapnu: ne u dizajnu, nego u prodaji.</p>
+      <div class="stats" data-reveal>
+        <div><b><span data-count="6">0</span></b><span>godina u web dizajnu</span></div>
+        <div><b><span data-count="2500">0</span>+</b><span>mentorisanih ljudi</span></div>
+        <div><b><span data-count="200">0</span>+</b><span>članova zajednice</span></div>
+        <div><b><span data-count="100">0</span>+</b><span>dizajnera doveo do klijenata</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11. ZA KOGA ========== -->
+<section class="light">
+  <div class="wrap">
+    <div class="section-head center"><h2 data-reveal>Da budemo iskreni, ovo <em>nije za svakoga</em></h2></div>
+    <div class="fit">
+      <div class="fit-card yes" data-stagger>
+        <h3>Za tebe je ako:</h3>
+        <ul>
+          <li><i>✓</i>Krećeš od nule, ali te dizajn stvarno zanima</li>
+          <li><i>✓</i>Hoćeš dodatnu zaradu ili prvi novac online</li>
+          <li><i>✓</i>Imaš 1–2h dnevno i spreman si da radiš</li>
+          <li><i>✓</i>Hoćeš sistem, a ne još 50 tutorijala</li>
+        </ul>
+      </div>
+      <div class="fit-card no" data-stagger>
+        <h3>Nije za tebe ako:</h3>
+        <ul>
+          <li><i>✕</i>Tražiš brzu zaradu bez rada</li>
+          <li><i>✕</i>Očekuješ da ti klijent padne sa neba dok sediš</li>
+          <li><i>✕</i>Ne možeš da primiš iskren feedback</li>
+          <li><i>✕</i>Nemaš ni sat vremena dnevno</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 12. WALL ========== -->
+<section class="dark wins" id="pobede">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2 data-reveal>Svi oni su <em>našli klijente</em></h2>
+    </div>
+    <div class="wins-collage">
+      <div class="wins-col" data-speed="-40">
+        <button class="m-keep win-shot tall" style="--r:0.5deg" data-full="assets/pobede/11-danijel-susakovic.jpg"><img src="assets/pobede/11-danijel-susakovic.jpg" alt="Danijel Susaković: Pre 4 godine 200&nbsp;€, danas ne počinjem ispod 1.500&nbsp;€" width="772" height="900" loading="lazy"></button>
+        <button class="win-shot" style="--r:-1.2deg" data-full="assets/pobede/15-nemanja-jovanovic.jpg"><img src="assets/pobede/15-nemanja-jovanovic.jpg" alt="Nemanja Jovanović: Drugi klijent" width="772" height="261" loading="lazy"></button>
+        <button class="win-shot" style="--r:1.4deg" data-full="assets/pobede/x6-154009.jpg"><img src="assets/pobede/x6-154009.jpg" alt="Pobeda člana zajednice" width="772" height="228" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.3deg" data-full="assets/pobede/17-justin-strelarac.jpg"><img src="assets/pobede/17-justin-strelarac.jpg" alt="Justin Strelarac: Drugi sajt" width="772" height="261" loading="lazy"></button>
+        <button class="win-shot" style="--r:-1.2deg" data-full="assets/pobede/36-stefana-milenkovic.jpg"><img src="assets/pobede/36-stefana-milenkovic.jpg" alt="Stefana Milenković: Prvi klijent unlocked" width="772" height="301" loading="lazy"></button>
+        <button class="win-shot tall" style="--r:1.4deg" data-full="assets/pobede/25-milica-stojanovic.jpg"><img src="assets/pobede/25-milica-stojanovic.jpg" alt="Milica Stojanović: Prvi klijent" width="772" height="900" loading="lazy"></button>
+        <button class="m-keep win-shot" style="--r:-1.2deg" data-full="assets/pobede/13-gordana-jeftic.jpg"><img src="assets/pobede/13-gordana-jeftic.jpg" alt="Gordana Jeftić: Već se isplatilo" width="772" height="469" loading="lazy"></button>
+        <button class="win-shot" style="--r:1.4deg" data-full="assets/pobede/31-justin-strelarac.jpg"><img src="assets/pobede/31-justin-strelarac.jpg" alt="Justin Strelarac: Moj prvi klijent" width="772" height="261" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.6deg" data-full="assets/pobede/28-maja-ucek.jpg"><img src="assets/pobede/28-maja-ucek.jpg" alt="Maja Uček: Prvi live sajt" width="772" height="461" loading="lazy"></button>
+        <button class="win-shot" style="--r:1deg" data-full="assets/pobede/08-rade-mrkic.jpg"><img src="assets/pobede/08-rade-mrkic.jpg" alt="Rade Mrkić: Moja prva pobeda" width="772" height="381" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.3deg" data-full="assets/pobede/02-vukasin-bogdanovic.jpg"><img src="assets/pobede/02-vukasin-bogdanovic.jpg" alt="Vukašin Bogdanović: Prvi sajt prodat" width="772" height="261" loading="lazy"></button>
+        <button class="win-shot" style="--r:1.4deg" data-full="assets/pobede/14-damjan-zivkovic.jpg"><img src="assets/pobede/14-damjan-zivkovic.jpg" alt="Damjan Živković: Prvi klijent" width="772" height="285" loading="lazy"></button>
+        <button class="win-shot" style="--r:1deg" data-full="assets/pobede/07-seid-memic.jpg"><img src="assets/pobede/07-seid-memic.jpg" alt="Seid Memić: Evo i ja da se upišem" width="772" height="575" loading="lazy"></button>
+        <button class="win-shot tall" style="--r:0.5deg" data-full="assets/pobede/10-danijel-susakovic.jpg"><img src="assets/pobede/10-danijel-susakovic.jpg" alt="Danijel Susaković: Od ideje do gotovog sajta" width="772" height="900" loading="lazy"></button>
+      </div>
+      <div class="wins-col" data-speed="70">
+        <button class="m-keep win-shot" style="--r:1deg" data-full="assets/pobede/09-silvana-ivankovic.jpg"><img src="assets/pobede/09-silvana-ivankovic.jpg" alt="Silvana Ivanković: Dva tjedna, dva klijenta" width="772" height="469" loading="lazy"></button>
+        <button class="m-keep win-shot" style="--r:1.4deg" data-full="assets/pobede/29-filip-coric.jpg"><img src="assets/pobede/29-filip-coric.jpg" alt="Filip Ćorić: 5 sajtova za 2 nedelje" width="772" height="517" loading="lazy"></button>
+        <button class="win-shot" style="--r:1deg" data-full="assets/pobede/06-ivana-vujovic.jpg"><img src="assets/pobede/06-ivana-vujovic.jpg" alt="Ivana Vujović: Moja prva pobeda" width="772" height="599" loading="lazy"></button>
+        <button class="m-keep win-shot" style="--r:0.5deg" data-full="assets/pobede/16-jovan-knezevic.jpg"><img src="assets/pobede/16-jovan-knezevic.jpg" alt="Jovan Knežević: Klijent" width="772" height="839" loading="lazy"></button>
+        <button class="win-shot" style="--r:0.5deg" data-full="assets/pobede/20-danijel-susakovic.jpg"><img src="assets/pobede/20-danijel-susakovic.jpg" alt="Danijel Susaković: Plaćena concept faza za veliki projekat" width="772" height="824" loading="lazy"></button>
+        <button class="win-shot tall" style="--r:-0.6deg" data-full="assets/pobede/22-danijel-susakovic.jpg"><img src="assets/pobede/22-danijel-susakovic.jpg" alt="Danijel Susaković: Napravio redizajn, par dana kasnije zove klijent" width="772" height="900" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.6deg" data-full="assets/pobede/27-marko-pecic.jpg"><img src="assets/pobede/27-marko-pecic.jpg" alt="Marko Pecić: Prvi klijent" width="772" height="344" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.3deg" data-full="assets/pobede/03-marko-miladinov.jpg"><img src="assets/pobede/03-marko-miladinov.jpg" alt="Marko Miladinov: Nova pobeda" width="772" height="333" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.6deg" data-full="assets/pobede/x3-153950.jpg"><img src="assets/pobede/x3-153950.jpg" alt="Pobeda člana zajednice" width="772" height="229" loading="lazy"></button>
+        <button class="win-shot" style="--r:-1.2deg" data-full="assets/pobede/24-katarina-rakic.jpg"><img src="assets/pobede/24-katarina-rakic.jpg" alt="Katarina Rakić: Prvi klijenti" width="772" height="527" loading="lazy"></button>
+        <button class="win-shot" style="--r:1.4deg" data-full="assets/pobede/26-miroslav-gajic.jpg"><img src="assets/pobede/26-miroslav-gajic.jpg" alt="Miroslav Gajić: Prvi klijent" width="772" height="261" loading="lazy"></button>
+        <button class="win-shot" style="--r:0.5deg" data-full="assets/pobede/21-aleksa-i-maria.jpg"><img src="assets/pobede/21-aleksa-i-maria.jpg" alt="Aleksa i Maria: Iskustvo za ponudu demo sajtova" width="772" height="357" loading="lazy"></button>
+      </div>
+      <div class="wins-col" data-speed="-20">
+        <button class="m-keep win-shot" style="--r:1.4deg" data-full="assets/pobede/x4-153958.jpg"><img src="assets/pobede/x4-153958.jpg" alt="Pobeda člana zajednice" width="772" height="225" loading="lazy"></button>
+        <button class="m-keep win-shot" style="--r:1deg" data-full="assets/pobede/19-aca-andjelkovic.jpg"><img src="assets/pobede/19-aca-andjelkovic.jpg" alt="Aca Anđelković: Konačno zatvoren klijent za 400&nbsp;€" width="772" height="309" loading="lazy"></button>
+        <button class="m-keep win-shot" style="--r:0.5deg" data-full="assets/pobede/04-dragana-stevanovic.jpg"><img src="assets/pobede/04-dragana-stevanovic.jpg" alt="Dragana Stevanović: Prvi klijent, 1.800&nbsp;€" width="772" height="501" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.3deg" data-full="assets/pobede/23-nemanja-jovanovic.jpg"><img src="assets/pobede/23-nemanja-jovanovic.jpg" alt="Nemanja Jovanović: Treći klijent" width="772" height="285" loading="lazy"></button>
+        <button class="win-shot" style="--r:1deg" data-full="assets/pobede/x5-154003.jpg"><img src="assets/pobede/x5-154003.jpg" alt="Pobeda člana zajednice" width="772" height="225" loading="lazy"></button>
+        <button class="win-shot" style="--r:0.5deg" data-full="assets/pobede/12-nemanja-jovanovic.jpg"><img src="assets/pobede/12-nemanja-jovanovic.jpg" alt="Nemanja Jovanović: Moj prvi klijent" width="772" height="333" loading="lazy"></button>
+        <button class="win-shot" style="--r:1.4deg" data-full="assets/pobede/x2-153944.jpg"><img src="assets/pobede/x2-153944.jpg" alt="Pobeda člana zajednice" width="772" height="227" loading="lazy"></button>
+        <button class="win-shot" style="--r:-1.2deg" data-full="assets/pobede/01-matea-randjelovic.jpg"><img src="assets/pobede/01-matea-randjelovic.jpg" alt="Matea Ranđelović: Isporučen sajt klijentu" width="772" height="591" loading="lazy"></button>
+        <button class="win-shot" style="--r:-1.2deg" data-full="assets/pobede/37-martin-sekicki.jpg"><img src="assets/pobede/37-martin-sekicki.jpg" alt="Martin Sekicki: Evo još jednog klijenta" width="772" height="479" loading="lazy"></button>
+        <button class="win-shot" style="--r:1.4deg" data-full="assets/pobede/34-marko-miladinov.jpg"><img src="assets/pobede/34-marko-miladinov.jpg" alt="Marko Miladinov: Volim ovakve poruke" width="772" height="431" loading="lazy"></button>
+        <button class="win-shot" style="--r:1deg" data-full="assets/pobede/18-petar-ivanovic.jpg"><img src="assets/pobede/18-petar-ivanovic.jpg" alt="Petar Ivanović: Prvi zakazani sastanci" width="772" height="365" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.6deg" data-full="assets/pobede/30-martin-sekicki.jpg"><img src="assets/pobede/30-martin-sekicki.jpg" alt="Martin Sekicki: Poslat sajt klijentu na pregled" width="772" height="277" loading="lazy"></button>
+        <button class="win-shot" style="--r:0.5deg" data-full="assets/pobede/32-martin-sekicki.jpg"><img src="assets/pobede/32-martin-sekicki.jpg" alt="Martin Sekicki: Prvi klijent" width="772" height="373" loading="lazy"></button>
+        <button class="win-shot" style="--r:-0.6deg" data-full="assets/pobede/33-milinka-barnak.jpg"><img src="assets/pobede/33-milinka-barnak.jpg" alt="Milinka Barnak: Prvi klijent" width="772" height="333" loading="lazy"></button>
+        <button class="win-shot" style="--r:1deg" data-full="assets/pobede/35-marko-marjanovic.jpg"><img src="assets/pobede/35-marko-marjanovic.jpg" alt="Marko Marjanović: Prvi klijent" width="772" height="381" loading="lazy"></button>
+        <button class="win-shot" style="--r:1deg" data-full="assets/pobede/05-marko-miladinov.jpg"><img src="assets/pobede/05-marko-miladinov.jpg" alt="Marko Miladinov: Pobeda" width="772" height="551" loading="lazy"></button>
+      </div>
+      <div class="wins-fade"></div>
+    </div>
+    <div class="wins-cta"><a class="btn" href="https://www.skool.com/nauci-dizajn/about">Budi sledeći <span class="arr">→</span></a></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="lb-close" aria-label="Zatvori">✕</button></div>
+
+<!-- ========== 13. CENA ========== -->
+<section class="light" id="cena">
+  <div class="wrap">
+    <div class="section-head center"><h2 data-reveal>Sve što ti treba da nađeš prvog klijenta za <em>90 dana</em></h2></div>
+    <div class="stack" data-reveal>
+      <div class="stack-head"><span class="eyebrow">Šta dobijaš u AI Web Designer zajednici</span></div>
+      <ul class="stack-list">
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5zM20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5a1.5 1.5 0 001.5-1.5z"/></svg></span><div><b>Edukacija: brutalni sajtovi uz AI</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><div><b>10 zadataka, 10 veština</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Mentor review svakog rada</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg></span><div><b>Live pozivi svake nedelje</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></span><div><b>Sales roleplay sa mnom</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><div><b>Kako da nađeš klijente i prodaš dizajn</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0110 4h4a1.5 1.5 0 011.5 1.5V7M3 12.5h18"/></svg></span><div><b>Poslovi iz mojih reklama</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="7.5" width="16" height="12" rx="3"/><path d="M12 4v3.5"/><circle cx="12" cy="3.5" r=".8" fill="currentColor"/><circle cx="9" cy="13" r="1.1" fill="currentColor"/><circle cx="15" cy="13" r="1.1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span><div><b>NEO, AI agent za outreach</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9.5" r="2.7"/><path d="M16.5 14.6c2.6.2 4.5 2 5 5.4"/></svg></span><div><b>Zajednica 200+ dizajnera</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 8.5V6.5a1 1 0 011-1h15a1 1 0 011 1v2a2.5 2.5 0 000 5v2a1 1 0 01-1 1h-15a1 1 0 01-1-1v-2a2.5 2.5 0 000-5z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span><div><b>Networking eventovi uživo</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg></span><div><b>Promptovi, alati i templejti</b></div></li>
+          <li><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3 9h18M12 9v11.5M12 9C10 4 6.5 4.5 7 7s5 2 5 2zm0 0c2-5 5.5-4.5 5-2s-5 2-5 2z"/></svg></span><div><b>Giveaway nagrade 1.000+ €</b></div></li>
+      </ul>
+      <div class="stack-foot">
+        <div class="sf-txt"><b>Pristup svemu iz paketa</b><span>Otkazuješ kad hoćeš · Ako za 90 dana ne nađeš klijenta, vraćam ti novac</span></div>
+        <a class="btn" href="https://www.skool.com/nauci-dizajn/about">Pridruži se za $99 mesečno <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <div class="roi2" data-reveal>
+      <div class="roi2-head">
+        <span class="eyebrow">Računica je jednostavna</span>
+        <h3>Jedan klijent ti vraća <em>mesece</em> članarine.</h3>
+      </div>
+      <div class="roi2-eq">
+        <div class="r-item"><small>Jedan sajt za lokalni biznis</small><b>300–500&nbsp;€</b></div>
+        <span class="r-op">÷</span>
+        <div class="r-item"><small>Mesec dana u zajednici</small><b>$99</b></div>
+        <span class="r-op">=</span>
+        <div class="r-item hi"><small>Prvi klijent ti pokriva</small><b>3–5 meseci</b></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== 14. FAQ ========== -->
+<section class="light" id="pitanja" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head center"><h2 data-reveal>Česta <em>pitanja</em></h2></div>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q">Nemam nikakvo iskustvo. Da li je ovo za mene?<span class="pm">+</span></button><div class="faq-a"><p>Jeste. Većina članova kreće od nule. Zadaci idu redom, od lakšeg ka težem, i nikad ne ostaješ sam.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Koliko vremena mi treba?<span class="pm">+</span></button><div class="faq-a"><p>1–2h dnevno. Dovoljno da uklopiš uz posao ili fakultet.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Da li stvarno mogu da nađem klijenta za 90 dana?<span class="pm">+</span></button><div class="faq-a"><p>To je cilj za koji je ceo program napravljen, a do sada sam preko 100 dizajnera doveo do klijenata. Ako ispratiš zadatke i radiš ono što učimo, 90 dana je realno. Ali raditi moraš ti, to niko ne može umesto tebe.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Da li AI ubija web dizajn?<span class="pm">+</span></button><div class="faq-a"><p>Ne, nego ga menja. Ljudi i dalje plaćaju sajtove, samo sad onome ko zna da ih napravi brže i bolje uz AI.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Da li moram da znam da kodiram?<span class="pm">+</span></button><div class="faq-a"><p class="tbd">Ne. Sajtove praviš uz AI i alate bez koda.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Koje alate koristimo i koliko koštaju?<span class="pm">+</span></button><div class="faq-a"><p class="tbd">Koristimo Claude (plan od $20 mesečno) i to je sve što ti je neophodno. Postoji još plaćenih alata koji mogu dosta da ti olakšaju, ali nijedan nije obavezan i uglavnom ponudim besplatnu alternativu.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Kako funkcionišu poslovi iz reklama?<span class="pm">+</span></button><div class="faq-a"><p>Puštam reklame i nalazim klijente, a poslovi stižu u zajednicu kao konkurs. Pošalješ rešenje, klijent bira. Što više vežbaš, veće su ti šanse.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Šta je NEO i kada ga dobijam?<span class="pm">+</span></button><div class="faq-a"><p>NEO je AI agent koji radi outreach umesto tebe. Otključava se u 3. mesecu članstva.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Kako da otkažem?<span class="pm">+</span></button><div class="faq-a"><p>Direktno na Skool-u, u par klikova. Nema ugovora ni skrivenih troškova.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Šta ako ne nađem klijenta?<span class="pm">+</span></button><div class="faq-a"><p>Ako za 90 dana ne nađeš klijenta, vraćam ti novac.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 15. FINAL ========== -->
+<section class="dark final">
+  <div class="wrap">
+    <h2 data-reveal>Za 90 dana možeš da imaš svog prvog klijenta. <em>Zato kreni danas.</em></h2>
+    <div class="cta-row" data-reveal>
+      <a class="btn btn-lg" href="https://www.skool.com/nauci-dizajn/about">Pridruži se za $99 mesečno <span class="arr">→</span></a>
+      <p class="micro">Otkaži kad hoćeš<span>·</span>90 dana garancija</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/nd-logo.svg" alt="Nauči Dizajn">
+    <span>© 2026 Nauči Dizajn™</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js?v=42"></script>
+</body>
+</html>

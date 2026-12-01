@@ -1,0 +1,127 @@
+<script type="text/javascript">!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.agent='plwebflow';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '415729519579969');fbq('track', 'PageView');</script>
+<script defer src="https://app.optibase.io/script.js" public-api-key="cm52sjkvq003vnru4cozo1zex"></script>
+<script>
+  //Values will be hashed automatically by the pixel using SHA-256
+  fbq('init', '415729519579969', {
+    em: 'email@email.com',
+    fn: 'first_name',    
+    ln: 'last_name'
+  });
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "b3n6683dn6");
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                            })(window,document,'script','dataLayer','GTM-WP745VW');
+</script>
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+   n.queue=[];t=b.createElement(e);t.async=!0;
+   t.src=v;s=b.getElementsByTagName(e)[0];
+   s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1165483327696186');
+  fbq('track', 'PageView');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none"
+       src="https://www.facebook.com/tr?id=1165483327696186&ev=PageView&noscript=1"/>
+</noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P2HN5BF7YY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-P2HN5BF7YY");
+
+  // Function to send custom events to GA
+  function sendCustomEventToGA(event_category, eventAction) {
+    gtag("event", eventAction, { event_category });
+  }
+
+  // Function to track form appearance in the viewport
+  function trackFormAppearance(formId) {
+    sendCustomEventToGA("Form Appearance", "dg-form-view_" + formId);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // Tracking link clicks
+    const aTags = document.querySelectorAll("a");
+    aTags.forEach((aTag) => {
+      aTag.addEventListener("click", function () {
+        const linkText = aTag.getAttribute("href") || "#";
+        sendCustomEventToGA("Link Click", "dg-click_" + linkText);
+      });
+    });
+
+    // Tracking form submissions
+    const forms = document.querySelectorAll("form");
+    forms.forEach((form) => {
+      form.addEventListener("submit", function () {
+        const formId = form.id || "Form";
+        sendCustomEventToGA("Form Submission", "dg-submit_" + formId);
+      });
+    });
+
+    // Intersection Observer to track form appearance
+    const formObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const formId = entry.target.id || "Form";
+          trackFormAppearance(formId);
+          // Stop observing once the form appears to avoid multiple triggers
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    const formsToObserve = document.querySelectorAll("form");
+    formsToObserve.forEach((form) => {
+      formObserver.observe(form);
+    });
+  });
+</script>
+<script>
+  (function(h,o,t,j,a,r){
+    h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+    h._hjSettings={hjid:5252096,hjsv:6};
+    a=o.getElementsByTagName('head')[0];
+    r=o.createElement('script');r.async=1;
+    r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+    a.appendChild(r);
+  })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+<script>!(function(p,i,x,f,l,o,w){p["PixelFlowObject"]=f;p[f]=p[f]||function(){(p[f].q=p[f].q||[]).push(arguments);};p[f].l=1*new Date();o=i.createElement(x);w=i.getElementsByTagName(x)[0];o.src=l;o.async=1;p[f].apiKey="1a3744920b8e8aacf034cf727b37716ede217bf1e922979fe2fefdb09254f78b";p[f].siteId="6114c0249ef45bc2232a4788";p[f].apiEndpoint="https://api.pixelflow.so/event";w.parentNode.insertBefore(o,w);})(window,document,"script","pixelFlow","https://slrgkgulru.pixelflow.so/pfm.js");</script>
+<script>
+var head = document.head;
+var script = document.createElement('script');
+script.type = 'text/javascript';
+script.src = "https://t.naucidizajn.com/v1/lst/universal-script?ph=78b14713443328c83fb71fa6b0ba96fc551bbe94931f9882fbbe79eb1a23b2ac&tag=!clicked&ref_url=" + encodeURI(document.URL);
+head.appendChild(script);
+</script>
+<script nonce="74bb202a800bc58c408b72eaa8d0862e">  
+  !function(m,a,i,t,r,e){if(m.RH)return;r=m.RH={},r.uuid=t,r.loaded=0,r.base_url=i,r.queue=[],m.rht=function(){r.queue.push(arguments)};e=a.getElementsByTagName('script')[0],c=a.createElement('script');c.async=!0,c.src='https://d7zve4d3u0dfm.cloudfront.net/'+'production'+'/'+t+'.js',e.parentNode.insertBefore(c,e)}(window,document,'https://app.referralhero.com','RH10b2774a30');
+
+</script>
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+  ttq.load('D6717RJC77U3SSVRPKBG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<script type="text/javascript" src="https://app.iclosed.io/assets/widget.js" data-cta-widget="fVlka4riywwo" async></script>

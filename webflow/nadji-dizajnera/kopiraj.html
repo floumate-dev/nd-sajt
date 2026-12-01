@@ -1,0 +1,473 @@
+<!doctype html><meta charset="utf-8"><title>Webflow kodovi - /nadji-dizajnera</title>
+<style>body{font:15px system-ui;max-width:900px;margin:32px auto;padding:0 16px;background:#f6f5f1}section{background:#fff;border-radius:12px;padding:16px 20px;margin:14px 0}
+h2{margin:0 0 4px;font-size:17px}p{margin:0 0 10px;color:#555}button{font:inherit;padding:8px 16px;border-radius:8px;border:0;background:#232421;color:#fff;cursor:pointer}
+button.ok{background:#3a7d44}textarea{width:100%;height:70px;margin-top:10px;font:12px monospace}</style>
+<h1>Webflow kodovi za /nadji-dizajnera</h1>
+<section><h2>1. Page Settings → Slug</h2><p>15 znakova</p><button data-i="0">Kopiraj</button><textarea readonly id="t0">nadji-dizajnera</textarea></section>
+<section><h2>2. Page Settings → Custom Code → Inside &lt;head&gt; tag</h2><p>13.975 znakova</p><button data-i="1">Kopiraj</button><textarea readonly id="t1">&lt;meta name="robots" content="noindex"&gt;
+&lt;meta name="theme-color" content="#232421"&gt;
+&lt;link rel="preload" href="https://nauci-dizajn-vercel.vercel.app/assets/fonts/RaptorText-Medium.otf" as="font" type="font/otf" crossorigin&gt;
+&lt;style&gt;
+html{height:auto;font-family:revert}
+body{margin:0;min-height:0;font-weight:normal;overscroll-behavior:auto}
+:where(.ndx) :is(a,b,strong,em,small,sub,sup,mark,dfn,abbr,h1,h2,h3,h4,h5,h6,p,blockquote,ul,ol,li,figure,figcaption,label,img,video,audio,canvas,progress,button,input,select,textarea,optgroup,hr,pre,code,table,td,th,fieldset,legend,section,header,footer,nav,main,article,aside,details,summary){all:revert;box-sizing:border-box;margin:0;padding:0}
+&lt;/style&gt;
+&lt;link rel="stylesheet" href="https://nauci-dizajn-vercel.vercel.app/styles.css?v=48"&gt;
+&lt;style&gt;
+/* ============ /nadji-dizajnera page ============ */
+
+/* hero fan of 5 designs */
+.nd-hero { padding-bottom: clamp(80px, 9vw, 140px); }
+.fan { position: relative; height: clamp(260px, 30vw, 420px); max-width: 1000px; margin: clamp(56px, 7vw, 90px) auto 0; }
+.fan-card { position: absolute; left: 50%; bottom: 0; width: clamp(180px, 22vw, 300px); aspect-ratio: 4/5; margin-left: calc(clamp(180px, 22vw, 300px) / -2);
+  background: var(--bela); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); transform-origin: 50% 120%; display: flex; flex-direction: column; text-align: left; }
+.f1 { transform: translateX(-118%) rotate(-12deg); }
+.f2 { transform: translateX(-60%) rotate(-6deg); }
+.f3 { transform: translateY(-28px); z-index: 3; outline: 3px solid var(--fluo); outline-offset: 4px; }
+.f4 { transform: translateX(60%) rotate(6deg); z-index: 2; }
+.f5 { transform: translateX(118%) rotate(12deg); z-index: 1; }
+.f2 { z-index: 2; } .f1 { z-index: 1; }
+.fc-badge { position: absolute; top: 10px; right: 10px; z-index: 2; background: var(--fluo); color: var(--m400); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+.fc-nav { display: flex; align-items: center; gap: 6px; padding: 10px 12px; font-size: 11px; color: var(--m400); }
+.fc-nav b { margin-right: auto; font-size: 12px; }
+.fc-nav i { width: 16px; height: 3px; border-radius: 2px; background: currentColor; opacity: .35; }
+.fc-nav.dark { background: #111210; color: #f2efe6; }
+.fc-hero { padding: 14px 12px 12px; display: grid; gap: 10px; }
+.fc-hero h6 { margin: 0; font-size: clamp(17px, 1.9vw, 26px); line-height: 1; letter-spacing: -.03em; font-weight: 600; }
+.fc-btn { justify-self: start; font-size: 10px; font-weight: 600; padding: 5px 10px; border-radius: 5px; background: var(--m400); color: var(--bela); }
+.t-light { background: #eef3f6; color: #1d2a33; }
+.t-dark { background: #111210; color: #f2efe6; }
+.t-dark .fc-btn { background: var(--fluo); color: var(--m400); }
+.t-warm { background: #f4e7d3; color: #4a3220; }
+.t-warm .fc-btn { background: #8a5a2b; }
+.t-rose { background: #f6e4e6; color: #4b2530; }
+.t-fluo { background: var(--fluo); color: var(--m400); }
+.fc-img { flex: 1; margin: 0 12px 12px; border-radius: 10px; }
+.fc-img.a { background: linear-gradient(135deg, #b9d6ea, #7689B2); }
+.fc-img.b { background: linear-gradient(160deg, #AD9A78, #3D403C 60%, #111); }
+.fc-img.c { background: radial-gradient(60% 60% at 40% 40%, #e6b980, #8a5a2b); }
+.fc-img.d { background: linear-gradient(135deg, #e9c3c9, #9C73A2); }
+.fc-img.e { background: linear-gradient(135deg, #313330, #111); }
+@media (max-width: 700px) {
+  .fan { height: 250px; }
+  .fan-card { width: 150px; margin-left: -75px; }
+  .f1 { transform: translateX(-95%) rotate(-12deg); }
+  .f2 { transform: translateX(-50%) rotate(-6deg); }
+  .f4 { transform: translateX(50%) rotate(6deg); }
+  .f5 { transform: translateX(95%) rotate(12deg); }
+}
+
+/* steps: 4 columns */
+.nd-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 1100px) { .nd-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .nd-steps { grid-template-columns: 1fr; } }
+.nd-steps .step h3 { font-size: 26px; }
+.nd-steps .visual { height: 210px; }
+.nd-mf { width: 78%; }
+.nd-working { width: 78%; background: var(--bela); border-radius: 12px; padding: 12px; display: grid; gap: 8px; box-shadow: 0 16px 30px rgba(35,36,33,.12); font-size: 12px; }
+.w-row { display: flex; align-items: center; gap: 8px; }
+.w-row i { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+.w-row span { color: var(--body-light); }
+.w-more { font-size: 11px; color: var(--m100); padding-left: 30px; }
+.nd-five { position: relative; display: flex; gap: 6px; align-items: flex-end; }
+.nd-five i { width: 34px; height: 46px; border-radius: 6px; background: var(--bela); box-shadow: 0 8px 18px rgba(35,36,33,.12); }
+.nd-five i.on { height: 62px; background: var(--fluo); outline: 2px solid var(--m400); }
+.nd-five span { position: absolute; left: 50%; bottom: -30px; translate: -50% 0; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--m400); }
+.nd-deal { width: 78%; background: var(--m400); color: var(--bela); border-radius: 12px; padding: 14px; display: grid; gap: 6px; font-size: 12px; }
+.nd-deal b { font-size: 15px; }
+.nd-deal small { color: var(--m100); }
+.d-bar { height: 5px; border-radius: 5px; background: var(--m200); overflow: hidden; margin: 4px 0; }
+.d-bar em { display: block; width: 64%; height: 100%; background: var(--fluo); }
+.nd-deal span { color: var(--fluo); }
+
+/* budget visualization */
+.budget-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+@media (max-width: 960px) { .budget-grid { grid-template-columns: 1fr; } }
+.budget-grid h2 em { color: var(--fluo); }
+.budget { background: var(--m300); border-radius: var(--r-xl); padding: clamp(22px, 3vw, 36px); display: grid; gap: 24px; }
+.b-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.b-top small { display: block; font-size: 13px; color: var(--body-dark); margin-bottom: 6px; }
+.b-amount b { font-size: clamp(44px, 5vw, 72px); font-weight: 600; letter-spacing: -.05em; line-height: .9; color: var(--bela); font-variant-numeric: tabular-nums; }
+.b-stats { display: flex; gap: 20px; }
+.b-stats b { font-size: clamp(26px, 2.6vw, 36px); font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.b-stats .adv b { color: var(--fluo); }
+.b-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; }
+.b-dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.07); transition: background .25s, transform .25s, box-shadow .25s; }
+.b-dots i.on { background: var(--body-dark); }
+.b-dots i.adv { background: var(--fluo); box-shadow: 0 0 14px rgba(219,255,0,.6); transform: scale(1.25); }
+.b-track { position: relative; height: 6px; border-radius: 6px; background: var(--m200); margin-top: 6px; }
+.b-track em { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: var(--fluo); }
+.b-track span { position: absolute; top: 14px; font-size: 12px; color: var(--m100); translate: -50% 0; }
+.b-track span:nth-of-type(1) { left: 0; translate: 0 0; } .b-track span:nth-of-type(2) { left: 28.6%; } .b-track span:nth-of-type(3) { left: 64.3%; } .b-track span:nth-of-type(4) { left: 100%; translate: -100% 0; }
+.budget { padding-bottom: clamp(40px, 4vw, 52px); }
+@media (max-width: 640px) { .b-dots { gap: 4px; } }
+
+/* what you buy + guarantee */
+.nd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 900px) { .nd-two { grid-template-columns: 1fr; } }
+.nd-box { background: var(--bela); border-radius: var(--r-xl); padding: clamp(32px, 4vw, 56px); }
+.nd-box .eyebrow { color: var(--m100); }
+.nd-box h3 { font-size: clamp(26px, 2.6vw, 36px); margin-top: 14px; }
+.nd-box p { margin-top: 16px; font-size: 18px; }
+.nd-box.dark-box { background: var(--m400); color: var(--bela); }
+.nd-box.dark-box p { color: var(--body-dark) !important; }
+
+/* gallery placeholders */
+.nd-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .nd-gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .nd-gallery { grid-template-columns: 1fr; } }
+.g-ph { aspect-ratio: 16/11; border-radius: 18px; border: 1px dashed var(--line-dark); background: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 12px, transparent 12px 24px); display: grid; place-items: center; color: var(--m100); font-size: 14px; }
+
+.b-track span { white-space: nowrap; }
+
+/* steps: equal-height mini assets */
+.nd-steps .visual { height: 230px; }
+.nd-mf, .nd-working, .nd-five, .nd-deal { width: 78%; height: 168px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 16px 30px rgba(35,36,33,.15); }
+.nd-mf { padding: 14px; gap: 8px; }
+.nd-working { gap: 0; }
+.nd-five { position: relative; background: var(--bela); border-radius: 12px; padding: 14px; flex-direction: row; align-items: flex-end; justify-content: center; gap: 6px; }
+.nd-five i { width: 26px; height: 42px; box-shadow: none; background: var(--bez-t); }
+.nd-five i.on { height: 60px; }
+.nd-five span { position: absolute; left: 0; right: 0; top: 12px; bottom: auto; translate: none; text-align: center; font-size: 12px; }
+.nd-deal { justify-content: center; }
+
+.b-amount b, .b-stats b { font-variant-numeric: normal; }
+
+/* ============ guarantee: fluo section ============ */
+.guar { background: var(--fluo); color: var(--m400); overflow: hidden; }
+.guar-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+@media (max-width: 960px) { .guar-grid { grid-template-columns: 1fr; } }
+.guar-tag { display: inline-block; background: var(--m400); color: var(--fluo); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; }
+.guar h2 { margin-top: 20px; font-size: clamp(40px, 5vw, 72px); }
+.guar h2 em { color: var(--m400); }
+.guar p { margin-top: 20px; font-size: clamp(18px, 1.5vw, 21px); color: var(--m300) !important; max-width: 460px; }
+.gx { display: grid; gap: 14px; }
+.gx-step { position: relative; background: var(--m400); border-radius: 22px; padding: 18px; }
+.gx-label { display: block; color: var(--body-dark); font-size: 13px; margin-bottom: 12px; }
+.gx-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.gx-card { position: relative; aspect-ratio: 4/5; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 5px; overflow: visible; }
+.gx-card i { display: block; border-radius: 3px; background: currentColor; opacity: .25; }
+.gx-card i:nth-child(1) { height: 5px; width: 45%; }
+.gx-card i:nth-child(2) { height: 14px; width: 85%; margin-top: 4px; opacity: .6; }
+.gx-card i:nth-child(3) { flex: 1; opacity: .18; }
+.gx-row.r1 .gx-card { filter: grayscale(1); opacity: .45; }
+.gx-no { position: absolute; right: 18px; top: 14px; background: #E5484D; color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; transform: rotate(3deg); }
+.gx-arrow { display: flex; justify-content: center; }
+.gx-arrow span { background: var(--m400); color: var(--fluo); font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 999px; position: relative; }
+.gx-arrow span::after { content: "↓"; margin-left: 8px; }
+.gx-card.pick { outline: 3px solid var(--fluo); outline-offset: 3px; transform: translateY(-6px) scale(1.06); z-index: 2; }
+.gx-card.pick span { position: absolute; left: 50%; bottom: -12px; translate: -50% 0; white-space: nowrap; background: var(--fluo); color: var(--m400); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+@media (max-width: 560px) { .gx-row { gap: 6px; } .gx-step { padding: 14px; } .gx-no { position: static; display: inline-block; margin-top: 12px; transform: none; } }
+
+/* ============ budget: inbox (variant B) ============ */
+.budget .inbox { background: var(--bela); color: var(--m400); border-radius: 18px; overflow: hidden; }
+.ib-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-light); }
+.ib-head b { font-size: 16px; font-weight: 600; }
+.ib-count { background: var(--m400); color: var(--fluo); padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.ib-row { display: grid; grid-template-columns: 40px 1fr auto auto; gap: 14px; align-items: center; padding: 11px 20px; border-bottom: 1px solid var(--line-light); animation: ibpop .35s var(--ease) both; }
+.ib-row .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; }
+.ib-row strong { display: block; font-weight: 500; }
+.ib-row small { color: var(--body-light); font-size: 13px; }
+.ib-row .thumb { width: 64px; height: 42px; border-radius: 6px; }
+.ib-row.n { background: rgba(219,255,0,.16); }
+.lv { display: inline-flex; font-size: 12px; padding: 3px 9px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+.lv.p { background: var(--bez-t); color: var(--m300); }
+.lv.s { background: #4E5C7A; color: #fff; }
+.lv.n { background: var(--m400); color: var(--fluo); }
+.ib-foot { padding: 14px 20px; color: var(--body-light); font-size: 14px; }
+@keyframes ibpop { from { transform: translateY(8px); opacity: 0; } }
+@media (max-width: 560px) { .ib-row { grid-template-columns: 34px 1fr auto; gap: 10px; padding: 10px 14px; } .ib-row .thumb { display: none; } .ib-row .av { width: 34px; height: 34px; } .ib-head { padding: 14px; } .ib-head b { font-size: 14px; } }
+
+/* guarantee: calmer background */
+.guar { background: var(--bez); }
+.guar p { color: var(--body-light) !important; }
+
+.b-note { margin-top: 18px; font-size: 13px; color: var(--m100) !important; }
+
+/* designers section hidden: FAQ follows the beige guarantee */
+#pitanja { padding-top: clamp(24px, 3vw, 48px); }
+&lt;/style&gt;</textarea></section>
+<section><h2>3. Embed blok (jedini element na stranici)</h2><p>15.567 znakova</p><button data-i="2">Kopiraj</button><textarea readonly id="t2">&lt;div class="ndx"&gt;
+&lt;header class="nav" id="nav"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;a href="#top"&gt;&lt;img src="https://nauci-dizajn-vercel.vercel.app/assets/nd-logo.svg" alt="Nauči Dizajn"&gt;&lt;/a&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#kako-funkcionise"&gt;Kako funkcioniše&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#budzet"&gt;Budžet&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#pitanja"&gt;Pitanja&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;a class="btn btn-sm" href="https://www.naucidizajn.com/web-projekat-b"&gt;Prijavite projekat&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;main id="top"&gt;
+&lt;section class="hero dark nd-hero"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;span class="pill" data-fade&gt;&lt;span class="dot"&gt;&lt;/span&gt;Za biznise kojima treba sajt&lt;/span&gt;
+    &lt;h1 data-split&gt;Ne birajte dizajnera. Birajte &lt;em&gt;gotov dizajn&lt;/em&gt;&lt;/h1&gt;
+    &lt;p class="lead" data-fade&gt;Opišite kakav vam sajt treba. Desetine dizajnera rade rešenje za vas, a mi vam za 7 dana šaljemo 5 najboljih. Sami birate budžet.&lt;/p&gt;
+    &lt;div class="cta-row" data-fade&gt;
+      &lt;a class="btn" href="https://www.naucidizajn.com/web-projekat-b"&gt;Prijavite projekat &lt;span class="arr"&gt;→&lt;/span&gt;&lt;/a&gt;
+      &lt;p class="micro"&gt;Besplatno za prvih 10 biznisa&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="fan" aria-hidden="true"&gt;
+      &lt;div class="fan-card f1"&gt;&lt;div class="fc-nav"&gt;&lt;b&gt;Dental Lux&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="fc-hero t-light"&gt;&lt;h6&gt;Vaš osmeh,&lt;br&gt;naša briga.&lt;/h6&gt;&lt;span class="fc-btn"&gt;Zakažite&lt;/span&gt;&lt;/div&gt;&lt;div class="fc-img a"&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="fan-card f2"&gt;&lt;div class="fc-nav dark"&gt;&lt;b&gt;FORMA&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="fc-hero t-dark"&gt;&lt;h6&gt;Prostor&lt;br&gt;koji traje.&lt;/h6&gt;&lt;span class="fc-btn"&gt;Projekti&lt;/span&gt;&lt;/div&gt;&lt;div class="fc-img b"&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="fan-card f3 pick"&gt;&lt;span class="fc-badge"&gt;✓ Izabrano&lt;/span&gt;&lt;div class="fc-nav"&gt;&lt;b&gt;Pekara Zrno&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="fc-hero t-warm"&gt;&lt;h6&gt;Hleb kao&lt;br&gt;nekad.&lt;/h6&gt;&lt;span class="fc-btn"&gt;Poručite&lt;/span&gt;&lt;/div&gt;&lt;div class="fc-img c"&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="fan-card f4"&gt;&lt;div class="fc-nav"&gt;&lt;b&gt;Studio Lana&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="fc-hero t-rose"&gt;&lt;h6&gt;Lepota bez&lt;br&gt;žurbe.&lt;/h6&gt;&lt;span class="fc-btn"&gt;Termini&lt;/span&gt;&lt;/div&gt;&lt;div class="fc-img d"&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="fan-card f5"&gt;&lt;div class="fc-nav dark"&gt;&lt;b&gt;FitLab&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="fc-hero t-fluo"&gt;&lt;h6&gt;Jači&lt;br&gt;svaki dan.&lt;/h6&gt;&lt;span class="fc-btn"&gt;Članarina&lt;/span&gt;&lt;/div&gt;&lt;div class="fc-img e"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="dark"&gt;
+  &lt;div class="wrap cmp-grid"&gt;
+    &lt;div class="cmp-intro"&gt;
+      &lt;h2 data-reveal&gt;Zašto da rizikujete sa &lt;em&gt;jednim dizajnerom?&lt;/em&gt;&lt;/h2&gt;
+      &lt;p class="lead" data-reveal style="margin-top:24px"&gt;Kad zaposlite jednog dizajnera, plaćate unapred i nadate se da će pogoditi vaš ukus. Ovde prvo vidite dizajn, pa tek onda odlučujete.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="cmp" data-reveal&gt;
+      &lt;div class="cmp-head"&gt;
+        &lt;div&gt;&lt;/div&gt;
+        &lt;div class="cmp-col old"&gt;Klasičan dizajner&lt;/div&gt;
+        &lt;div class="cmp-col new"&gt;Dizajn konkurs&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="cmp-row" data-cmp&gt;&lt;div class="cmp-label"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"&gt;&lt;path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;/svg&gt;&lt;span&gt;Kad vidite dizajn&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell old"&gt;&lt;i class="mk no"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;path d="M7 7l10 10M17 7L7 17"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Tek kad platite&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell new"&gt;&lt;i class="mk ok"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M5 12.5l4.5 4.5L19 7.5"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Pre nego što platite&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="cmp-row" data-cmp&gt;&lt;div class="cmp-label"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"&gt;&lt;rect x="3.5" y="4.5" width="7" height="7" rx="1.5"/&gt;&lt;rect x="13.5" y="4.5" width="7" height="7" rx="1.5"/&gt;&lt;rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/&gt;&lt;rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/&gt;&lt;/svg&gt;&lt;span&gt;Broj opcija&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell old"&gt;&lt;i class="mk no"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;path d="M7 7l10 10M17 7L7 17"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Jedna&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell new"&gt;&lt;i class="mk ok"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M5 12.5l4.5 4.5L19 7.5"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;5 najboljih od desetine&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="cmp-row" data-cmp&gt;&lt;div class="cmp-label"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"&gt;&lt;path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/&gt;&lt;/svg&gt;&lt;span&gt;Vaš ukus&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell old"&gt;&lt;i class="mk no"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;path d="M7 7l10 10M17 7L7 17"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Nadate se da će pogoditi&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell new"&gt;&lt;i class="mk ok"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M5 12.5l4.5 4.5L19 7.5"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Birate ono što vam se sviđa&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="cmp-row" data-cmp&gt;&lt;div class="cmp-label"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"&gt;&lt;path d="M3.5 12.2V4.5a1 1 0 011-1h7.7l8.3 8.3-8.5 8.5z"/&gt;&lt;circle cx="8" cy="8" r="1.4"/&gt;&lt;/svg&gt;&lt;span&gt;Budžet&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell old"&gt;&lt;i class="mk no"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;path d="M7 7l10 10M17 7L7 17"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Određuje dizajner&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell new"&gt;&lt;i class="mk ok"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M5 12.5l4.5 4.5L19 7.5"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Određujete vi&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="cmp-row" data-cmp&gt;&lt;div class="cmp-label"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"&gt;&lt;path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/&gt;&lt;path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/&gt;&lt;/svg&gt;&lt;span&gt;Provera kvaliteta&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell old"&gt;&lt;i class="mk no"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;path d="M7 7l10 10M17 7L7 17"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Niko ne proverava&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell new"&gt;&lt;i class="mk ok"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M5 12.5l4.5 4.5L19 7.5"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Mentori biraju najbolje&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="cmp-row" data-cmp&gt;&lt;div class="cmp-label"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"&gt;&lt;path d="M20 12a8 8 0 11-2.3-5.6M20 4.5v4h-4"/&gt;&lt;/svg&gt;&lt;span&gt;Ako vam se ne svidi&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell old"&gt;&lt;i class="mk no"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;path d="M7 7l10 10M17 7L7 17"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Krećete ispočetka&lt;/span&gt;&lt;/div&gt;&lt;div class="cmp-cell new"&gt;&lt;i class="mk ok"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M5 12.5l4.5 4.5L19 7.5"/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;Tražimo još rešenja&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="light" id="kako-funkcionise"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head center"&gt;&lt;h2 data-reveal&gt;Od forme do gotovog dizajna za &lt;em&gt;7 dana&lt;/em&gt;&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class="nd-steps"&gt;
+      &lt;div class="step" data-stagger&gt;
+        &lt;div class="visual"&gt;&lt;div class="mini-form nd-mf"&gt;&lt;label&gt;Čime se bavite?&lt;span&gt;Stomatološka ordinacija&lt;/span&gt;&lt;/label&gt;&lt;div class="mf-row"&gt;&lt;label&gt;Budžet&lt;span&gt;500&amp;nbsp;€&lt;/span&gt;&lt;/label&gt;&lt;label&gt;Rok&lt;span&gt;Mesec dana&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class="mf-btn"&gt;Pošalji&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="body"&gt;&lt;h3&gt;Popunite formu&lt;/h3&gt;&lt;p&gt;Za 5 minuta opišete biznis, kakav sajt vam treba, budžet i rok.&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="step" data-stagger&gt;
+        &lt;div class="visual"&gt;&lt;div class="nd-working"&gt;&lt;div class="w-row"&gt;&lt;i class="g1"&gt;&lt;/i&gt;&lt;span&gt;Marko radi rešenje…&lt;/span&gt;&lt;/div&gt;&lt;div class="w-row"&gt;&lt;i class="g2"&gt;&lt;/i&gt;&lt;span&gt;Ana radi rešenje…&lt;/span&gt;&lt;/div&gt;&lt;div class="w-row"&gt;&lt;i class="g3"&gt;&lt;/i&gt;&lt;span&gt;Stefan radi rešenje…&lt;/span&gt;&lt;/div&gt;&lt;div class="w-more"&gt;+ još 24 dizajnera&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="body"&gt;&lt;h3&gt;Dizajneri rade rešenja&lt;/h3&gt;&lt;p&gt;Vaš projekat ide u zajednicu od 200+ dizajnera, a svako zainteresovan radi svoj predlog.&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="step" data-stagger&gt;
+        &lt;div class="visual"&gt;&lt;div class="nd-five"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i class="on"&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;5 najboljih&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="body"&gt;&lt;h3&gt;Dobijate 5 najboljih&lt;/h3&gt;&lt;p&gt;Mentori i ja pregledamo sva rešenja i za 7 dana vam šaljemo 5 najboljih.&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="step" data-stagger&gt;
+        &lt;div class="visual"&gt;&lt;div class="nd-deal"&gt;&lt;b&gt;Izabrali ste dizajn&lt;/b&gt;&lt;small&gt;Nastavljate sa dizajnerom&lt;/small&gt;&lt;div class="d-bar"&gt;&lt;em&gt;&lt;/em&gt;&lt;/div&gt;&lt;span&gt;✓ Sajt u izradi&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="body"&gt;&lt;h3&gt;Birate i nastavljate&lt;/h3&gt;&lt;p&gt;Otkupite rešenje koje vam se sviđa i sa tim dizajnerom završite ceo sajt.&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="dark" id="budzet"&gt;
+  &lt;div class="wrap budget-grid"&gt;
+    &lt;div&gt;
+      &lt;h2 data-reveal&gt;Vi birate budžet. Budžet bira &lt;em&gt;ko će raditi.&lt;/em&gt;&lt;/h2&gt;
+      &lt;p class="lead" data-reveal style="margin-top:24px"&gt;Sa manjim budžetom javljaju se uglavnom dizajneri koji su na početku. Što je veći budžet, to je više prijava i javljaju se sve bolji i iskusniji dizajneri. U oba slučaja vidite šta kupujete pre nego što platite.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="budget" id="budgetViz" aria-label="Sa budžetom od 300&amp;nbsp;€ okvirno 7 prijava, sa 1.000&amp;nbsp;€ oko 200 prijava od kojih 3 napredna dizajnera"&gt;
+      &lt;div class="b-top"&gt;
+        &lt;div class="b-amount"&gt;&lt;small&gt;Vaš budžet&lt;/small&gt;&lt;b&gt;&lt;span id="bAmount"&gt;300&lt;/span&gt;&amp;nbsp;€&lt;/b&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="inbox"&gt;
+        &lt;div class="ib-head"&gt;&lt;b&gt;Prijave za: Sajt za ordinaciju&lt;/b&gt;&lt;span class="ib-count"&gt;&lt;span id="bApps"&gt;7&lt;/span&gt; prijava&lt;/span&gt;&lt;/div&gt;
+        &lt;div id="bRows"&gt;&lt;/div&gt;
+        &lt;div class="ib-foot" id="bFoot"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="b-track"&gt;&lt;em id="bFill"&gt;&lt;/em&gt;&lt;span&gt;300&amp;nbsp;€&lt;/span&gt;&lt;span&gt;500&amp;nbsp;€&lt;/span&gt;&lt;span&gt;750&amp;nbsp;€&lt;/span&gt;&lt;span&gt;1.000&amp;nbsp;€+&lt;/span&gt;&lt;/div&gt;
+      &lt;p class="b-note"&gt;Minimalni budžet je 300&amp;nbsp;€. Brojevi su okvirni.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="guar"&gt;
+  &lt;div class="wrap guar-grid"&gt;
+    &lt;div class="guar-txt"&gt;
+      &lt;span class="guar-tag"&gt;Naša garancija&lt;/span&gt;
+      &lt;h2 data-reveal&gt;Tražimo dok ne nađete &lt;em&gt;svoj ukus&lt;/em&gt;&lt;/h2&gt;
+      &lt;p data-reveal&gt;Ne sviđa vam se nijedno od 5 rešenja? Šaljemo još. I tako dok ne kažete „to je to“.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="gx" id="guarViz" aria-hidden="true"&gt;
+      &lt;div class="gx-step"&gt;&lt;span class="gx-label"&gt;Prvih 5 rešenja&lt;/span&gt;&lt;div class="gx-row r1"&gt;&lt;div class="gx-card t-light"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="gx-card t-dark"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="gx-card t-warm"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="gx-card t-rose"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="gx-card t-fluo"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class="gx-no"&gt;✕ Ništa mi se ne sviđa&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="gx-arrow"&gt;&lt;span&gt;Tražimo još&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="gx-step"&gt;&lt;span class="gx-label"&gt;Novih 5 rešenja&lt;/span&gt;&lt;div class="gx-row r2"&gt;&lt;div class="gx-card t-light"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="gx-card t-dark"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="gx-card t-warm pick"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;✓ Ovaj!&lt;/span&gt;&lt;/div&gt;&lt;div class="gx-card t-rose"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="gx-card t-fluo"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="dark" hidden&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head center"&gt;
+      &lt;h2 data-reveal&gt;200+ dizajnera iz &lt;em&gt;naše zajednice&lt;/em&gt;&lt;/h2&gt;
+      &lt;p class="lead" data-reveal&gt;Svi su prošli Nauči Dizajn edukaciju, a svako rešenje pre nego što stigne do vas pregledamo mentori i ja.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="nd-gallery"&gt;
+      &lt;div class="g-ph" data-stagger&gt;&lt;span&gt;Primer sajta&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="g-ph" data-stagger&gt;&lt;span&gt;Primer sajta&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="g-ph" data-stagger&gt;&lt;span&gt;Primer sajta&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="g-ph" data-stagger&gt;&lt;span&gt;Primer sajta&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="g-ph" data-stagger&gt;&lt;span&gt;Primer sajta&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="g-ph" data-stagger&gt;&lt;span&gt;Primer sajta&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="light" id="pitanja"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head center"&gt;&lt;h2 data-reveal&gt;Česta &lt;em&gt;pitanja&lt;/em&gt;&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class="faq"&gt;
+      &lt;div class="faq-item"&gt;&lt;button class="faq-q"&gt;Koliko košta objava projekta?&lt;span class="pm"&gt;+&lt;/span&gt;&lt;/button&gt;&lt;div class="faq-a"&gt;&lt;p&gt;Za prvih 10 biznisa objava je besplatna. Dizajneru plaćate samo rešenje koje izaberete, u okviru budžeta koji ste sami odredili.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="faq-item"&gt;&lt;button class="faq-q"&gt;Koliki je minimalni budžet?&lt;span class="pm"&gt;+&lt;/span&gt;&lt;/button&gt;&lt;div class="faq-a"&gt;&lt;p&gt;300&amp;nbsp;€. Što je budžet veći, to je više prijava i iskusnijih dizajnera.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="faq-item"&gt;&lt;button class="faq-q"&gt;Šta tačno otkupljujem?&lt;span class="pm"&gt;+&lt;/span&gt;&lt;/button&gt;&lt;div class="faq-a"&gt;&lt;p&gt;Dizajn prve stranice i pravac koji vam se sviđa. Ostatak sajta završavate sa istim dizajnerom, dok ne budete zadovoljni. U formi birate da li vam treba samo dizajn ili dizajn i sajt spreman za objavu.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="faq-item"&gt;&lt;button class="faq-q"&gt;Šta ako mi se nijedno rešenje ne svidi?&lt;span class="pm"&gt;+&lt;/span&gt;&lt;/button&gt;&lt;div class="faq-a"&gt;&lt;p&gt;Tražimo još rešenja. Garantujemo da ćemo vam naći dizajnera po vašem ukusu.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="faq-item"&gt;&lt;button class="faq-q"&gt;Koliko sve traje?&lt;span class="pm"&gt;+&lt;/span&gt;&lt;/button&gt;&lt;div class="faq-a"&gt;&lt;p&gt;5 najboljih rešenja dobijate za 7 dana. Rok za ceo sajt birate sami u formi.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="faq-item"&gt;&lt;button class="faq-q"&gt;Ko su dizajneri?&lt;span class="pm"&gt;+&lt;/span&gt;&lt;/button&gt;&lt;div class="faq-a"&gt;&lt;p&gt;Dizajneri iz Nauči Dizajn zajednice, koji su prošli našu edukaciju. Mentori i ja pregledamo svako rešenje pre nego što stigne do vas.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="faq-item"&gt;&lt;button class="faq-q"&gt;Da li radite i logo ili brending?&lt;span class="pm"&gt;+&lt;/span&gt;&lt;/button&gt;&lt;div class="faq-a"&gt;&lt;p&gt;Ne. Ovde se rade samo dizajn i izrada sajtova.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="dark final"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;h2 data-reveal&gt;Opišite projekat danas. Za 7 dana &lt;em&gt;birate između 5 dizajna.&lt;/em&gt;&lt;/h2&gt;
+    &lt;div class="cta-row" data-reveal&gt;
+      &lt;a class="btn btn-lg" href="https://www.naucidizajn.com/web-projekat-b"&gt;Prijavite projekat besplatno &lt;span class="arr"&gt;→&lt;/span&gt;&lt;/a&gt;
+      &lt;p class="micro"&gt;Besplatno za prvih 10 biznisa&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+  &lt;div class="wrap"&gt;
+    &lt;img src="https://nauci-dizajn-vercel.vercel.app/assets/nd-logo.svg" alt="Nauči Dizajn"&gt;
+    &lt;span&gt;© 2026 Nauči Dizajn™&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+&lt;/div&gt;</textarea></section>
+<section><h2>4. Page Settings → Custom Code → Before &lt;/body&gt; tag</h2><p>6.748 znakova</p><button data-i="3">Kopiraj</button><textarea readonly id="t3">&lt;script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, c = document) =&gt; c.querySelector(s);
+  const $$ = (s, c = document) =&gt; [...c.querySelectorAll(s)];
+
+  /* nav */
+  const nav = $("#nav");
+  const onScroll = () =&gt; nav.classList.toggle("scrolled", window.scrollY &gt; 20);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* FAQ */
+  $$(".faq-item").forEach((item) =&gt; {
+    const q = $(".faq-q", item), a = $(".faq-a", item);
+    q.addEventListener("click", () =&gt; {
+      const open = item.classList.toggle("open");
+      if (window.gsap &amp;&amp; !reduce) gsap.to(a, { height: open ? "auto" : 0, duration: 0.45, ease: "power3.out" });
+      else a.style.height = open ? "auto" : "0";
+    });
+  });
+
+  /* budget visualization: inbox of applications */
+  const LV = [[300, 7, 0, 0], [500, 32, 8, 0], [750, 80, 29, 1], [1000, 140, 57, 3]]; // budget, beginners, mid, advanced (approx.)
+  const names = ["Marko","Ana","Stefan","Milica","Luka","Jelena","Nemanja","Teodora","Vuk","Katarina","Petar","Sara","Filip","Mina","Ognjen","Tamara","Đorđe","Ivana","Maja","Dušan","Jovana","Lazar","Nina"];
+  const cols = ["#7A6D54","#4E5C7A","#74547A","#797A54","#3D403C","#AD9A78","#7689B2","#9C73A2"];
+  const thumbs = { n: "radial-gradient(circle at 35% 30%,#fff 0 6%,#DBFF00 22%,#3D403C 70%)", s: "linear-gradient(135deg,#b9d6ea,#7689B2)", p: "#E0DAC8" };
+  const labels = { n: "Napredni", s: "Srednji", p: "Početnik" };
+  let lastStep = -1;
+  const lerp = (a, b, t) =&gt; a + (b - a) * t;
+  const render = (budget) =&gt; {
+    let i = 0; while (i &lt; LV.length - 2 &amp;&amp; budget &gt; LV[i + 1][0]) i++;
+    const [b0, p0, s0, n0] = LV[i], [b1, p1, s1, n1] = LV[i + 1];
+    const t = Math.min(1, Math.max(0, (budget - b0) / (b1 - b0)));
+    const total = Math.round(lerp(p0 + s0 + n0, p1 + s1 + n1, t));
+    const step = LV.reduce((acc, l, k) =&gt; (budget &gt;= l[0] - 1 ? k : acc), 0);
+    $("#bAmount").textContent = budget &gt;= 995 ? "1.000" : String(Math.round(budget / 10) * 10);
+    $("#bApps").textContent = total;
+    $("#bFill").style.width = ((budget - 300) / 700) * 100 + "%";
+    $("#bFoot").textContent = total &gt; 5 ? `+ još ${total - 5} prijava` : "";
+    if (step === lastStep) return;
+    lastStep = step;
+    const [, p, sm, n] = LV[step];
+    const rows = [];
+    for (let k = 0; k &lt; n; k++) rows.push("n");
+    for (let k = 0; k &lt; sm &amp;&amp; rows.length &lt; 5; k++) rows.push("s");
+    for (let k = 0; k &lt; p &amp;&amp; rows.length &lt; 5; k++) rows.push("p");
+    $("#bRows").innerHTML = rows.map((c, k) =&gt; {
+      const nm = names[(k * 5 + step * 3) % names.length];
+      return `&lt;div class="ib-row ${c}" style="animation-delay:${k * 60}ms"&gt;&lt;div class="av" style="background:${cols[k % cols.length]}"&gt;${nm[0]}&lt;/div&gt;&lt;div&gt;&lt;strong&gt;${nm}&lt;/strong&gt;&lt;small&gt;Rešenje poslato&lt;/small&gt;&lt;/div&gt;&lt;span class="lv ${c}"&gt;${labels[c]}&lt;/span&gt;&lt;div class="thumb" style="background:${thumbs[c]}"&gt;&lt;/div&gt;&lt;/div&gt;`;
+    }).join("");
+  };
+
+  if (!window.gsap || reduce) { render(1000); return; }
+  render(300);
+
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.15, easing: (t) =&gt; Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    window.lenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) =&gt; lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach((a) =&gt; a.addEventListener("click", (e) =&gt; {
+      const id = a.getAttribute("href");
+      if (id.length &gt; 1 &amp;&amp; $(id)) { e.preventDefault(); lenis.scrollTo(id, { offset: -80 }); }
+    }));
+  }
+
+  /* hero */
+  const h1 = $("[data-split]");
+  const splitNode = (node) =&gt; {
+    [...node.childNodes].forEach((n) =&gt; {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) =&gt; {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement("span"); w.className = "split-word";
+          const i = document.createElement("span"); i.textContent = part; w.appendChild(i); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) splitNode(n);
+    });
+  };
+  splitNode(h1);
+  gsap.timeline({ defaults: { ease: "power4.out" } })
+    .from(".hero .pill", { y: 20, opacity: 0, duration: 0.8 })
+    .from(".split-word &gt; span", { y: 40, opacity: 0, duration: 1, stagger: 0.06 }, "-=0.5")
+    .from(".hero [data-fade]:not(.pill)", { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, "-=0.7")
+    .from(".fan-card", { y: 160, opacity: 0, rotate: 0, duration: 1.1, stagger: 0.08 }, "-=0.6");
+
+  /* reveals */
+  $$("[data-reveal]").forEach((el) =&gt; gsap.from(el, { y: 48, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
+  const groups = new Map();
+  $$("[data-stagger]").forEach((el) =&gt; { const p = el.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(el); });
+  groups.forEach((els, p) =&gt; gsap.from(els, { y: 60, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: p, start: "top 85%" } }));
+  gsap.from("[data-cmp]", { y: 24, opacity: 0, duration: 0.6, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".cmp", start: "top 75%" } });
+
+  /* budget grows with scroll */
+  const state = { b: 300 };
+  gsap.to(state, { b: 1000, ease: "none", onUpdate: () =&gt; render(state.b),
+    scrollTrigger: { trigger: window.innerWidth &lt; 960 ? "#budgetViz" : "#budzet", start: "center center", end: "+=650", scrub: 0.4, pin: true, anticipatePin: 1 } });
+
+  /* guarantee story: first round dims, second round arrives, one gets picked */
+  const gtl = gsap.timeline({ scrollTrigger: { trigger: "#guarViz", start: "top 75%" } });
+  gtl.from("#guarViz .gx-step:first-child", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" })
+     .from("#guarViz .gx-no", { scale: 0, rotate: -20, duration: 0.4, ease: "back.out(2)" }, "+=0.3")
+     .from("#guarViz .gx-arrow", { y: -10, opacity: 0, duration: 0.4 }, "+=0.1")
+     .from("#guarViz .gx-step:last-child", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" })
+     .from("#guarViz .r2 .gx-card", { y: 20, opacity: 0, duration: 0.4, stagger: 0.07 }, "-=0.3")
+     .from("#guarViz .gx-card.pick span", { scale: 0, duration: 0.4, ease: "back.out(2)" });
+
+  window.addEventListener("load", () =&gt; ScrollTrigger.refresh());
+})();
+&lt;/script&gt;</textarea></section>
+<section><h2>5. Page Settings → SEO Settings → Title Tag</h2><p>60 znakova</p><button data-i="4">Kopiraj</button><textarea readonly id="t4">Nađite dizajnera: 5 gotovih dizajna za 7 dana | Nauči Dizajn</textarea></section>
+<section><h2>6. Page Settings → SEO Settings → Meta Description</h2><p>122 znakova</p><button data-i="5">Kopiraj</button><textarea readonly id="t5">Opišite kakav vam sajt treba. Desetine dizajnera rade rešenje, a mi vam za 7 dana šaljemo 5 najboljih. Sami birate budžet.</textarea></section>
+<section><h2>7. Page Settings → Open Graph → Title</h2><p>43 znakova</p><button data-i="6">Kopiraj</button><textarea readonly id="t6">Ne birajte dizajnera. Birajte gotov dizajn.</textarea></section>
+<section><h2>8. Page Settings → Open Graph → Description</h2><p>62 znakova</p><button data-i="7">Kopiraj</button><textarea readonly id="t7">5 najboljih dizajna za vaš sajt za 7 dana. Sami birate budžet.</textarea></section>
+<section><h2>9. Page Settings → Open Graph → Image URL</h2><p>51 znakova</p><button data-i="8">Kopiraj</button><textarea readonly id="t8">https://nauci-dizajn-vercel.vercel.app/og-image.jpg</textarea></section>
+<script>document.querySelectorAll("button").forEach(b=>b.onclick=async()=>{const t=document.getElementById("t"+b.dataset.i);try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand("copy")}b.textContent="Kopirano ✓";b.className="ok"})</script>
