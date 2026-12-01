@@ -43,6 +43,9 @@ const vercel = {
   headers: [
     { source: "/assets/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     { source: "/wf/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    // fontove koriste i druge ND stranice (app.naucidizajn.com dashboard), a fontovi sa drugog domena traže CORS
+    { source: "/wf/(.*)\\.(ttf|otf|woff|woff2)", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
+    { source: "/assets/fonts/(.*)", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
     { source: "/(styles|main)\\.(css|js)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
     { source: "/nadji-dizajnera/(.*)\\.(css|js)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
   ],
