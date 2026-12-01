@@ -1,0 +1,12 @@
+<svg width="98" height="75" viewBox="0 0 98 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="4.47119" y="5.33789" width="88" height="64" fill="#313330"/>
+<rect x="4.47119" y="5.33789" width="88" height="64" stroke="#BAA6FC" stroke-width="2"/>
+<path d="M0.882812 0.578125L8.88281 0.578125V8.57812H0.882812L0.882812 0.578125Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.88281 2.57812H2.88281V6.57812H6.88281V2.57812ZM0.882812 0.578125L0.882812 8.57812H8.88281V0.578125L0.882812 0.578125Z" fill="#BAA6FC"/>
+<path d="M87.8867 66.2002H95.8867V74.2002H87.8867V66.2002Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M93.8867 68.2002H89.8867V72.2002H93.8867V68.2002ZM87.8867 66.2002V74.2002H95.8867V66.2002H87.8867Z" fill="#BAA6FC"/>
+<path d="M89.3413 0.725586L97.3413 0.725586V8.72559H89.3413V0.725586Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M95.3413 2.72559H91.3413V6.72559H95.3413V2.72559ZM89.3413 0.725586V8.72559H97.3413V0.725586L89.3413 0.725586Z" fill="#BAA6FC"/>
+<path d="M1 66H9V74H1L1 66Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7 68H3V72H7V68ZM1 66L1 74H9V66H1Z" fill="#BAA6FC"/>
+</svg>

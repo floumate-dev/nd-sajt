@@ -13,6 +13,15 @@
       ]
     },
     {
+      "source": "/wf/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/(styles|main)\\.(css|js)",
       "headers": [
         {
@@ -59,17 +68,17 @@
     },
     {
       "source": "/ai-dizajnira-ti-zaradujes---webinar-jul-2026",
-      "destination": "/ai-dizajnira-ti-zaradjujes-webinar",
+      "destination": "/ai-dizajnira-ti-zaradjujes-webinar-a",
       "statusCode": 301
     },
     {
       "source": "/ai-dizajnira-ti-zaradjujes-webinar-jul-2026",
-      "destination": "/ai-dizajnira-ti-zaradjujes-webinar",
+      "destination": "/ai-dizajnira-ti-zaradjujes-webinar-a",
       "statusCode": 301
     },
     {
       "source": "/ai-dizajnira-ti-zaradjujes-webinar-septembar-2026",
-      "destination": "/ai-dizajnira-ti-zaradjujes-webinar",
+      "destination": "/ai-dizajnira-ti-zaradjujes-webinar-a",
       "statusCode": 301
     },
     {
@@ -94,7 +103,7 @@
     },
     {
       "source": "/embed-stripe-checkout",
-      "destination": "/order-bumps",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -109,7 +118,7 @@
     },
     {
       "source": "/ui-ux-kurs-pretplata-test-jun-2026-b1",
-      "destination": "/ui-ux-kurs-pretplata-test-jun-2026-embed1",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -124,12 +133,12 @@
     },
     {
       "source": "/ui-ux-kurs-pretplata-test-jun-2026-pre-checkout",
-      "destination": "/ui-ux-kurs-pretplata-test-jun-2026-b1",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/ui-ux-kurs-pretplata-test-jun-2026",
-      "destination": "/ui-ux-kurs-pretplata-test-jun-2026-a",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -149,7 +158,7 @@
     },
     {
       "source": "/webflow-quiz-thank-you",
-      "destination": "/webflow-quiz-trening",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -189,7 +198,7 @@
     },
     {
       "source": "/web-design-webinar-postajem-web-dizajner",
-      "destination": "/webinar-webflow-kakodo3000mesecno",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -204,7 +213,7 @@
     },
     {
       "source": "/licni-brend-kurs",
-      "destination": "/instant-klijenti",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -224,17 +233,17 @@
     },
     {
       "source": "/source-fajlovi-fgma-kurs",
-      "destination": "/source-fajlovi-figma-kurs",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/capcut-kurs-black-friday-payment",
-      "destination": "/capcut-kurs-black-friday-2024",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/logo-design-kurs-black-friday-payment",
-      "destination": "/logo-design-kurs-black-friday-2024",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -244,22 +253,22 @@
     },
     {
       "source": "/ui-ux-kurs-black-friday-payment",
-      "destination": "/ui-ux-kurs-black-friday-2024",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/web-design-kurs-black-friday-payment",
-      "destination": "/web-design-kurs-black-friday-2024",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/webflow-webinar-postajem-web-dizajner",
-      "destination": "/web-design-webinar-postajem-web-dizajner",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/mentroship-checkouts",
-      "destination": "/mentorship-checkouts",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -269,7 +278,7 @@
     },
     {
       "source": "/ui-ux-webinar-gift",
-      "destination": "/postajem-ui-ux-dizajner",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -279,17 +288,17 @@
     },
     {
       "source": "/mentorstvo-individualno-copy",
-      "destination": "/webflo-kurs-pre-order-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/mentorstvo-individualno-checkout-copy",
-      "destination": "/mentorstvo-individualno-6-meseci-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/webflo-kurs-pre-order-checkout",
-      "destination": "/after-effects-kurs-pre-order-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -299,7 +308,7 @@
     },
     {
       "source": "/ui-ux-kurs-standard-checkout-copy",
-      "destination": "/web-design-standard-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -309,7 +318,7 @@
     },
     {
       "source": "/mentorstvo-grupno",
-      "destination": "/mentorstvo-grupno-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -324,27 +333,27 @@
     },
     {
       "source": "/web-design-standard-checkout",
-      "destination": "/web-design-kurs-standard-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/photoshop-kurs-checkout",
-      "destination": "/photoshop-kurs-standard-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/photoshop-ui-ux-bundle",
-      "destination": "/photoshop-ui-ux-bundle-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/ui-ux-kurs-standard-checkout-copy-2",
-      "destination": "/after-effects-kurs-standard-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/koristi-photoshop-besplatno",
-      "destination": "/blog/sve-isto-kao-photoshop-ali-besplatno",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -354,12 +363,12 @@
     },
     {
       "source": "/mentorstvo-individualno",
-      "destination": "/mentorstvo-individualno-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/photoshop-premier-pro-bundle",
-      "destination": "/photoshop-premier-pro-bundle-checkout",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -369,7 +378,7 @@
     },
     {
       "source": "/web-karijera-landing",
-      "destination": "/web-karijera-leads",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -378,192 +387,7 @@
       "statusCode": 301
     },
     {
-      "source": "/web-design-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/ui-ux-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/after-effects-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/illustrator-i-logo-dizajn",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/besplatan-figma-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-mini-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/capcut",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/premiere-pro-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/premiere-pro",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/photoshop-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/biznis-engleski-kurs",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/web-karijera",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/ui-ux-kurs-b",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/ui-ux-kurs-tiktok",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/kurs-licnog-brenda---waitlist",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/portolio-lp",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/home-action",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/new-year-home",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/web-design-kurs-rodjendan",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-kurs-black-friday-2024",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/ui-ux-kurs-black-friday",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/kurs-dizajna-aplikacija-black-friday",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webinar-od-nule-do-prvog-dizajn-klijenta",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-webinar-jul-2024",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-webinar-jul-2025",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-webinar-postajem-webflow-developer",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/web-design-webinar",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-webinar-besplatna-konsultacija",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/web-dizajn-webinar-besplatna-konsultacija",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-webinar-konsultacija",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webinar-uiux-septembar-2025",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webinar-web-design-novembar-2025",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webinar-webflow-novembar-2025",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webinar-uiux-april-2026",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/uiux-webinar-april-2026",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/portfolio-webinar",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/live-event-3",
+      "source": "/home",
       "destination": "/",
       "statusCode": 301
     },
@@ -573,87 +397,172 @@
       "statusCode": 301
     },
     {
+      "source": "/after-effects-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/besplatan-cas-dizajna-aplikacija",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/besplatan-cas-dizajna-aplikacija-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/besplatan-cas-logo-dizajna",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/besplatan-cas-logo-dizajna-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/besplatan-figma-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/biznis-engleski-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/capcut",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/logo-design-pro",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/logo-design-starter",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/logo-design-ultra",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/motion-design-starter",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/personal-brand",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/ui-ux-pro",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/ui-ux-starter",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/ui-ux-ultra",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/web-design-pro",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/web-design-starter",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/web-design-ultra",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/webflow-pro",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/webflow-starter",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/webflow-ultra",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/components",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/dan-otvorenih-vrata-april-2026",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/upwork-competition",
+      "source": "/dan-otvorenih-vrata-april-2026-thank-you",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/sdr-leads",
+      "source": "/giveaway-jun-2026",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/webinar-a",
+      "source": "/giveaway-jun-2026-uspesna-prijava",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/webinar-b",
+      "source": "/giveaway-maj-2026",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/ui-ux-trening-prijava",
+      "source": "/giveaway-maj-2026-uspesna-prijava",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/web-design-trening-prijava",
+      "source": "/home-action",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/webflow-trening-prijava",
+      "source": "/illustrator-i-logo-dizajn",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/logo-design-trening-prijava",
+      "source": "/instant-klijenti",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/ui-ux-trening",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/web-design-trening",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-trening",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/logo-design-trening",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/ui-ux-kviz-rezultat",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/web-design-kviz-rezultat",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/webflow-kviz-rezultat",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/logo-design-kviz-rezultat",
+      "source": "/instant-klijenti-thank-you",
       "destination": "/",
       "statusCode": 301
     },
@@ -663,7 +572,232 @@
       "statusCode": 301
     },
     {
-      "source": "/webflow-free-mini-kurs",
+      "source": "/kurs-dizajna-aplikacija-black-friday",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kurs-licnog-brenda---waitlist",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kursevi",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/licni-brend-prijava",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/licni-brend-webinar",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-event-3",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/logo-design-kviz-rezultat",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/logo-design-trening",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/logo-design-trening-prijava",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/new-year-home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/order-bumps",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/order-bumps-ty-test",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/photoshop-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio-preorder",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio-vip",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio-webinar",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio-webinar-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portolio-lp",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/premiere-pro",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/premiere-pro-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preorder-checkout",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quiz",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sdr-leads",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/source-fajlovi-figma-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/source-fajlovi-ui-ux-webinar",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/style-guide/form-validation",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/test-a",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/test-automation-page",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/test-b",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-upsell-pro",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-upsell-ultra",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-kurs-b",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-kurs-black-friday",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-kurs-pretplata-test-jun-2026-embed",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-kurs-pretplata-test-jun-2026-native",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-kurs-pretplata-test-jun-2026-native1",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-kurs-tiktok",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-kviz-rezultat",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-resursi",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-trening",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-trening-prijava",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-webinar-april-2026-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ui-ux-webinar-septembar-2025-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uiux-webinar-april-2026",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uiux-webinar-april-2026-thank-you",
       "destination": "/",
       "statusCode": 301
     },
@@ -673,7 +807,22 @@
       "statusCode": 301
     },
     {
-      "source": "/win-your-money-back",
+      "source": "/uiux-zadaci-za-vezbanje-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/untitled",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/upwork-competition",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wall-of-love",
       "destination": "/",
       "statusCode": 301
     },
@@ -693,37 +842,192 @@
       "statusCode": 301
     },
     {
-      "source": "/ui-ux-kurs-pretplata-test-jun-2026-native",
+      "source": "/web-design-kurs",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/ui-ux-kurs-pretplata-test-jun-2026-embed",
+      "source": "/web-design-kurs-rodjendan",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/ui-ux-kurs-pretplata-test-jun-2026-native1",
+      "source": "/web-design-kviz-rezultat",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/components",
+      "source": "/web-design-trening",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/untitled",
+      "source": "/web-design-trening-prijava",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/test-a",
+      "source": "/web-design-webinar",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/test-b",
+      "source": "/web-dizajn-izazov-ty",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/web-dizajn-izazov-ty-test",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/web-dizajn-webinar-besplatna-konsultacija",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/web-dizajn-webinar-novembar-2025-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/web-karijera",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-besplatan-kurs-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-free-mini-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-kurs-black-friday-2024",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-kurs-w-bf-update",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-kviz-rezultat",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-mini-kurs",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-source-fajlovi",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-trening",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-trening-prijava",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-webinar-besplatna-konsultacija",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-webinar-jul-2024",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-webinar-jul-2025",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-webinar-jul-2025-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-webinar-konsultacija",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-webinar-konsultacija-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-webinar-novembar-2025-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webflow-webinar-postajem-webflow-developer",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webinar-a",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webinar-b",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webinar-od-nule-do-prvog-dizajn-klijenta",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webinar-uiux-april-2026",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webinar-uiux-septembar-2025",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webinar-web-design-novembar-2025",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/webinar-webflow-novembar-2025",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/win-your-money-back",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/zakazan-poziv-pavle",
       "destination": "/",
       "statusCode": 301
     },
@@ -731,12 +1035,77 @@
       "source": "/arsa/:path*",
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/blogs/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-tags/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rate-checkout/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mentorship-checkouts/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mentors-information/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/web-career-works/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/karijera-checkouts/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/web-karijera-checkouts/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/courses/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/legal-page/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/career/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "statusCode": 301
     }
   ],
   "rewrites": [
     {
-      "source": "/:path*",
-      "destination": "https://nauci-dizajn.webflow.io/:path*"
+      "source": "/find-a-designer",
+      "destination": "/en/find-a-designer/index.html"
     }
   ]
 }

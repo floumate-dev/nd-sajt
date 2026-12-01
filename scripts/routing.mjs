@@ -1,62 +1,57 @@
-// Raspored adresa za naucidizajn.com posle prebacivanja domena na Vercel (24.11.2026).
-// Iz ovoga se pravi vercel.json: `node scripts/build.mjs`.
+// Raspored adresa za naucidizajn.com posle prelaska sa Webflow-a na Vercel (konačan plan 01.12.2026).
+// Iz ovoga se pravi vercel.json (`node scripts/build.mjs`) i zamrznute stranice (`node scripts/freeze.mjs`).
 //
-//  1. Nikolin nov sajt (fajlovi u ovom folderu) ima prednost: /, /nadji-dizajnera, /assets/...
-//  2. HOME: stare stranice kurseva/webinara/treninga → / (Nikola: „sve Webflow i web design kurs stranice")
-//  3. WEBFLOW_REDIRECTS: postojećih 67 Webflow 301 redirect-a + /t i /go, prepisani tačno (pročitano sa
-//     nauci-dizajn.webflow.io 24.11). MORAJU biti ovde: Webflow ih vraća sa webflow.io adresom.
-//  4. Sve ostalo se tiho uzima sa Webflow-a (nauci-dizajn.webflow.io), adresa ostaje naucidizajn.com/...
+//  1. NIKOLA: Nikolin kod iz ovog foldera: /, /nadji-dizajnera, /find-a-designer (fajl en/find-a-designer).
+//  2. FROZEN: stranice koje ostaju, kao zamrznuta kopija objavljenog Webflow HTML-a (freeze.mjs).
+//  3. WEBFLOW_REDIRECTS: postojećih 67 Webflow 301 redirect-a, prepisani tačno (provereno uživo 01.12).
+//  4. EXTERNAL_WILDCARDS: /t i /go idu na dashboard (A/B testovi i /go linkovi).
+//  5. Sve ostale stare Webflow adrese (scripts/stare-adrese.json + OLD_PREFIXES) → / (Danilo 01.12).
+//  6. Sve nepoznato → 404 (zamrznuta Webflow 404 stranica).
 //
-// Danilo 24.11: stranice sa liste „ostaje" (webinar levak, Claude, web-projekat, uplata, mentorstvo, pozivi,
-// Skool, pravne, checkout, /go /t) NIKAD ne idu na redirect. Lista „pitaj Nikolu" ostaje na Webflow-u dok
-// Nikola ne odluči.
+// Danilo: stranice iz FROZEN (webinar levak, Claude, web-projekat, uplate, mentorstvo/pozivi, pravne,
+// checkout ai-web-design i mentorski-program, /go /t) NIKAD ne idu na redirect. build.mjs to proverava.
 
-export const WEBFLOW_ORIGIN = "https://nauci-dizajn.webflow.io";
+export const SITE = "https://www.naucidizajn.com";
 
-/** Nikad ne preusmeravati (provera u build.mjs: nijedna od ovih ne sme biti u HOME). */
-export const KEEP = [
-  "/ai-dizajnira-ti-zaradjujes-webinar", "/ai-dizajnira-ti-zaradjujes-webinar-a", "/ai-dizajnira-ti-zaradjujes-webinar-b",
-  "/ai-dizajnira-ti-zaradjujes-thank-you", "/ai-dizajnira-ti-zaradjujes-webinar-replay", "/ai-dizajnira-ti-zaradjujes-webinar-ponuda",
-  "/claude-besplatan-video", "/claude-besplatan-video-ty", "/claude", "/claude-ty",
-  "/web-projekat", "/web-projekat-b", "/web-projekat-hvala",
-  "/ai-uplatnica", "/uplata-primljena", "/ai-web-design", "/checkout/ai-web-design", "/ai-web-designer-waitlist", "/ai-web-designer-waitlist-thank-you",
-  "/mentorstvo", "/individualno-mentorstvo", "/individualno-mentorstvo-thank-you", "/prijava-za-individualno", "/individualno-prijava", "/grupno-mentorstvo",
-  "/consultations", "/consultations-ana", "/zakazan-poziv", "/zakazan-poziv-ana", "/consultations-auto", "/consultations-aleksandar", "/consultations-lazar", "/consultations-iclosed",
-  "/onboarding", "/2-days-trial", "/project-price-calculator",
+/** Nikolin kod (fajlovi u ovom folderu). Ključ = adresa, vrednost = fajl. */
+export const NIKOLA = {
+  "/": "index.html",
+  "/nadji-dizajnera": "nadji-dizajnera/index.html",
+  "/find-a-designer": "en/find-a-designer/index.html",
+};
+
+/** Zamrznute Webflow stranice (adresa na sajtu). 404 je posebna: postaje 404.html. */
+export const FROZEN = [
+  // webinar levak
+  "/ai-dizajnira-ti-zaradjujes-webinar-a", "/ai-dizajnira-ti-zaradjujes-webinar-b", "/ai-dizajnira-ti-zaradjujes-thank-you",
+  "/ai-dizajnira-ti-zaradjujes-webinar-replay", "/ai-dizajnira-ti-zaradjujes-webinar-ponuda",
+  // Claude opt-in
+  "/claude-besplatan-video", "/claude-besplatan-video-ty",
+  // AI Web Design, uplate
+  "/ai-web-design", "/checkout/ai-web-design", "/ai-web-designer-waitlist", "/ai-web-designer-waitlist-thank-you", "/2-days-trial",
+  "/ai-uplatnica", "/uplata-primljena", "/thank-you",
+  // web projekat (SR + EN) i kalkulator
+  "/web-projekat", "/web-projekat-b", "/web-projekat-hvala", "/web-project", "/web-project-b", "/web-project-thank-you",
+  "/project-price-calculator",
+  // mentorstvo i pozivi
+  "/mentorstvo", "/checkout/mentorski-program", "/individualno-mentorstvo", "/individualno-mentorstvo-thank-you",
+  "/prijava-za-individualno", "/individualno-prijava", "/grupno-mentorstvo", "/individualno-giveaway-poklon", "/no-1-1",
+  "/consultations", "/consultations-ana", "/consultations-aleksandar", "/consultations-lazar", "/consultations-dusan",
+  "/consultations-auto", "/consultations-iclosed",
+  "/zakazan-poziv", "/zakazan-poziv-ana", "/zakazan-poziv-aleksandar", "/zakazan-poziv-lazar", "/zakazan-poziv-dusan",
+  "/onboarding",
+  // pravne
   "/terms-conditions", "/privacy-policy", "/reklamacije",
-  "/preorder-checkout", "/portfolio-preorder", "/portfolio-vip",
-  // pitaj Nikolu — ostaje dok ne odluči
-  "/blog", "/wall-of-love", "/kursevi", "/instant-klijenti", "/quiz", "/giveaway-maj-2026", "/giveaway-jun-2026",
-  "/licni-brend-webinar", "/licni-brend-prijava", "/besplatan-cas-dizajna-aplikacija", "/besplatan-cas-logo-dizajna", "/order-bumps",
+  // A/B alat (dashboard /t/ probe)
+  "/ab-proba-a", "/ab-proba-b",
 ];
-/** Prefiksi koji ostaju (CMS kolekcije, blog). */
-export const KEEP_PREFIX = ["/checkout/", "/rate-checkout/", "/mentorship-checkouts/", "/blog/", "/blogs/", "/testimonials/", "/go/", "/t/"];
+export const NOT_FOUND = "/404";
 
-/** Stare stranice → nova početna. Konzervativno: prodajne/landing stranice kurseva, stari webinari, treninzi, testovi. */
-export const HOME = [
-  // kursevi
-  "/web-design-kurs", "/ui-ux-kurs", "/webflow-kurs", "/after-effects-kurs", "/illustrator-i-logo-dizajn", "/besplatan-figma-kurs",
-  "/webflow-mini-kurs", "/capcut", "/premiere-pro-kurs", "/premiere-pro", "/photoshop-kurs", "/biznis-engleski-kurs", "/web-karijera",
-  "/ui-ux-kurs-b", "/ui-ux-kurs-tiktok", "/kurs-licnog-brenda---waitlist", "/portolio-lp", "/home-action", "/new-year-home", "/web-design-kurs-rodjendan",
-  "/webflow-kurs-black-friday-2024", "/ui-ux-kurs-black-friday", "/kurs-dizajna-aplikacija-black-friday",
-  // stari webinari i konsultacije za webinare
-  "/webinar-od-nule-do-prvog-dizajn-klijenta", "/webflow-webinar-jul-2024", "/webflow-webinar-jul-2025", "/webflow-webinar-postajem-webflow-developer",
-  "/web-design-webinar", "/webflow-webinar-besplatna-konsultacija", "/web-dizajn-webinar-besplatna-konsultacija", "/webflow-webinar-konsultacija",
-  "/webinar-uiux-septembar-2025", "/webinar-web-design-novembar-2025", "/webinar-webflow-novembar-2025", "/webinar-uiux-april-2026",
-  "/uiux-webinar-april-2026", "/portfolio-webinar", "/live-event-3", "/2026", "/dan-otvorenih-vrata-april-2026", "/upwork-competition", "/sdr-leads",
-  "/webinar-a", "/webinar-b",
-  // treninzi i kvizovi
-  "/ui-ux-trening-prijava", "/web-design-trening-prijava", "/webflow-trening-prijava", "/logo-design-trening-prijava",
-  "/ui-ux-trening", "/web-design-trening", "/webflow-trening", "/logo-design-trening",
-  "/ui-ux-kviz-rezultat", "/web-design-kviz-rezultat", "/webflow-kviz-rezultat", "/logo-design-kviz-rezultat", "/jednominutni-kviz",
-  "/webflow-free-mini-kurs", "/uiux-zadaci-za-vezbanje", "/win-your-money-back",
-  // izazov i testovi
-  "/web-design-izazov", "/web-design-izazov-test", "/web-design-izazov-zakazi-poziv",
-  "/ui-ux-kurs-pretplata-test-jun-2026-native", "/ui-ux-kurs-pretplata-test-jun-2026-embed", "/ui-ux-kurs-pretplata-test-jun-2026-native1",
-  "/components", "/untitled", "/test-a", "/test-b",
+/** Prefiksi CMS kolekcija koje cele idu na / (i stavke koje ne znamo). /checkout/ NIJE ovde: 2 stavke ostaju. */
+export const OLD_PREFIXES = [
+  "/arsa/", "/blogs/", "/blog-tags/", "/testimonials/", "/rate-checkout/", "/mentorship-checkouts/", "/mentors-information/",
+  "/web-career-works/", "/karijera-checkouts/", "/web-karijera-checkouts/", "/courses/", "/legal-page/", "/career/", "/blog/",
 ];
-/** Prefiksi → / (test stranice). */
-export const HOME_PREFIX = ["/arsa/"];
 
 /** Postojeći Webflow 301 (stara → nova), tačno kako ih Webflow vraća; relativne putanje. */
 export const WEBFLOW_REDIRECTS = [
@@ -134,3 +129,6 @@ export const EXTERNAL_WILDCARDS = [
   ["/t/:path*", "https://naucidizajn-dashboard.vercel.app/t/:path*"],
   ["/go/:path*", "https://naucidizajn-dashboard.vercel.app/go/:path*"],
 ];
+
+/** Fajl zamrznute stranice za adresu: /checkout/ai-web-design → checkout/ai-web-design.html */
+export const frozenFile = (p) => (p === NOT_FOUND ? "404.html" : `${p.slice(1)}.html`);

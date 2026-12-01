@@ -1,47 +1,54 @@
 // Pravi vercel.json iz scripts/routing.mjs i ubacuje praćenje (GA, GTM, Meta, TikTok, Clarity, Hotjar…)
-// u Nikoline stranice. Pokretanje iz foldera projekta: `node scripts/build.mjs`.
+// u Nikoline stranice. Pokretanje iz foldera projekta: `node scripts/build.mjs`
+// (posle `node scripts/freeze.mjs`, koji pravi zamrznute Webflow stranice).
 // Ako Nikola pošalje nov zip: zameni fajlove, pa ponovo pokreni ovo (praćenje se ubacuje između oznaka).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { EXTERNAL_WILDCARDS, HOME, HOME_PREFIX, KEEP, KEEP_PREFIX, WEBFLOW_ORIGIN, WEBFLOW_REDIRECTS } from "./routing.mjs";
+import { EXTERNAL_WILDCARDS, FROZEN, NIKOLA, NOT_FOUND, OLD_PREFIXES, SITE, WEBFLOW_REDIRECTS, frozenFile } from "./routing.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://www.naucidizajn.com";
+const OLD = JSON.parse(fs.readFileSync(path.join(root, "scripts/stare-adrese.json"), "utf8"));
 
-// --- provere: ništa sa liste „ostaje" ne sme na redirect ---
-const keepHit = (p) => KEEP.includes(p) || KEEP_PREFIX.some((k) => p.startsWith(k));
-const bad = HOME.filter(keepHit);
-if (bad.length) throw new Error(`Na listi HOME su stranice koje moraju da ostanu: ${bad.join(", ")}`);
-const dupHome = HOME.filter((p, i) => HOME.indexOf(p) !== i);
-if (dupHome.length) throw new Error(`Duplikati u HOME: ${dupHome.join(", ")}`);
-const webflowSources = new Set(WEBFLOW_REDIRECTS.map(([s]) => s));
-const clash = HOME.filter((p) => webflowSources.has(p));
-if (clash.length) throw new Error(`Isto i u HOME i u Webflow redirect-ima: ${clash.join(", ")}`);
+// --- provere: ništa što ostaje ne sme na redirect ---
+const served = new Set([...Object.keys(NIKOLA), ...FROZEN]);
+const fail = (msg, list) => { if (list.length) throw new Error(`${msg}: ${list.join(", ")}`); };
+fail("Nedostaje fajl za stranicu", [...FROZEN, NOT_FOUND].filter((p) => !fs.existsSync(path.join(root, frozenFile(p)))));
+fail("Nedostaje Nikolin fajl", Object.values(NIKOLA).filter((f) => !fs.existsSync(path.join(root, f))));
+const prefixHit = (p) => OLD_PREFIXES.some((x) => p.startsWith(x));
+fail("Stranica koja ostaje je na listi za početnu", [...served].filter((p) => OLD.includes(p) || prefixHit(p)));
+fail("Stranica koja ostaje je izvor Webflow redirect-a", WEBFLOW_REDIRECTS.map(([s]) => s).filter((s) => served.has(s)));
+fail("Duplikati u stare-adrese.json", OLD.filter((p, i) => OLD.indexOf(p) !== i));
+fail("Isto i u stare-adrese.json i u Webflow redirect-ima", OLD.filter((p) => WEBFLOW_REDIRECTS.some(([s]) => s === p)));
 
 // --- redirect-i ---
-const homeSet = new Set(HOME);
-const toFinal = (dest) => (homeSet.has(dest) ? "/" : dest); // bez dvostrukog skoka (stara → kurs → /)
+// Webflow redirect: pratimo lanac do kraja; ako krajnja stranica više ne postoji kod nas → početna (bez duplih skokova).
+const wfMap = new Map(WEBFLOW_REDIRECTS);
+const finalDest = (dest) => {
+  for (let i = 0; i < 10 && wfMap.has(dest); i++) dest = wfMap.get(dest);
+  return served.has(dest) ? dest : "/";
+};
 const redirects = [
   ...EXTERNAL_WILDCARDS.map(([source, destination]) => ({ source, destination, permanent: false })),
-  ...WEBFLOW_REDIRECTS.map(([source, destination]) => ({ source, destination: toFinal(destination), statusCode: 301 })),
-  ...HOME.map((source) => ({ source, destination: "/", statusCode: 301 })),
-  ...HOME_PREFIX.map((p) => ({ source: `${p}:path*`, destination: "/", statusCode: 301 })),
+  ...WEBFLOW_REDIRECTS.map(([source, destination]) => ({ source, destination: finalDest(destination), statusCode: 301 })),
+  { source: "/home", destination: "/", statusCode: 301 },
+  ...OLD.map((source) => ({ source, destination: "/", statusCode: 301 })),
+  ...OLD_PREFIXES.map((p) => ({ source: `${p}:path*`, destination: "/", statusCode: 301 })),
 ];
 
 const vercel = {
   $schema: "https://openapi.vercel.sh/vercel.json",
   cleanUrls: true,
-  // /stranica/ → /stranica ovde, inače bi Webflow vratio redirect sa webflow.io adresom
   trailingSlash: false,
   headers: [
     { source: "/assets/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    { source: "/wf/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     { source: "/(styles|main)\\.(css|js)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
     { source: "/nadji-dizajnera/(.*)\\.(css|js)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
   ],
   redirects,
-  // sve što nije Nikolin fajl ni redirect: sa Webflow-a, adresa ostaje naucidizajn.com/...
-  rewrites: [{ source: "/:path*", destination: `${WEBFLOW_ORIGIN}/:path*` }],
+  // Nikolina engleska stranica živi u en/find-a-designer/, a adresa ostaje /find-a-designer (kao na Webflow-u)
+  rewrites: [{ source: "/find-a-designer", destination: "/en/find-a-designer/index.html" }],
 };
 fs.writeFileSync(path.join(root, "vercel.json"), JSON.stringify(vercel, null, 2) + "\n");
 
@@ -55,10 +62,7 @@ const BODY_OPEN = "<!-- ND-TRACKING:BODY -->";
 const BODY_CLOSE = "<!-- /ND-TRACKING:BODY -->";
 const strip = (html, a, b) => html.replace(new RegExp(`\\s*${a}[\\s\\S]*?${b}`, "g"), "");
 
-const pages = [
-  { file: "index.html", url: `${SITE}/` },
-  { file: "nadji-dizajnera/index.html", url: `${SITE}/nadji-dizajnera` },
-];
+const pages = Object.entries(NIKOLA).map(([p, file]) => ({ file, url: `${SITE}${p}` }));
 for (const p of pages) {
   const f = path.join(root, p.file);
   let html = fs.readFileSync(f, "utf8");
@@ -71,5 +75,8 @@ for (const p of pages) {
   fs.writeFileSync(f, html);
 }
 
-console.log(`vercel.json: ${redirects.length} redirect-a (${HOME.length + HOME_PREFIX.length} na /, ${WEBFLOW_REDIRECTS.length} Webflow, ${EXTERNAL_WILDCARDS.length} /t /go), ostalo → ${WEBFLOW_ORIGIN}`);
+const wfChanged = WEBFLOW_REDIRECTS.filter(([, d]) => finalDest(d) !== d).length;
+console.log(`vercel.json: ${redirects.length} redirect-a`);
+console.log(`  /t /go: ${EXTERNAL_WILDCARDS.length}, Webflow: ${WEBFLOW_REDIRECTS.length} (${wfChanged} skraćeno ili na / jer krajnja stranica ne postoji)`);
+console.log(`  stare adrese na /: ${OLD.length} + /home + ${OLD_PREFIXES.length} prefiksa`);
 console.log(`praćenje ubačeno u: ${pages.map((p) => p.file).join(", ")}`);
