@@ -48,7 +48,8 @@ const vercel = {
   ],
   redirects,
   // Nikolina engleska stranica živi u en/find-a-designer/, a adresa ostaje /find-a-designer (kao na Webflow-u)
-  rewrites: [{ source: "/find-a-designer", destination: "/en/find-a-designer/index.html" }],
+  // (destinacija bez index.html: sa cleanUrls Vercel ne nalazi „…/index.html" u rewrite-u, provereno na preview-u 01.12)
+  rewrites: [{ source: "/find-a-designer", destination: "/en/find-a-designer" }],
 };
 fs.writeFileSync(path.join(root, "vercel.json"), JSON.stringify(vercel, null, 2) + "\n");
 

@@ -1105,7 +1105,7 @@
   "rewrites": [
     {
       "source": "/find-a-designer",
-      "destination": "/en/find-a-designer/index.html"
+      "destination": "/en/find-a-designer"
     }
   ]
 }
