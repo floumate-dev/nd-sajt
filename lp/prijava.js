@@ -4,11 +4,10 @@
    Ista logika kao Webflow landing za 13.10 (naucidizajn-webinar/webflow/landing-13okt-EMBED-2.html),
    samo bez Webflow modala: stranica ima svoju formu i poziva NDPrijava.submit(...).
 
-   Redosled pri slanju:
-   1. Make webhook, step "prijava" (Kit, GHL, Sheets, Meta CAPI Lead, dashboard). Fire-and-forget.
-   2. AEvent registracija (čeka se odgovor). Greška -> poruka na formi, osoba NIJE prijavljena.
-   3. Ako postoji telefon: Make webhook, step "telefon" (GHL telefon + Sheets), isti event_id.
-   4. Preusmeravanje na thank-you sa email/name/ref u adresi (referral widget).
+   Redosled pri slanju (od 03.12.2026 jedan poziv u Make; ranije dva: "prijava" pa "telefon"):
+   1. AEvent registracija (čeka se odgovor). Greška -> poruka na formi, osoba NIJE prijavljena, Make se ne zove.
+   2. Make webhook, step "prijava", SA telefonom i page_verzija (A/B): Kit, GHL, Sheets, Meta CAPI Lead, dashboard.
+   3. Preusmeravanje na thank-you sa email/name/ref u adresi (referral widget).
 
    Hvata iz adrese: ?source ?specificsource ?utm_* (praćenje), ?r (referral), ?fbclid (Meta),
    ?ab=<slug>.<A|B> (A/B test: klik na dugme za prijavu -> dashboard).
@@ -20,6 +19,8 @@
   var MAKE_WEBHOOK = "https://hook.eu2.make.com/n0sdfhr9jf1drjk85bjfnmkb2fh0eeqg";
   // thank-you: data-ty na <script> tagu (A -> thank-you-a, B -> thank-you-b), inače stara zajednička
   var THANKYOU_URL = (document.currentScript && document.currentScript.getAttribute("data-ty")) || "/ai-dizajnira-ti-zaradjujes-thank-you";
+  // A/B evidencija (GHL polje „Page Verzija" + Sheet kolona M): iz data-ty (-a / -b)
+  var PAGE_VERZIJA = /-b$/.test(THANKYOU_URL) ? "B" : (/-a$/.test(THANKYOU_URL) ? "A" : "");
   var AB_KLIK_URL = "https://naucidizajn-dashboard.vercel.app/t/";
   var AEVENT = {
     WTL: "FLnvhOvvnBywf8g",
@@ -259,13 +260,12 @@
 
     var base = {
       webinar: WEBINAR_ID, step: "prijava", name: name, first_name: sp.first, last_name: sp.last, vokativ: vokativ(sp.first),
-      email: email, phone: "", ref: ref,
+      email: email, phone: phone, ref: ref, page_verzija: PAGE_VERZIJA,
       event_id: newEventId(), event_time: Math.floor(Date.now() / 1000), event_source_url: window.location.href,
       client_user_agent: navigator.userAgent, fbc: getFbc(), fbp: getFbp()
     };
     for (var k in trk) if (Object.prototype.hasOwnProperty.call(trk, k)) base[k] = String(trk[k]);
     if (d.extra) for (var e in d.extra) if (Object.prototype.hasOwnProperty.call(d.extra, e) && d.extra[e]) base[e] = String(d.extra[e]).slice(0, 500);
-    sendMake(base);
 
     return registerAEvent({ name: name, email: email, phone: phone, trk: trk, ref: ref }).then(function (r) {
       if (!r.ok) {
@@ -273,13 +273,7 @@
         var msg = r.err ? (r.err.name === "AbortError" ? "Mreža je prespora. Pokušaj ponovo." : "Greška pri prijavi. Proveri vezu pa probaj ponovo.") : aeventError(r.body, r.status);
         return { ok: false, message: msg };
       }
-      if (phone) {
-        var mk = {};
-        for (var kk in base) if (Object.prototype.hasOwnProperty.call(base, kk)) mk[kk] = base[kk];
-        mk.step = "telefon";
-        mk.phone = phone;
-        sendMake(mk);
-      }
+      sendMake(base);
       setTimeout(function () { goThankYou(email, name, ref); }, 600);
       return { ok: true };
     });
