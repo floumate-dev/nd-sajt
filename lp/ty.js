@@ -15,8 +15,10 @@
   // Grupa za webinar 13.12.2026 (Nikola 03.12).
   var WHATSAPP_URL = "https://chat.whatsapp.com/JlmN1rSa4t70Yc4SwxXaFX?mode=gi_t";
   var REF_API = "https://nauci-dizajnu-referral.vercel.app/api/signup";
-  // A/B test: /t/ deli pola-pola na -a i -b, parametri (r=) idu dalje
-  var REF_WEBINAR_URL = "https://www.naucidizajn.com/t/ai-dizajnira-ti-zaradjujes-webinar";
+  // Referral link vodi na stranicu na kojoj se osoba prijavila (A ili B), ne na /t/ podelu.
+  // Svaka TY stranica zadaje svoju preko data-webinar na <script src="/lp/ty.js">.
+  var REF_WEBINAR_URL = (document.currentScript && document.currentScript.getAttribute("data-webinar")) ||
+    "https://www.naucidizajn.com/ai-dizajnira-ti-zaradjujes-webinar-a";
   var REF_FAIL = "Link stiže na tvoj email.";
 
   var wa = document.getElementById("wa-btn");

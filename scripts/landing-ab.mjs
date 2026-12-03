@@ -93,13 +93,7 @@ a =
     btn.disabled = true; btn.style.opacity = '0.75'; btn.firstChild.nodeValue = 'Prijavljujem… ';
     var dial = (document.querySelector('.mf select') || {}).value || '+381';
     NDPrijava.submit({ name: val('mf-ime'), email: val('mf-email'), dialCode: dial, phone: val('mf-tel'), extra: { pitanje: val('mf-q') } }).then(function(r){
-      if (r.ok) {
-        var box = document.querySelector('.mf-d');
-        box.innerHTML = '<div role="status" style="display:flex;flex-direction:column;gap:14px">'
-          + '<h2 class="mf-h">Rezervisao si <span class="em">mesto.</span></h2>'
-          + '<p style="margin:0;font:400 16px/1.5 Raptor,sans-serif;color:#D3D3D3">Zoom link stiže na tvoj email. Prebacujemo te na sledeći korak…</p></div>';
-        return;
-      }
+      if (r.ok) return; // dugme ostaje „Prijavljujem…", prijava.js odmah vodi na TY-A
       btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label;
       if (r.field === 'email') { emailChk(); document.getElementById('mf-email').focus(); return; }
       if (r.field === 'name') setErr('Name', true);
