@@ -12,10 +12,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:#0B0B0B;color:#fff;font-family:Manrope,system-ui,sans-serif}
 a{color:#D7FF3C}a:hover{color:#fff}
-.top{background:#D7FF3C;color:#0B0B0B;text-align:center;font-weight:700;font-size:15px;padding:12px 16px}
-.prog{padding:14px 16px 0;max-width:760px;margin:0 auto}
-.track{height:24px;border-radius:999px;background:#161616;border:1px solid #2A2A2A;overflow:hidden}
-.fill{width:66%;height:100%;border-radius:999px;background:#D7FF3C;color:#0B0B0B;font-weight:700;font-size:13px;line-height:22px;text-align:right;padding-right:12px}
+.top{width:100%;background:#D7FF3C;color:#0B0B0B;text-align:center;padding:14px 24px;font-size:clamp(13px,1.5vw,17px);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.prog{width:100%;padding:18px 24px 0}
+.track{max-width:1240px;margin:0 auto;height:46px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:5px}
+.fill{height:100%;width:66%;min-width:64px;border-radius:9px;background:linear-gradient(90deg,#c6ee2b,#D7FF3C);display:flex;align-items:center;justify-content:center;color:#0B0B0B;font-weight:700;font-size:15px}
 .hero{background:radial-gradient(ellipse at 80% 0%,#1c2207 0%,#0B0B0B 60%)}
 .ty{max-width:760px;margin:0 auto;padding:36px 16px 72px;display:flex;flex-direction:column;gap:24px}
 .logo{height:30px;width:auto;display:block;margin:0 auto 8px}
@@ -45,6 +45,7 @@ h1 span{color:#D7FF3C}
 .foot{text-align:center;font-size:13px;color:#6B6B6B;padding:0 16px 32px}
 @media (max-width:520px){.card{padding:20px}.row{flex-direction:column}.row button{width:100%}}
 </style>
+<meta property="og:image" content="https://www.naucidizajn.com/og-image.jpg">
 <!-- ND-TRACKING:HEAD -->
 <script type="text/javascript">!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.agent='plwebflow';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '415729519579969');fbq('track', 'PageView');</script>
 <script defer src="https://app.optibase.io/script.js" public-api-key="cm52sjkvq003vnru4cozo1zex"></script>
@@ -173,7 +174,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 }(window, document, 'ttq');
 </script>
 <!-- /ND-TRACKING:HEAD -->
-<meta property="og:image" content="https://www.naucidizajn.com/og-image.jpg">
 </head>
 <body>
 <!-- ND-TRACKING:BODY -->
@@ -200,6 +200,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <iframe src="https://app.vidzflow.com/v/tP4WrDjy1j?dq=576&ap=true&muted=true&loop=false&ctp=true&bv=false&piv=false&playsinline=false&bc=%23D7FF3C&controls=play-large%2Cplay%2Cprogress%2Ccurrent-time%2Cmute%2Cvolume%2Csettings%2Cfullscreen" title="Poruka posle prijave" scrolling="no" allow="fullscreen" allowfullscreen></iframe>
   </div>
 
+  <div class="card">
+    <p class="lbl">Tvoj referral link</p>
+    <div class="row">
+      <input id="ref-link" type="text" readonly value="Pripremam tvoj link…" aria-label="Tvoj referral link">
+      <button id="ref-copy" type="button" disabled>Kopiraj</button>
+    </div>
+    <p class="note">Prati broj prijavljenih preko svog linka na <a id="ref-dash" href="#" target="_blank" rel="noopener">svojoj platformi</a>.</p>
+  </div>
+
   <div class="card wa">
     <span class="k">Najvažniji korak</span>
     <h2>Uđi u WhatsApp grupu</h2>
@@ -208,15 +217,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.477-.967zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
       Uđi u WhatsApp grupu
     </a>
-  </div>
-
-  <div class="card">
-    <p class="lbl">Tvoj referral link</p>
-    <div class="row">
-      <input id="ref-link" type="text" readonly value="Pripremam tvoj link…" aria-label="Tvoj referral link">
-      <button id="ref-copy" type="button" disabled>Kopiraj</button>
-    </div>
-    <p class="note">Prati broj prijavljenih preko svog linka na <a id="ref-dash" href="#" target="_blank" rel="noopener">svojoj platformi</a>.</p>
   </div>
 </main>
 </div>

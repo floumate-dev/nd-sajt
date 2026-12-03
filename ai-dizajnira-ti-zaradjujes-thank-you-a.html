@@ -13,10 +13,13 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:#232421;color:#fff;font-family:Raptor,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#DBFF00}
-.top{background:#DBFF00;color:#232421;text-align:center;font:600 15px/1.2 Raptor,sans-serif;padding:12px 16px}
-.prog{padding:14px 16px 0;max-width:760px;margin:0 auto}
-.track{height:24px;border-radius:999px;background:#313330;overflow:hidden}
-.fill{width:66%;height:100%;border-radius:999px;background:#DBFF00;color:#232421;font:600 13px/24px Raptor,sans-serif;text-align:right;padding-right:12px}
+.top{width:100%;background:#DBFF00;color:#232421;text-align:center;padding:14px 24px;font-size:clamp(13px,1.5vw,17px);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.prog{width:100%;padding:18px 24px 0}
+.track{max-width:1240px;margin:0 auto;height:46px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:5px}
+.fill{height:100%;width:66%;min-width:64px;border-radius:9px;background:linear-gradient(90deg,#C2E000,#DBFF00);display:flex;align-items:center;justify-content:center;color:#232421;font-weight:700;font-size:15px}
+.hero{position:relative;overflow:hidden}
+.grid{position:absolute;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(60% 45% at 50% 0%,rgba(219,255,0,.13),transparent 70%),linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px) 0 0/80px 80px;-webkit-mask-image:radial-gradient(70% 60% at 50% 20%,#000 20%,transparent 75%);mask-image:radial-gradient(70% 60% at 50% 20%,#000 20%,transparent 75%)}
+.prog,.ty{position:relative}
 .ty{max-width:760px;margin:0 auto;padding:48px 16px 72px;display:flex;flex-direction:column;gap:28px}
 .head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:999px;background:#313330;font:500 13px/1 Raptor,sans-serif;color:#E6E6E1}
@@ -45,6 +48,7 @@ h1 .em{font-family:Saol,Georgia,serif;font-style:italic;color:#DBFF00;letter-spa
 .foot{text-align:center;font:400 13px/1 Raptor,sans-serif;color:#7C7E77;padding:0 16px 32px}
 @media (max-width:520px){.card{padding:22px}.row{flex-direction:column}.row button{width:100%}}
 </style>
+<meta property="og:image" content="https://www.naucidizajn.com/og-image.jpg">
 <!-- ND-TRACKING:HEAD -->
 <script type="text/javascript">!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.agent='plwebflow';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '415729519579969');fbq('track', 'PageView');</script>
 <script defer src="https://app.optibase.io/script.js" public-api-key="cm52sjkvq003vnru4cozo1zex"></script>
@@ -173,7 +177,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 }(window, document, 'ttq');
 </script>
 <!-- /ND-TRACKING:HEAD -->
-<meta property="og:image" content="https://www.naucidizajn.com/og-image.jpg">
 </head>
 <body>
 <!-- ND-TRACKING:BODY -->
@@ -181,6 +184,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <!-- /ND-TRACKING:BODY -->
 
 <div class="top">Ne zatvaraj ovu stranicu još uvek</div>
+<div class="hero"><div class="grid" aria-hidden="true"></div>
 <div class="prog"><div class="track"><div class="fill">66%</div></div></div>
 
 <main class="ty">
@@ -198,6 +202,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <iframe src="https://app.vidzflow.com/v/tP4WrDjy1j?dq=576&ap=true&muted=true&loop=false&ctp=true&bv=false&piv=false&playsinline=false&bc=%23DBFF00&controls=play-large%2Cplay%2Cprogress%2Ccurrent-time%2Cmute%2Cvolume%2Csettings%2Cfullscreen" title="Poruka posle prijave" scrolling="no" allow="fullscreen" allowfullscreen></iframe>
   </div>
 
+  <div class="card">
+    <p class="lbl">Tvoj referral link</p>
+    <div class="row">
+      <input id="ref-link" type="text" readonly value="Pripremam tvoj link…" aria-label="Tvoj referral link">
+      <button id="ref-copy" type="button" disabled>Kopiraj</button>
+    </div>
+    <p class="note">Prati broj prijavljenih preko svog linka na <a id="ref-dash" href="#" target="_blank" rel="noopener">svojoj platformi</a>.</p>
+  </div>
+
   <div class="card wa">
     <span class="k">Najvažniji korak</span>
     <h2>Uđi u WhatsApp grupu</h2>
@@ -207,16 +220,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       Uđi u WhatsApp grupu
     </a>
   </div>
-
-  <div class="card">
-    <p class="lbl">Tvoj referral link</p>
-    <div class="row">
-      <input id="ref-link" type="text" readonly value="Pripremam tvoj link…" aria-label="Tvoj referral link">
-      <button id="ref-copy" type="button" disabled>Kopiraj</button>
-    </div>
-    <p class="note">Prati broj prijavljenih preko svog linka na <a id="ref-dash" href="#" target="_blank" rel="noopener">svojoj platformi</a>.</p>
-  </div>
 </main>
+</div>
 
 <footer class="foot">© 2026 · AI dizajnira, ti zarađuješ</footer>
 
