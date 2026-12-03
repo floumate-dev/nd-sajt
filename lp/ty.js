@@ -12,8 +12,8 @@
    >>> NA SVAKOM NOVOM WEBINARU: WHATSAPP_URL (ako je nova grupa), datum na stranicama. <<<
    ========================================================================= */
 (function () {
-  // Grupa za 13.10.2026; za 13.12 isti link dok Nikola ne javi drugi.
-  var WHATSAPP_URL = "https://chat.whatsapp.com/DkAo72OKeYmIPzhjucKPqI?mode=gi_t";
+  // Grupa za webinar 13.12.2026 (Nikola 03.12).
+  var WHATSAPP_URL = "https://chat.whatsapp.com/JlmN1rSa4t70Yc4SwxXaFX?mode=gi_t";
   var REF_API = "https://nauci-dizajnu-referral.vercel.app/api/signup";
   // A/B test: /t/ deli pola-pola na -a i -b, parametri (r=) idu dalje
   var REF_WEBINAR_URL = "https://www.naucidizajn.com/t/ai-dizajnira-ti-zaradjujes-webinar";

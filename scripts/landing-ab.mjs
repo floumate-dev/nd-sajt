@@ -43,6 +43,13 @@ a = a.replace("Sunday 6.12.2026", "Sunday 13.12.2026");
 }
 // desktop verzija ima datum rečima: "nedelja, 6. decembar"
 a = a.replace(/(^|[^\d])6\. (decemb)/gi, "$113. $2");
+// tema webinara 13.12 (Danilo 03.12): naslov, title, og:title
+a = must(a, '<h1 class="h1" style="font-size:76px">Napravi sajt uz<br>AI za 2 dana.<br>Naplati ga <span class="em">500€.</span></h1>',
+  '<h1 class="h1" style="font-size:76px">Zaradi od Claude<br>u 2027 - <span class="em">ceo plan</span></h1>', "naslov desktop");
+a = must(a, '<h1 class="h1">Napravi sajt uz AI za 2 dana.<br>Naplati ga <span class="em">500€.</span></h1>',
+  '<h1 class="h1">Zaradi od Claude u 2027 - <span class="em">ceo plan</span></h1>', "naslov mobilni");
+a = must(a, "<title>Besplatan trening uživo: sajt uz AI za 2 dana · Nauči Dizajn</title>", "<title>Zaradi od Claude u 2027 - ceo plan · Besplatan trening uživo · Nauči Dizajn</title>", "title");
+a = must(a, '<meta property="og:title" content="Napravi sajt uz AI za 2 dana. Naplati ga 500€.">', '<meta property="og:title" content="Zaradi od Claude u 2027 - ceo plan">', "og:title");
 // popup: kad je forma viša od ekrana (otvorena lista država), kartica raste i skroluje se, ne seče se
 a = must(a, "</head>", "<style>.mf{align-items:flex-start}.mf-d{flex-shrink:0;margin:auto 0}</style>\n</head>", "popup visina");
 // podsetnik ide preko WhatsApp-a (GHL), ne Viber-a
@@ -108,6 +115,18 @@ fs.writeFileSync(path.join(root, "ai-dizajnira-ti-zaradjujes-webinar-a.html"), a
 /* ---------------- B ---------------- */
 let b = fs.readFileSync(srcB, "utf8").replace(/\r\n/g, "\n");
 b = b.replace(/(src|href)="images\//g, '$1="/lp/b/').replace(/'images\//g, "'/lp/b/").replace(/url\((['"]?)images\//g, "url($1/lp/b/");
+// tema webinara 13.12 (Danilo 03.12)
+b = must(b, 'Napravi sajt uz AI i <span style="color: #D7FF3C">nađi <span style="white-space: nowrap">prvog klijenta</span></span>, za 30 dana</h1>',
+  'Zaradi od Claude u 2027 - <span style="color: #D7FF3C">ceo plan</span></h1>', "B naslov");
+b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027 - ceo plan | Nauči dizajn</title>");
+// telefon (za WhatsApp podsetnik) ispod imena i emaila, u obe forme; zastave + pozivni dodaje NDPrijava.phonePicker
+{
+  const re = /(<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #BDBDBD">Email<input type="email" placeholder="tvoj@email.com" style="height: (\d+)px;[^"]*"><\/label>)/g;
+  const n = (b.match(re) || []).length;
+  if (n !== 2) throw new Error(`B: očekivana 2 email polja, ima ${n}`);
+  b = b.replace(re, (all, lbl, h) => `${lbl}
+<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #BDBDBD"><span>Telefon <span style="color: #8A8A8A">(za WhatsApp podsetnik)</span></span><div style="display: flex; gap: 8px"><select aria-label="Pozivni broj"></select><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="60 1234567" aria-label="Broj telefona" style="flex: 1 1 0; width: 0; min-width: 0; height: ${h}px; border-radius: 12px; border: 1px solid #333; background: #0B0B0B; color: #fff; padding: 0 16px; font-size: 17px; font-family: inherit"></div></div>`);
+}
 const forms = (b.match(/<form/g) || []).length;
 if (forms !== 2) throw new Error(`B: očekivane 2 forme, ima ${forms}`);
 // svaka forma: ime, email, dugme -> NDPrijava.submit; poruka ispod forme
@@ -117,8 +136,13 @@ b = b.replace("</body>", `<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti
   // klik na dugme koje vodi do forme (#prijava) = A/B klik
   document.querySelectorAll('a[href="#prijava"]').forEach(function(x){ x.addEventListener('click', function(){ NDPrijava.abKlik(); }); });
   document.querySelectorAll('form').forEach(function(form){
-    var inputs = form.querySelectorAll('input'), ime = inputs[0], email = inputs[1], btn = form.querySelector('button');
-    if (!ime || !email || !btn) return;
+    var inputs = form.querySelectorAll('input'), ime = inputs[0], email = inputs[1];
+    var tel = form.querySelector('input[type="tel"]'), sel = form.querySelector('select');
+    var btn = [].slice.call(form.querySelectorAll('button')).pop();
+    if (!ime || !email || !btn || !tel || !sel) return;
+    NDPrijava.phonePicker({ select: sel, input: tel, row: tel.parentNode,
+      theme: { bg: '#0B0B0B', border: '#333333', text: '#FFFFFF', muted: '#8A8A8A', accent: '#D7FF3C', radius: '12px', height: tel.style.height, font: '500 16px/1 Manrope,sans-serif' } });
+    tel.addEventListener('input', function(){ bad(tel, false); msg.hidden = true; });
     ime.autocomplete = 'name'; ime.required = true; email.autocomplete = 'email'; email.required = true;
     email.type = 'email'; email.setAttribute('inputmode', 'email'); email.setAttribute('autocapitalize', 'off'); email.setAttribute('spellcheck', 'false');
     function note(){
@@ -141,9 +165,10 @@ b = b.replace("</body>", `<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti
       msg.hidden = true; bad(ime, false);
       if (ime.value.trim().length < 2) { bad(ime, true); msg.textContent = 'Upiši ime.'; msg.hidden = false; ime.focus(); return; }
       if (!emailChk()) { email.focus(); return; }
+      if (tel.value.replace(/\\D/g, '').length < 6) { bad(tel, true); msg.textContent = 'Upiši broj telefona.'; msg.hidden = false; tel.focus(); return; }
       var label = btn.textContent;
       btn.disabled = true; btn.style.opacity = '0.75'; btn.textContent = 'Prijavljujem…';
-      NDPrijava.submit({ name: ime.value, email: email.value }).then(function(r){
+      NDPrijava.submit({ name: ime.value, email: email.value, dialCode: sel.value, phone: tel.value }).then(function(r){
         if (r.ok) { btn.textContent = 'Mesto rezervisano ✓'; return; }
         btn.disabled = false; btn.style.opacity = ''; btn.textContent = label;
         if (r.field === 'email') { emailChk(); email.focus(); return; }
