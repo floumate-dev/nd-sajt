@@ -21,6 +21,9 @@ export const NIKOLA = {
   // webinar landing A i B (Nikolin dizajn, prijava lp/prijava.js; pravi ih scripts/landing-ab.mjs) od 03.12.2026
   "/ai-dizajnira-ti-zaradjujes-webinar-a": "ai-dizajnira-ti-zaradjujes-webinar-a.html",
   "/ai-dizajnira-ti-zaradjujes-webinar-b": "ai-dizajnira-ti-zaradjujes-webinar-b.html",
+  // thank-you posle A i B (svaka u dizajnu svoje stranice, zajednički kod lp/ty.js) od 03.12.2026
+  "/ai-dizajnira-ti-zaradjujes-thank-you-a": "ai-dizajnira-ti-zaradjujes-thank-you-a.html",
+  "/ai-dizajnira-ti-zaradjujes-thank-you-b": "ai-dizajnira-ti-zaradjujes-thank-you-b.html",
 };
 
 /** Zamrznute Webflow stranice (adresa na sajtu). 404 je posebna: postaje 404.html. */

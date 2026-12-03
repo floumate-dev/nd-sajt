@@ -18,7 +18,8 @@
 (function () {
   var WEBINAR_ID = "13.12"; // ide u Make kao "webinar"; filter u Make-u mora da ga propusti
   var MAKE_WEBHOOK = "https://hook.eu2.make.com/n0sdfhr9jf1drjk85bjfnmkb2fh0eeqg";
-  var THANKYOU_URL = "/ai-dizajnira-ti-zaradjujes-thank-you";
+  // thank-you: data-ty na <script> tagu (A -> thank-you-a, B -> thank-you-b), inače stara zajednička
+  var THANKYOU_URL = (document.currentScript && document.currentScript.getAttribute("data-ty")) || "/ai-dizajnira-ti-zaradjujes-thank-you";
   var AB_KLIK_URL = "https://naucidizajn-dashboard.vercel.app/t/";
   var AEVENT = {
     WTL: "FLnvhOvvnBywf8g",

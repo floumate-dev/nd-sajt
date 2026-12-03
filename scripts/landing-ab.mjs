@@ -100,7 +100,7 @@ a =
     });
 ` +
   a.slice(endLine);
-a = must(a, "<script>\n(function(){\n  // countdown", '<script src="/lp/prijava.js"></script>\n<script>\n(function(){\n  // countdown', "skripta");
+a = must(a, "<script>\n(function(){\n  // countdown", '<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti-zaradjujes-thank-you-a"></script>\n<script>\n(function(){\n  // countdown', "skripta");
 if (/6\.12/.test(a.replace(/13\.12/g, ""))) throw new Error("A: ostao datum 6.12");
 if (/(^|[^\d])6\. decemb/i.test(a)) throw new Error("A: ostao datum 6. decembar");
 fs.writeFileSync(path.join(root, "ai-dizajnira-ti-zaradjujes-webinar-a.html"), a);
@@ -111,7 +111,7 @@ b = b.replace(/(src|href)="images\//g, '$1="/lp/b/').replace(/'images\//g, "'/lp
 const forms = (b.match(/<form/g) || []).length;
 if (forms !== 2) throw new Error(`B: očekivane 2 forme, ima ${forms}`);
 // svaka forma: ime, email, dugme -> NDPrijava.submit; poruka ispod forme
-b = b.replace("</body>", `<script src="/lp/prijava.js"></script>
+b = b.replace("</body>", `<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti-zaradjujes-thank-you-b"></script>
 <script>
 (function(){
   // klik na dugme koje vodi do forme (#prijava) = A/B klik
