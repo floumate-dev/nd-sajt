@@ -125,7 +125,7 @@ b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027 - ceo plan
   const n = (b.match(re) || []).length;
   if (n !== 2) throw new Error(`B: očekivana 2 email polja, ima ${n}`);
   b = b.replace(re, (all, lbl, h) => `${lbl}
-<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #BDBDBD"><span>Telefon <span style="color: #8A8A8A">(za WhatsApp podsetnik)</span></span><div style="display: flex; gap: 8px"><select aria-label="Pozivni broj"></select><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="60 1234567" aria-label="Broj telefona" style="flex: 1 1 0; width: 0; min-width: 0; height: ${h}px; border-radius: 12px; border: 1px solid #333; background: #0B0B0B; color: #fff; padding: 0 16px; font-size: 17px; font-family: inherit"></div></div>`);
+<div style="flex: 1 1 100%; min-width: 0; margin-bottom: 6px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #BDBDBD"><span>Telefon <span style="color: #8A8A8A">(za WhatsApp podsetnik)</span></span><div style="display: flex; gap: 8px"><select aria-label="Pozivni broj"></select><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="60 1234567" aria-label="Broj telefona" style="flex: 1 1 0; width: 0; min-width: 0; height: ${h}px; border-radius: 12px; border: 1px solid #333; background: #0B0B0B; color: #fff; padding: 0 16px; font-size: 17px; font-family: inherit"></div></div>`);
 }
 // lista država u formi: preko dugmeta ispod, ne gura sadržaj
 b = must(b, "</head>", "<style>.nd form .ndp-cc-panel{position:absolute;left:0;right:0;top:100%;z-index:40;margin-top:8px;box-shadow:0 18px 40px rgba(0,0,0,.55)}</style>\n</head>", "B lista država");
