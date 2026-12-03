@@ -58,7 +58,11 @@
       var sep = data.shareUrl.indexOf("?") > -1 ? "&" : "?";
       input.value = data.shareUrl + sep + "source=referral&specificsource=referral_thank_you";
       btn.disabled = false;
-      if (dash && data.dashboardUrl) dash.href = data.dashboardUrl;
+      // l=a/b: dashboard i tamo pravi link na stranicu prijave (A ili B)
+      if (dash && data.dashboardUrl) {
+        var lp = /-b$/.test(REF_WEBINAR_URL) ? "b" : "a";
+        dash.href = data.dashboardUrl + (data.dashboardUrl.indexOf("?") > -1 ? "&" : "?") + "l=" + lp;
+      }
     })
     .catch(function (err) {
       try { console.error("[nd-ref] signup failed", err); } catch (_) {}
