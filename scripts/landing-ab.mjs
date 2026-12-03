@@ -129,7 +129,14 @@ b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027 - ceo plan
 }
 // lista država u formi: preko dugmeta ispod, ne gura sadržaj
 b = must(b, "</head>", "<style>.nd form .ndp-cc-panel{position:absolute;left:0;right:0;top:100%;z-index:40;margin-top:8px;box-shadow:0 18px 40px rgba(0,0,0,.55)}</style>\n</head>", "B lista država");
-const forms = (b.match(/<form/g) || []).length;
+// slike ispod prvog ekrana: lazy + async dekodiranje (manje zastajkivanja pri skrolu); logo i hero ostaju odmah
+{
+  const before = (b.match(/<img loading="lazy"/g) || []).length;
+  b = b.replace(/<img (?![^>]*(?:logo\.png|nikola-hero\.jpg))/g, '<img loading="lazy" decoding="async" ');
+  const n = (b.match(/<img loading="lazy"/g) || []).length - before;
+  if (n !== 5) throw new Error(`B: očekivano 5 slika za lazy, ima ${n}`);
+}
+const forms =(b.match(/<form/g) || []).length;
 if (forms !== 2) throw new Error(`B: očekivane 2 forme, ima ${forms}`);
 // svaka forma: ime, email, dugme -> NDPrijava.submit; poruka ispod forme
 b = b.replace("</body>", `<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti-zaradjujes-thank-you-b"></script>
