@@ -24,6 +24,10 @@ a = a.replace(/(src|href)="assets\//g, '$1="/lp/a/').replace(/url\((['"]?)assets
 a = a.replace(/(^|[^\d.])6\.12\./g, "$113.12.");
 a = must(a, "Date.UTC(2026, 11, 6, 18, 0, 0)", "Date.UTC(2026, 11, 13, 18, 0, 0)", "odbrojavanje");
 a = a.replace("Sunday 6.12.2026", "Sunday 13.12.2026");
+// desktop verzija ima datum rečima: "nedelja, 6. decembar"
+a = a.replace(/(^|[^\d])6\. (decemb)/gi, "$113. $2");
+// popup: kad je forma viša od ekrana (otvorena lista država), kartica raste i skroluje se, ne seče se
+a = must(a, "</head>", "<style>.mf{align-items:flex-start}.mf-d{flex-shrink:0;margin:auto 0}</style>\n</head>", "popup visina");
 // podsetnik ide preko WhatsApp-a (GHL), ne Viber-a
 a = must(a, "Viber podsetnik", "WhatsApp podsetnik", "Viber");
 // pravni linkovi: na sajtu su /privacy-policy i /terms-conditions
@@ -81,6 +85,7 @@ a =
   a.slice(endLine);
 a = must(a, "<script>\n(function(){\n  // countdown", '<script src="/lp/prijava.js"></script>\n<script>\n(function(){\n  // countdown', "skripta");
 if (/6\.12/.test(a.replace(/13\.12/g, ""))) throw new Error("A: ostao datum 6.12");
+if (/(^|[^\d])6\. decemb/i.test(a)) throw new Error("A: ostao datum 6. decembar");
 fs.writeFileSync(path.join(root, "ai-dizajnira-ti-zaradjujes-webinar-a.html"), a);
 
 /* ---------------- B ---------------- */
