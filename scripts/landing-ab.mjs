@@ -24,6 +24,23 @@ a = a.replace(/(src|href)="assets\//g, '$1="/lp/a/').replace(/url\((['"]?)assets
 a = a.replace(/(^|[^\d.])6\.12\./g, "$113.12.");
 a = must(a, "Date.UTC(2026, 11, 6, 18, 0, 0)", "Date.UTC(2026, 11, 13, 18, 0, 0)", "odbrojavanje");
 a = a.replace("Sunday 6.12.2026", "Sunday 13.12.2026");
+// tajmer: sekunde + osvežavanje svake sekunde (inače izgleda kao da stoji)
+{
+  const re = /(<div style="display:flex;flex-direction:column;gap:(\d+)px"><span class="h1" style="font-size:(\d+)px;line-height:1;color:#DBFF00"><span data-cd="m">00<\/span><\/span><span class="note">min<\/span><\/div>)/g;
+  const n = (a.match(re) || []).length;
+  if (n !== 2) throw new Error(`A: očekivana 2 velika tajmera, ima ${n}`);
+  a = a.replace(
+    re,
+    (all, block, gap, fs) =>
+      `${block}\n<span class="h1" style="font-size:${fs}px;line-height:1;color:#3D403C">:</span>\n` +
+      `<div style="display:flex;flex-direction:column;gap:${gap}px"><span class="h1" style="font-size:${fs}px;line-height:1;color:#DBFF00"><span data-cd="s">00</span></span><span class="note">sek</span></div>`,
+  );
+  a = must(a, `var v = { short: pad(d) + 'd ' + pad(h) + 'h ' + pad(m) + 'm', mob: pad(d) + 'd ' + pad(h) + 'h', d: pad(d), h: pad(h), m: pad(m) };`,
+    `var sec = s % 60;\n    var v = { short: pad(d) + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's', mob: pad(d) + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's', d: pad(d), h: pad(h), m: pad(m), s: pad(sec) };`, "tajmer v");
+  a = must(a, "tick(); setInterval(tick, 15000);", "tick(); setInterval(tick, 1000);", "tajmer interval");
+  // cifre iste širine da se tekst ne trese; mobilni veliki tajmer manji da 4 polja stanu
+  a = must(a, "</head>", "<style>[data-cd]{font-variant-numeric:tabular-nums}@media (max-width:959px){.vM [data-cd-aria]{gap:8px!important}.vM [data-cd-aria] .h1{font-size:46px!important}}</style>\n</head>", "tajmer stil");
+}
 // desktop verzija ima datum rečima: "nedelja, 6. decembar"
 a = a.replace(/(^|[^\d])6\. (decemb)/gi, "$113. $2");
 // popup: kad je forma viša od ekrana (otvorena lista država), kartica raste i skroluje se, ne seče se

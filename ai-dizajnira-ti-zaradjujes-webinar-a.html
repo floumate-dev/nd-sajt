@@ -329,6 +329,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 .mf-chk input{width:24px !important;height:24px !important}
 @media (max-width:400px){.mf-d{padding:24px 18px !important}.mf-h{font-size:clamp(1.75rem,8vw,2rem) !important}}
 </style>
+<style>[data-cd]{font-variant-numeric:tabular-nums}@media (max-width:959px){.vM [data-cd-aria]{gap:8px!important}.vM [data-cd-aria] .h1{font-size:46px!important}}</style>
 <style>.mf{align-items:flex-start}.mf-d{flex-shrink:0;margin:auto 0}</style>
 <!-- ND-TRACKING:HEAD -->
 <script type="text/javascript">!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.agent='plwebflow';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '415729519579969');fbq('track', 'PageView');</script>
@@ -587,6 +588,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div style="display:flex;flex-direction:column;gap:8px"><span class="h1" style="font-size:96px;line-height:1;color:#DBFF00"><span data-cd="h">06</span></span><span class="note">sati</span></div>
 <span class="h1" style="font-size:96px;line-height:1;color:#3D403C">:</span>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="h1" style="font-size:96px;line-height:1;color:#DBFF00"><span data-cd="m">00</span></span><span class="note">min</span></div>
+<span class="h1" style="font-size:96px;line-height:1;color:#3D403C">:</span>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="h1" style="font-size:96px;line-height:1;color:#DBFF00"><span data-cd="s">00</span></span><span class="note">sek</span></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
 <a class="btn" href="#prijava" data-open-form>Rezerviši svoje mesto besplatno<span aria-hidden="true">→</span></a>
@@ -708,6 +711,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div style="display:flex;flex-direction:column;gap:6px"><span class="h1" style="font-size:64px;line-height:1;color:#DBFF00"><span data-cd="h">06</span></span><span class="note">sati</span></div>
 <span class="h1" style="font-size:64px;line-height:1;color:#3D403C">:</span>
 <div style="display:flex;flex-direction:column;gap:6px"><span class="h1" style="font-size:64px;line-height:1;color:#DBFF00"><span data-cd="m">00</span></span><span class="note">min</span></div>
+<span class="h1" style="font-size:64px;line-height:1;color:#3D403C">:</span>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="h1" style="font-size:64px;line-height:1;color:#DBFF00"><span data-cd="s">00</span></span><span class="note">sek</span></div>
 </div>
 <a class="btn" href="#prijava" data-open-form style="align-self:stretch">Rezerviši svoje mesto besplatno<span aria-hidden="true">→</span></a>
 <span class="note" style="margin-top:-12px">Besplatno. Link stiže odmah na email.</span>
@@ -759,11 +764,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   function tick(){
     var s = Math.max(0, Math.floor((T - Date.now()) / 1000));
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-    var v = { short: pad(d) + 'd ' + pad(h) + 'h ' + pad(m) + 'm', mob: pad(d) + 'd ' + pad(h) + 'h', d: pad(d), h: pad(h), m: pad(m) };
+    var sec = s % 60;
+    var v = { short: pad(d) + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's', mob: pad(d) + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's', d: pad(d), h: pad(h), m: pad(m), s: pad(sec) };
     document.querySelectorAll('[data-cd]').forEach(function(el){ el.textContent = v[el.getAttribute('data-cd')]; });
     document.querySelectorAll('[data-cd-aria]').forEach(function(el){ el.setAttribute('aria-label', 'Počinje za ' + d + ' dana, ' + h + ' sati i ' + m + ' minuta'); });
   }
-  tick(); setInterval(tick, 15000);
+  tick(); setInterval(tick, 1000);
 
   // form popup
   var modal = document.querySelector('.mf'), lastFocus = null;
