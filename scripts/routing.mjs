@@ -18,12 +18,15 @@ export const NIKOLA = {
   "/": "index.html",
   "/nadji-dizajnera": "nadji-dizajnera/index.html",
   "/find-a-designer": "en/find-a-designer/index.html",
+  // webinar landing A i B (Nikolin dizajn, prijava lp/prijava.js; pravi ih scripts/landing-ab.mjs) od 03.12.2026
+  "/ai-dizajnira-ti-zaradjujes-webinar-a": "ai-dizajnira-ti-zaradjujes-webinar-a.html",
+  "/ai-dizajnira-ti-zaradjujes-webinar-b": "ai-dizajnira-ti-zaradjujes-webinar-b.html",
 };
 
 /** Zamrznute Webflow stranice (adresa na sajtu). 404 je posebna: postaje 404.html. */
 export const FROZEN = [
   // webinar levak
-  "/ai-dizajnira-ti-zaradjujes-webinar-a", "/ai-dizajnira-ti-zaradjujes-webinar-b", "/ai-dizajnira-ti-zaradjujes-thank-you",
+  "/ai-dizajnira-ti-zaradjujes-thank-you",
   "/ai-dizajnira-ti-zaradjujes-webinar-replay", "/ai-dizajnira-ti-zaradjujes-webinar-ponuda",
   // Claude opt-in
   "/claude-besplatan-video", "/claude-besplatan-video-ty",

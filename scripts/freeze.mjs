@@ -8,7 +8,9 @@
 //   - Turnstile (Webflow zaštita formi) isključen, jer bez Webflow-a ne može da prođe
 //   - iClosed plutajuće dugme izbačeno (Nikola 01.12); ugrađeni iClosed kalendari ostaju
 //   - sitemap.xml
-// Pokretanje (pred svako prebacivanje ponovo, da pokupi poslednje izmene iz Webflow-a): node scripts/freeze.mjs
+// !!! NE POKRETATI posle 03.12.2026: naucidizajn.com je sada na Vercel-u, skripta bi skinula naše stranice umesto Webflow-a.
+//     (Pokretano pred prebacivanje domena da pokupi poslednje izmene iz Webflow-a.)
+if (!process.env.ND_FREEZE_FORCE) { console.error("freeze.mjs je zaključan (domen je na Vercel-u od 03.12.2026). ND_FREEZE_FORCE=1 samo ako znaš zašto."); process.exit(1); }
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";

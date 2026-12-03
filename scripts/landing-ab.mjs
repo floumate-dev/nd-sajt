@@ -1,0 +1,114 @@
+// Nikolini webinar landing-zi (zip) -> /ai-dizajnira-ti-zaradjujes-webinar-a i -b, sa pravom prijavom.
+// Pokretanje: node scripts/landing-ab.mjs <A index.html> <B index.html>
+//   A = "nauci-dizajn-landing-forma" (forma u popupu: ime, email, telefon, pitanje, saglasnost); slike u lp/a/
+//   B = "nauci-dizajn-netlify" (2 forme na stranici: ime, email);                               slike u lp/b/
+// Slike iz zip-a ručno kopirati u lp/a/ (assets/*) i lp/b/ (images/*). Prijava: lp/prijava.js.
+// Posle ovoga: node scripts/build.mjs (ubacuje praćenje u obe stranice).
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const [srcA, srcB] = process.argv.slice(2);
+if (!srcA || !srcB) throw new Error("node scripts/landing-ab.mjs <A index.html> <B index.html>");
+
+function must(html, from, to, label) {
+  if (!html.includes(from)) throw new Error(`Nije nađeno (${label}): ${from.slice(0, 80)}`);
+  return html.split(from).join(to);
+}
+
+/* ---------------- A ---------------- */
+let a = fs.readFileSync(srcA, "utf8").replace(/\r\n/g, "\n");
+a = a.replace(/(src|href)="assets\//g, '$1="/lp/a/').replace(/url\((['"]?)assets\//g, "url($1/lp/a/");
+// datum: 6.12. -> 13.12. (zip je pravljen za 6.12.)
+a = a.replace(/(^|[^\d.])6\.12\./g, "$113.12.");
+a = must(a, "Date.UTC(2026, 11, 6, 18, 0, 0)", "Date.UTC(2026, 11, 13, 18, 0, 0)", "odbrojavanje");
+a = a.replace("Sunday 6.12.2026", "Sunday 13.12.2026");
+// podsetnik ide preko WhatsApp-a (GHL), ne Viber-a
+a = must(a, "Viber podsetnik", "WhatsApp podsetnik", "Viber");
+// poruka za greške sa servera (AEvent) ispod dugmeta
+a = must(
+  a,
+  '<button type="button" class="mf-go" style="margin-top:4px" id="mf-submit">',
+  '<span class="mf-err" hidden id="mf-api-e" role="alert"></span>\n<button type="button" class="mf-go" style="margin-top:4px" id="mf-submit">',
+  "dugme",
+);
+// A/B: klik na dugme koje otvara formu
+a = must(a, "function open(e){ if (e) e.preventDefault();", "function open(e){ if (e) e.preventDefault(); if (window.NDPrijava) NDPrijava.abKlik();", "open");
+// slanje: umesto TODO -> NDPrijava.submit
+const todoStart = a.indexOf("    // TODO before launch");
+const todoEnd = a.indexOf("box.querySelector('[data-close-form]').focus();", todoStart);
+if (todoStart < 0 || todoEnd < 0) throw new Error("A: TODO blok nije nađen");
+const endLine = a.indexOf("\n", todoEnd) + 1;
+a =
+  a.slice(0, todoStart) +
+  `    var btn = document.getElementById('mf-submit'), apiErr = document.getElementById('mf-api-e'), label = btn.innerHTML;
+    apiErr.hidden = true;
+    btn.disabled = true; btn.style.opacity = '0.75'; btn.firstChild.nodeValue = 'Prijavljujem… ';
+    var dial = (document.querySelector('.mf select') || {}).value || '+381';
+    NDPrijava.submit({ name: val('mf-ime'), email: val('mf-email'), dialCode: dial, phone: val('mf-tel'), extra: { pitanje: val('mf-q') } }).then(function(r){
+      if (r.ok) {
+        var box = document.querySelector('.mf-d');
+        box.innerHTML = '<div role="status" style="display:flex;flex-direction:column;gap:14px">'
+          + '<h2 class="mf-h">Rezervisao si <span class="em">mesto.</span></h2>'
+          + '<p style="margin:0;font:400 16px/1.5 Raptor,sans-serif;color:#D3D3D3">Zoom link stiže na tvoj email. Prebacujemo te na sledeći korak…</p></div>';
+        return;
+      }
+      btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label;
+      if (r.fix) document.getElementById('mf-email').value = r.fix;
+      if (r.field === 'email') setErr('Email', true);
+      if (r.field === 'name') setErr('Name', true);
+      if (r.message) { apiErr.textContent = r.message; apiErr.hidden = false; }
+    });
+` +
+  a.slice(endLine);
+a = must(a, "<script>\n(function(){\n  // countdown", '<script src="/lp/prijava.js"></script>\n<script>\n(function(){\n  // countdown', "skripta");
+if (/6\.12/.test(a.replace(/13\.12/g, ""))) throw new Error("A: ostao datum 6.12");
+fs.writeFileSync(path.join(root, "ai-dizajnira-ti-zaradjujes-webinar-a.html"), a);
+
+/* ---------------- B ---------------- */
+let b = fs.readFileSync(srcB, "utf8").replace(/\r\n/g, "\n");
+b = b.replace(/(src|href)="images\//g, '$1="/lp/b/').replace(/'images\//g, "'/lp/b/").replace(/url\((['"]?)images\//g, "url($1/lp/b/");
+const forms = (b.match(/<form/g) || []).length;
+if (forms !== 2) throw new Error(`B: očekivane 2 forme, ima ${forms}`);
+// svaka forma: ime, email, dugme -> NDPrijava.submit; poruka ispod forme
+b = b.replace("</body>", `<script src="/lp/prijava.js"></script>
+<script>
+(function(){
+  // klik na dugme koje vodi do forme (#prijava) = A/B klik
+  document.querySelectorAll('a[href="#prijava"]').forEach(function(x){ x.addEventListener('click', function(){ NDPrijava.abKlik(); }); });
+  document.querySelectorAll('form').forEach(function(form){
+    var inputs = form.querySelectorAll('input'), ime = inputs[0], email = inputs[1], btn = form.querySelector('button');
+    if (!ime || !email || !btn) return;
+    ime.autocomplete = 'name'; ime.required = true; email.autocomplete = 'email'; email.required = true;
+    var msg = document.createElement('p');
+    msg.setAttribute('role', 'alert'); msg.hidden = true;
+    msg.style.cssText = 'flex-basis:100%;margin:2px 4px 0;font:600 14px/1.4 Manrope,sans-serif;color:#FF8A80';
+    form.appendChild(msg);
+    function bad(el, on){ el.style.outline = on ? '2px solid #FF8A80' : ''; }
+    [ime, email].forEach(function(el){ el.addEventListener('input', function(){ bad(el, false); msg.hidden = true; }); });
+    function send(e){
+      if (e) e.preventDefault();
+      if (btn.disabled) return;
+      NDPrijava.abKlik();
+      msg.hidden = true; bad(ime, false); bad(email, false);
+      var label = btn.textContent;
+      btn.disabled = true; btn.style.opacity = '0.75'; btn.textContent = 'Prijavljujem…';
+      NDPrijava.submit({ name: ime.value, email: email.value }).then(function(r){
+        if (r.ok) { btn.textContent = 'Mesto rezervisano ✓'; return; }
+        btn.disabled = false; btn.style.opacity = ''; btn.textContent = label;
+        if (r.fix) email.value = r.fix;
+        if (r.field === 'name') { bad(ime, true); ime.focus(); }
+        if (r.field === 'email') { bad(email, true); email.focus(); }
+        if (r.message) { msg.textContent = r.message; msg.hidden = false; }
+      });
+    }
+    btn.addEventListener('click', send);
+    form.addEventListener('submit', send);
+  });
+})();
+</script>
+</body>`);
+fs.writeFileSync(path.join(root, "ai-dizajnira-ti-zaradjujes-webinar-b.html"), b);
+
+console.log("A i B napravljene. Sledeće: node scripts/build.mjs");
