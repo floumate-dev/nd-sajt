@@ -85,21 +85,72 @@
   }
 
   /* ---------- 3. provere ---------- */
-  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()); }
-  var EMAIL_TYPOS = {
-    "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmail.cm": "gmail.com", "gmail.om": "gmail.com", "gmail.comm": "gmail.com",
-    "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gmali.com": "gmail.com", "gnail.com": "gmail.com", "gmaill.com": "gmail.com",
-    "hotmai.com": "hotmail.com", "hotmial.com": "hotmail.com", "hotmail.con": "hotmail.com",
-    "yahoo.con": "yahoo.com", "yahoo.como": "yahoo.com", "yaho.com": "yahoo.com",
-    "outlok.com": "outlook.com", "outlook.con": "outlook.com", "icloud.con": "icloud.com", "icould.com": "icloud.com"
-  };
-  function emailFix(v) {
-    v = String(v).trim().toLowerCase();
-    var at = v.lastIndexOf("@");
-    if (at < 1) return "";
-    var dom = v.slice(at + 1), fixed = EMAIL_TYPOS[dom] || (/\.con$/.test(dom) ? dom.replace(/\.con$/, ".com") : "");
-    return fixed ? v.slice(0, at + 1) + fixed : "";
+  /* email: isto kao Claude opt-in (živo od 30.11.2026): strog format + predlog ispravke za česte
+     greške u nazivu provajdera (gmial, yaho, gmail.con...). NE proverava da li domen postoji
+     (Danilo 30.11: bolje da prođe loš nego da neko ne može da se prijavi). */
+  function isEmail(s) { return /^[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(s); }
+  var EM_BIG = ["gmail", "yahoo", "hotmail", "outlook", "icloud"], EM_OK = " mail email ymail cloud ", EM_COM = " co cm con cmo ocm om comm coom cim vom xom cpm ";
+  /* tačno jedna greška u kucanju: slovo viška, slovo manje, pogrešno slovo ili dva zamenjena mesta */
+  function near(a, b) {
+    var la = a.length, lb = b.length, i = 0;
+    if (a === b || Math.abs(la - lb) > 1) return false;
+    while (i < la && a[i] === b[i]) i++;
+    if (la === lb) return (i > 0 && a.slice(i + 1) === b.slice(i + 1)) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    return la < lb ? a.slice(i) === b.slice(i + 1) : a.slice(i + 1) === b.slice(i);
   }
+  function emailFix(v) {
+    var d = v.slice(v.lastIndexOf("@") + 1).toLowerCase(), i = d.indexOf("."), lab = d.slice(0, i), rest = d.slice(i + 1), fix = "";
+    function com(b) { return b === "gmail" || b === "icloud" || EM_COM.indexOf(" " + rest + " ") > -1 ? "com" : rest; }
+    EM_BIG.forEach(function (b) {
+      if (!fix && (lab === b || (EM_OK.indexOf(" " + lab + " ") < 0 && near(lab, b)))) fix = b + "." + com(b);
+    });
+    return fix && fix !== d ? v.slice(0, v.lastIndexOf("@") + 1) + fix : "";
+  }
+  /* { message, fix } ; message "" = email je u redu */
+  function emailCheck(raw) {
+    var v = String(raw || "").trim().toLowerCase();
+    if (!v) return { message: "Upiši email.", fix: "" };
+    if (!isEmail(v)) return { message: "Upiši ispravan email, npr. ime@gmail.com.", fix: "" };
+    var fx = emailFix(v);
+    return fx ? { message: "Proveri email. Da li je tačno " + fx + "?", fix: fx } : { message: "", fix: "" };
+  }
+  /* poruka ispod polja; predlog ispravke je dugme koje ga upisuje u polje */
+  function showEmailMsg(input, errEl, res) {
+    errEl.textContent = "";
+    if (res.message) {
+      var parts = res.fix ? res.message.split(res.fix) : [res.message];
+      errEl.appendChild(document.createTextNode(parts[0]));
+      if (parts.length === 2) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "ndp-fix"; b.textContent = res.fix;
+        b.addEventListener("click", function (e) {
+          e.preventDefault();
+          input.value = res.fix; showEmailMsg(input, errEl, { message: "" }); input.focus();
+        });
+        errEl.appendChild(b);
+        errEl.appendChild(document.createTextNode(parts[1]));
+      }
+    }
+    errEl.hidden = !res.message;
+    if (errEl.style.display === "none" && res.message) errEl.style.display = "";
+  }
+  /* veži proveru na polje: na izlazu iz polja i pri slanju; vraća funkciju check() -> true/false */
+  function emailUI(input, errEl, onBad) {
+    input.addEventListener("input", function () { showEmailMsg(input, errEl, { message: "" }); if (onBad) onBad(false); });
+    input.addEventListener("blur", function () {
+      if (!input.value.trim()) return;
+      var r = emailCheck(input.value); showEmailMsg(input, errEl, r); if (onBad) onBad(!!r.message);
+    });
+    return function check() {
+      var r = emailCheck(input.value); showEmailMsg(input, errEl, r); if (onBad) onBad(!!r.message);
+      return !r.message;
+    };
+  }
+  (function () {
+    var st = document.createElement("style");
+    st.textContent = ".ndp-fix{all:unset;cursor:pointer;font:inherit;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}";
+    document.head.appendChild(st);
+  })();
   /* telefon -> E.164. iPhone autofill ume da ubaci nevidljive znakove i ponovi pozivni broj. */
   function buildPhone(dialCode, raw) {
     var s = String(raw || "").replace(/[^\d+]/g, "");
@@ -197,9 +248,8 @@
     var name = String(d.name || "").trim().replace(/\s+/g, " ");
     var email = String(d.email || "").trim().toLowerCase();
     if (!name) return Promise.resolve({ ok: false, field: "name", message: "Upiši ime." });
-    if (!validEmail(email)) return Promise.resolve({ ok: false, field: "email", message: "Upiši ispravan email." });
-    var fix = emailFix(email);
-    if (fix) return Promise.resolve({ ok: false, field: "email", fix: fix, message: "Da li si mislio " + fix + "? Ispravili smo, klikni ponovo." });
+    var ec = emailCheck(email);
+    if (ec.message) return Promise.resolve({ ok: false, field: "email", fix: ec.fix, message: ec.message });
     var phone = d.phone ? buildPhone(d.dialCode, d.phone) : "";
 
     busy = true;
@@ -234,5 +284,124 @@
     });
   }
 
-  window.NDPrijava = { submit: submit, abKlik: abKlik, WEBINAR_ID: WEBINAR_ID };
+  /* ---------- 5. izbor države za telefon (zastave, pretraga, geo-IP), kao na starom landing-u ----------
+     select = postojeći <select> (sakriva se, ostaje izvor vrednosti), input = polje za broj.
+     Dugme sa zastavom ide na mesto select-a; lista se otvara ispod reda sa poljima.
+     theme = { bg, border, text, muted, accent, radius, height, font } */
+  var COUNTRIES = {
+    Balkan: [["+381", "RS", "Srbija"], ["+387", "BA", "Bosna i Hercegovina"], ["+385", "HR", "Hrvatska"], ["+382", "ME", "Crna Gora"],
+      ["+386", "SI", "Slovenija"], ["+389", "MK", "Makedonija"], ["+355", "AL", "Albanija"]],
+    Ostalo: [["+61", "AU", "Australija"], ["+43", "AT", "Austrija"], ["+32", "BE", "Belgija"], ["+55", "BR", "Brazil"], ["+359", "BG", "Bugarska"],
+      ["+420", "CZ", "Češka"], ["+45", "DK", "Danska"], ["+20", "EG", "Egipat"], ["+63", "PH", "Filipini"], ["+358", "FI", "Finska"],
+      ["+33", "FR", "Francuska"], ["+30", "GR", "Grčka"], ["+31", "NL", "Holandija"], ["+91", "IN", "Indija"], ["+62", "ID", "Indonezija"],
+      ["+353", "IE", "Irska"], ["+39", "IT", "Italija"], ["+972", "IL", "Izrael"], ["+81", "JP", "Japan"], ["+27", "ZA", "Južnoafrička R."],
+      ["+1", "CA", "Kanada"], ["+86", "CN", "Kina"], ["+36", "HU", "Mađarska"], ["+60", "MY", "Malezija"], ["+52", "MX", "Meksiko"],
+      ["+49", "DE", "Nemačka"], ["+47", "NO", "Norveška"], ["+48", "PL", "Poljska"], ["+351", "PT", "Portugal"], ["+40", "RO", "Rumunija"],
+      ["+7", "RU", "Rusija"], ["+1", "US", "SAD"], ["+966", "SA", "Saudijska Arabija"], ["+65", "SG", "Singapur"], ["+421", "SK", "Slovačka"],
+      ["+34", "ES", "Španija"], ["+46", "SE", "Švedska"], ["+41", "CH", "Švajcarska"], ["+66", "TH", "Tajland"], ["+90", "TR", "Turska"],
+      ["+971", "AE", "UAE"], ["+380", "UA", "Ukrajina"], ["+44", "GB", "Velika Britanija"], ["+84", "VN", "Vijetnam"]]
+  };
+  var PH = {
+    HR: "91 1234567", RS: "60 1234567", BA: "61 234 567", ME: "67 123 456", SI: "31 234 567", MK: "70 123 456", AL: "66 123 4567",
+    AU: "412 345 678", AT: "660 1234567", BE: "470 12 34 56", BR: "11 91234 5678", BG: "87 123 4567", CZ: "601 123 456", DK: "20 12 34 56",
+    EG: "100 123 4567", PH: "905 123 4567", FI: "40 1234567", FR: "6 12 34 56 78", GR: "691 234 5678", IN: "81234 56789", ID: "812 3456 789",
+    IE: "85 012 3456", IT: "312 345 6789", IL: "50 123 4567", JP: "90 1234 5678", ZA: "71 123 4567", CA: "506 234 5678", CN: "131 2345 6789",
+    HU: "20 123 4567", MY: "12 345 6789", MX: "55 1234 5678", NL: "6 12345678", NO: "406 12 345", DE: "1512 3456789", PL: "512 345 678",
+    PT: "912 345 678", RO: "712 345 678", RU: "912 345 6789", US: "201 555 0123", SA: "50 123 4567", SG: "8123 4567", SK: "912 123 456",
+    ES: "612 34 56 78", SE: "70 123 45 67", CH: "78 123 45 67", TH: "81 234 5678", TR: "501 234 5678", AE: "50 123 4567", UA: "50 123 4567",
+    GB: "7400 123456", VN: "912 345 678"
+  };
+  function flag(cc) {
+    return '<img src="https://flagcdn.com/w40/' + cc.toLowerCase() + '.png" alt="" width="20" height="15" style="display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;flex:0 0 auto">';
+  }
+  function phonePicker(o) {
+    var sel = o.select, input = o.input, t = o.theme || {};
+    var all = COUNTRIES.Balkan.concat(COUNTRIES.Ostalo), cur = "RS";
+    sel.innerHTML = all.map(function (c) { return '<option value="' + c[0] + '" data-country="' + c[1] + '">' + c[2] + "</option>"; }).join("");
+    sel.style.display = "none"; sel.setAttribute("aria-hidden", "true"); sel.tabIndex = -1;
+    var css = document.createElement("style");
+    css.textContent =
+      ".ndp-cc-btn{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:" + (t.height || "56px") + ";padding:0 12px 0 14px;box-sizing:border-box;" +
+      "background:" + t.bg + ";border:1px solid " + t.border + ";border-radius:" + (t.radius || "8px") + ";color:" + t.text + ";font:" + (t.font || "400 16px/1 sans-serif") + ";cursor:pointer}" +
+      ".ndp-cc-btn:focus-visible,.ndp-cc-btn[aria-expanded=true]{border-color:" + t.accent + ";outline:none}" +
+      ".ndp-cc-caret{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid " + t.accent + ";margin-left:2px;transition:transform .15s}" +
+      ".ndp-cc-btn[aria-expanded=true] .ndp-cc-caret{transform:rotate(180deg)}" +
+      ".ndp-cc-panel{display:none;margin-top:8px;border:1px solid " + t.border + ";border-radius:" + (t.radius || "8px") + ";background:" + t.bg + ";overflow:hidden}" +
+      ".ndp-cc-panel.is-open{display:block}" +
+      ".ndp-cc-search{width:100%;box-sizing:border-box;padding:12px 14px;border:none;border-bottom:1px solid " + t.border + ";background:transparent;color:" + t.text + ";font:" + (t.font || "400 16px/1 sans-serif") + ";font-size:16px;outline:none}" +
+      ".ndp-cc-list{max-height:220px;overflow-y:auto;padding:4px 0}" +
+      ".ndp-cc-group{padding:8px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:" + t.accent + "}" +
+      ".ndp-cc-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 14px;background:transparent;border:none;color:" + t.text + ";font:inherit;font-size:15px;text-align:left;cursor:pointer}" +
+      ".ndp-cc-item:hover,.ndp-cc-item:focus-visible,.ndp-cc-item.is-sel{background:rgba(219,255,0,.12);outline:none}" +
+      ".ndp-cc-name{flex:1 1 auto}.ndp-cc-code{color:" + t.muted + "}";
+    document.head.appendChild(css);
+
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "ndp-cc-btn"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Pozivni broj");
+    sel.parentNode.insertBefore(btn, sel);
+    function items(g, list) {
+      return '<div class="ndp-cc-group">' + g + "</div>" + list.map(function (c) {
+        return '<button type="button" class="ndp-cc-item" data-country="' + c[1] + '" data-search="' + (c[2] + " " + c[0] + " " + c[1]).toLowerCase() + '">' +
+          flag(c[1]) + '<span class="ndp-cc-name">' + c[2] + '</span><span class="ndp-cc-code">' + c[0] + "</span></button>";
+      }).join("");
+    }
+    var panel = document.createElement("div");
+    panel.className = "ndp-cc-panel";
+    panel.innerHTML = '<input class="ndp-cc-search" type="text" placeholder="Pretraži državu" autocomplete="off" aria-label="Pretraži državu">' +
+      '<div class="ndp-cc-list" role="listbox">' + items("Balkan", COUNTRIES.Balkan) + items("Ostalo", COUNTRIES.Ostalo) + "</div>";
+    var row = o.row || sel.parentNode;
+    row.parentNode.insertBefore(panel, row.nextSibling);
+    var search = panel.querySelector(".ndp-cc-search"), list = panel.querySelector(".ndp-cc-list");
+
+    function set(cc) {
+      var opt = sel.querySelector('option[data-country="' + cc + '"]');
+      if (!opt) return false;
+      opt.selected = true; cur = cc;
+      btn.innerHTML = flag(cc) + "<span>" + opt.value + '</span><span class="ndp-cc-caret" aria-hidden="true"></span>';
+      input.placeholder = PH[cc] || input.placeholder;
+      [].forEach.call(list.querySelectorAll(".ndp-cc-item"), function (b) { b.classList.toggle("is-sel", b.getAttribute("data-country") === cc); });
+      return true;
+    }
+    function filter(q) {
+      q = String(q || "").trim().toLowerCase();
+      [].forEach.call(list.querySelectorAll(".ndp-cc-item"), function (b) { b.style.display = !q || b.getAttribute("data-search").indexOf(q) > -1 ? "" : "none"; });
+      [].forEach.call(list.querySelectorAll(".ndp-cc-group"), function (g) { g.style.display = q ? "none" : ""; });
+    }
+    function open(on) {
+      panel.classList.toggle("is-open", on);
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      if (on) {
+        search.value = ""; filter("");
+        var s = list.querySelector(".is-sel"); list.scrollTop = 0;
+        if (s) list.scrollTop = Math.max(0, s.getBoundingClientRect().top - list.getBoundingClientRect().top - 40);
+        if (window.matchMedia && window.matchMedia("(hover:hover)").matches) search.focus();
+      }
+    }
+    btn.addEventListener("click", function () { open(!panel.classList.contains("is-open")); });
+    search.addEventListener("input", function () { filter(search.value); });
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".ndp-cc-item") : null;
+      if (!b) return;
+      set(b.getAttribute("data-country")); open(false); input.focus();
+    });
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); open(false); btn.focus(); } });
+    document.addEventListener("click", function (e) { if (panel.classList.contains("is-open") && !panel.contains(e.target) && !btn.contains(e.target)) open(false); });
+    set("RS");
+    /* zemlja po IP adresi (3 servisa redom, svaki najviše 2,5 s) */
+    if (typeof fetch === "function") {
+      var to = function () { return window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined; };
+      var GEO = [
+        function () { return fetch("https://get.geojs.io/v1/ip/country.json", { signal: to() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.country; }); },
+        function () { return fetch("https://ipwho.is/?fields=country_code", { signal: to() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.country_code; }); },
+        function () { return fetch("https://ipapi.co/country/", { signal: to() }).then(function (r) { return r.ok ? r.text() : null; }); }
+      ];
+      (function tryGeo(i) {
+        if (i >= GEO.length) return;
+        GEO[i]().then(function (c) { if (!(c && set(String(c).trim().toUpperCase()))) tryGeo(i + 1); }).catch(function () { tryGeo(i + 1); });
+      })(0);
+    }
+    return { dialCode: function () { return sel.value; }, country: function () { return cur; } };
+  }
+
+  window.NDPrijava = { submit: submit, abKlik: abKlik, emailCheck: emailCheck, emailUI: emailUI, showEmailMsg: showEmailMsg, phonePicker: phonePicker, WEBINAR_ID: WEBINAR_ID };
 })();

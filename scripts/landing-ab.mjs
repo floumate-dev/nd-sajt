@@ -26,6 +26,24 @@ a = must(a, "Date.UTC(2026, 11, 6, 18, 0, 0)", "Date.UTC(2026, 11, 13, 18, 0, 0)
 a = a.replace("Sunday 6.12.2026", "Sunday 13.12.2026");
 // podsetnik ide preko WhatsApp-a (GHL), ne Viber-a
 a = must(a, "Viber podsetnik", "WhatsApp podsetnik", "Viber");
+// pravni linkovi: na sajtu su /privacy-policy i /terms-conditions
+a = must(a, 'href="/politika-privatnosti"', 'href="/privacy-policy"', "politika");
+a = must(a, 'href="/uslovi-koriscenja"', 'href="/terms-conditions"', "uslovi");
+// email: stroga provera kao na Claude opt-in-u (format + predlog ispravke gmial -> gmail)
+a = must(a, String.raw`Email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('mf-email')),`, "Email: !emailChk(),", "email provera");
+// telefon: zastave + pozivni (pretraga, zemlja po IP-u) umesto 4 opcije; email proveri i na izlazu iz polja
+a = must(
+  a,
+  "  document.getElementById('mf-submit').addEventListener('click', function(){",
+  `  var emailChk = NDPrijava.emailUI(document.getElementById('mf-email'), document.getElementById('mf-email-e'), function(on){
+    var el = document.getElementById('mf-email'); el.classList.toggle('bad', on); el.setAttribute('aria-invalid', on ? 'true' : 'false');
+  });
+  var telIn = document.getElementById('mf-tel');
+  NDPrijava.phonePicker({ select: document.querySelector('.mf select'), input: telIn, row: telIn.parentNode,
+    theme: { bg: '#232421', border: '#3D403C', text: '#FFFFFF', muted: '#B8BAB2', accent: '#DBFF00', radius: '8px', height: '56px', font: '400 17px/1 Raptor,sans-serif' } });
+  document.getElementById('mf-submit').addEventListener('click', function(){`,
+  "picker",
+);
 // poruka za greške sa servera (AEvent) ispod dugmeta
 a = must(
   a,
@@ -55,8 +73,7 @@ a =
         return;
       }
       btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label;
-      if (r.fix) document.getElementById('mf-email').value = r.fix;
-      if (r.field === 'email') setErr('Email', true);
+      if (r.field === 'email') { emailChk(); document.getElementById('mf-email').focus(); return; }
       if (r.field === 'name') setErr('Name', true);
       if (r.message) { apiErr.textContent = r.message; apiErr.hidden = false; }
     });
@@ -81,25 +98,34 @@ b = b.replace("</body>", `<script src="/lp/prijava.js"></script>
     var inputs = form.querySelectorAll('input'), ime = inputs[0], email = inputs[1], btn = form.querySelector('button');
     if (!ime || !email || !btn) return;
     ime.autocomplete = 'name'; ime.required = true; email.autocomplete = 'email'; email.required = true;
-    var msg = document.createElement('p');
-    msg.setAttribute('role', 'alert'); msg.hidden = true;
-    msg.style.cssText = 'flex-basis:100%;margin:2px 4px 0;font:600 14px/1.4 Manrope,sans-serif;color:#FF8A80';
-    form.appendChild(msg);
+    email.type = 'email'; email.setAttribute('inputmode', 'email'); email.setAttribute('autocapitalize', 'off'); email.setAttribute('spellcheck', 'false');
+    function note(){
+      var p = document.createElement('p');
+      p.setAttribute('role', 'alert'); p.hidden = true;
+      p.style.cssText = 'flex-basis:100%;width:100%;margin:2px 4px 0;font:600 14px/1.4 Manrope,sans-serif;color:#FF8A80;text-align:left';
+      form.appendChild(p);
+      return p;
+    }
+    var emailMsg = note(), msg = note();
     function bad(el, on){ el.style.outline = on ? '2px solid #FF8A80' : ''; }
-    [ime, email].forEach(function(el){ el.addEventListener('input', function(){ bad(el, false); msg.hidden = true; }); });
+    // email: stroga provera kao na Claude opt-in-u, na izlazu iz polja i pri slanju
+    var emailChk = NDPrijava.emailUI(email, emailMsg, function(on){ bad(email, on); });
+    ime.addEventListener('input', function(){ bad(ime, false); msg.hidden = true; });
+    email.addEventListener('input', function(){ msg.hidden = true; });
     function send(e){
       if (e) e.preventDefault();
       if (btn.disabled) return;
       NDPrijava.abKlik();
-      msg.hidden = true; bad(ime, false); bad(email, false);
+      msg.hidden = true; bad(ime, false);
+      if (ime.value.trim().length < 2) { bad(ime, true); msg.textContent = 'Upiši ime.'; msg.hidden = false; ime.focus(); return; }
+      if (!emailChk()) { email.focus(); return; }
       var label = btn.textContent;
       btn.disabled = true; btn.style.opacity = '0.75'; btn.textContent = 'Prijavljujem…';
       NDPrijava.submit({ name: ime.value, email: email.value }).then(function(r){
         if (r.ok) { btn.textContent = 'Mesto rezervisano ✓'; return; }
         btn.disabled = false; btn.style.opacity = ''; btn.textContent = label;
-        if (r.fix) email.value = r.fix;
+        if (r.field === 'email') { emailChk(); email.focus(); return; }
         if (r.field === 'name') { bad(ime, true); ime.focus(); }
-        if (r.field === 'email') { bad(email, true); email.focus(); }
         if (r.message) { msg.textContent = r.message; msg.hidden = false; }
       });
     }

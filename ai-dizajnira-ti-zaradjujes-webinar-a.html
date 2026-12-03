@@ -596,7 +596,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
 <footer class="wrap" style="height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14)">
 <span class="note">© 2026 Nauči Dizajn</span>
-<span style="display:flex;gap:20px"><a href="/politika-privatnosti" class="note" style="text-decoration:none">Politika privatnosti</a><a href="/uslovi-koriscenja" class="note" style="text-decoration:none">Uslovi korišćenja</a></span>
+<span style="display:flex;gap:20px"><a href="/privacy-policy" class="note" style="text-decoration:none">Politika privatnosti</a><a href="/terms-conditions" class="note" style="text-decoration:none">Uslovi korišćenja</a></span>
 </footer>
 
 </div>
@@ -714,7 +714,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
 <footer class="px" style="padding-top:24px;padding-bottom:110px;display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(255,255,255,.14)">
 <span class="note">© 2026 Nauči Dizajn</span>
-<span style="display:flex;gap:16px"><a href="/politika-privatnosti" class="note" style="text-decoration:none">Politika privatnosti</a><a href="/uslovi-koriscenja" class="note" style="text-decoration:none">Uslovi korišćenja</a></span>
+<span style="display:flex;gap:16px"><a href="/privacy-policy" class="note" style="text-decoration:none">Politika privatnosti</a><a href="/terms-conditions" class="note" style="text-decoration:none">Uslovi korišćenja</a></span>
 </footer>
 
 <div class="sticky-cta" style="position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px 20px;background:rgba(35,36,33,.94);border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:8px">
@@ -780,11 +780,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     if (el && k !== 'Ok') { el.classList.toggle('bad', on); el.setAttribute('aria-invalid', on ? 'true' : 'false'); }
   }
   Object.keys(F).forEach(function(k){ var el = document.getElementById(F[k]); if (el) el.addEventListener(k === 'Ok' ? 'change' : 'input', function(){ setErr(k, false); }); });
+  var emailChk = NDPrijava.emailUI(document.getElementById('mf-email'), document.getElementById('mf-email-e'), function(on){
+    var el = document.getElementById('mf-email'); el.classList.toggle('bad', on); el.setAttribute('aria-invalid', on ? 'true' : 'false');
+  });
+  var telIn = document.getElementById('mf-tel');
+  NDPrijava.phonePicker({ select: document.querySelector('.mf select'), input: telIn, row: telIn.parentNode,
+    theme: { bg: '#232421', border: '#3D403C', text: '#FFFFFF', muted: '#B8BAB2', accent: '#DBFF00', radius: '8px', height: '56px', font: '400 17px/1 Raptor,sans-serif' } });
   document.getElementById('mf-submit').addEventListener('click', function(){
     var val = function(id){ return (document.getElementById(id).value || '').trim(); };
     var err = {
       Name: val('mf-ime').length < 2,
-      Email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('mf-email')),
+      Email: !emailChk(),
       Tel: val('mf-tel').replace(/\D/g, '').length < 6,
       Ok: !document.getElementById('mf-ok').checked
     };
@@ -804,8 +810,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         return;
       }
       btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label;
-      if (r.fix) document.getElementById('mf-email').value = r.fix;
-      if (r.field === 'email') setErr('Email', true);
+      if (r.field === 'email') { emailChk(); document.getElementById('mf-email').focus(); return; }
       if (r.field === 'name') setErr('Name', true);
       if (r.message) { apiErr.textContent = r.message; apiErr.hidden = false; }
     });
