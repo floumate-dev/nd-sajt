@@ -127,6 +127,8 @@ b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027 - ceo plan
   b = b.replace(re, (all, lbl, h) => `${lbl}
 <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #BDBDBD"><span>Telefon <span style="color: #8A8A8A">(za WhatsApp podsetnik)</span></span><div style="display: flex; gap: 8px"><select aria-label="Pozivni broj"></select><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="60 1234567" aria-label="Broj telefona" style="flex: 1 1 0; width: 0; min-width: 0; height: ${h}px; border-radius: 12px; border: 1px solid #333; background: #0B0B0B; color: #fff; padding: 0 16px; font-size: 17px; font-family: inherit"></div></div>`);
 }
+// lista država u formi: preko dugmeta ispod, ne gura sadržaj
+b = must(b, "</head>", "<style>.nd form .ndp-cc-panel{position:absolute;left:0;right:0;top:100%;z-index:40;margin-top:8px;box-shadow:0 18px 40px rgba(0,0,0,.55)}</style>\n</head>", "B lista država");
 const forms = (b.match(/<form/g) || []).length;
 if (forms !== 2) throw new Error(`B: očekivane 2 forme, ima ${forms}`);
 // svaka forma: ime, email, dugme -> NDPrijava.submit; poruka ispod forme
@@ -142,6 +144,11 @@ b = b.replace("</body>", `<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti
     if (!ime || !email || !btn || !tel || !sel) return;
     NDPrijava.phonePicker({ select: sel, input: tel, row: tel.parentNode,
       theme: { bg: '#0B0B0B', border: '#333333', text: '#FFFFFF', muted: '#8A8A8A', accent: '#D7FF3C', radius: '12px', height: tel.style.height, font: '500 16px/1 Manrope,sans-serif' } });
+    // dugme sa zastavom iste visine kao polje (stil pickera je zajednički za obe forme, pa visina ide direktno)
+    var ccBtn = form.querySelector('.ndp-cc-btn');
+    if (ccBtn) ccBtn.style.height = tel.style.height;
+    // lista država ide preko dugmeta (ne širi formu)
+    tel.parentNode.parentNode.style.position = 'relative';
     tel.addEventListener('input', function(){ bad(tel, false); msg.hidden = true; });
     ime.autocomplete = 'name'; ime.required = true; email.autocomplete = 'email'; email.required = true;
     email.type = 'email'; email.setAttribute('inputmode', 'email'); email.setAttribute('autocapitalize', 'off'); email.setAttribute('spellcheck', 'false');
