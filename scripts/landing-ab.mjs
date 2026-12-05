@@ -153,8 +153,13 @@ if (forms !== 2) throw new Error(`B: očekivane 2 forme, ima ${forms}`);
 b = b.replace("</body>", `<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti-zaradjujes-thank-you-b"></script>
 <script>
 (function(){
-  // klik na dugme koje vodi do forme (#prijava) = A/B klik
+  // A/B „otvorili formu" na B (forma je već na stranici): klik na dugme koje vodi do forme (#prijava)
+  // ILI ulazak u bilo koje polje forme (Danilo 05.12); slanje forme se i dalje broji (send). Jednom po osobi.
   document.querySelectorAll('a[href="#prijava"]').forEach(function(x){ x.addEventListener('click', function(){ NDPrijava.abKlik(); }); });
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('focusin', function(){ NDPrijava.abKlik(); });
+    f.addEventListener('pointerdown', function(){ NDPrijava.abKlik(); });
+  });
   document.querySelectorAll('form').forEach(function(form){
     var inputs = form.querySelectorAll('input'), ime = inputs[0], email = inputs[1];
     var tel = form.querySelector('input[type="tel"]'), sel = form.querySelector('select');
