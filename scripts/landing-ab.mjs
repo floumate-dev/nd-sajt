@@ -1,5 +1,6 @@
-// Nikolini webinar landing-zi (zip) -> /ai-dizajnira-ti-zaradjujes-webinar-a i -b, sa pravom prijavom.
-// Pokretanje: node scripts/landing-ab.mjs <A index.html> <B index.html>
+// Nikolini webinar landing-zi (zip) -> /zaradi-sa-claude-2027-ceo-plan-a i -b (do 05.12: /ai-dizajnira-ti-zaradjujes-webinar-a i -b), sa pravom prijavom.
+// Pokretanje: node scripts/landing-ab.mjs scripts/landing-src/A-landing-forma.html scripts/landing-src/B-netlify.html
+// (originali iz Nikolinih zip-ova, 02.12.2026, sačuvani u scripts/landing-src)
 //   A = "nauci-dizajn-landing-forma" (forma u popupu: ime, email, telefon, pitanje, saglasnost); slike u lp/a/
 //   B = "nauci-dizajn-netlify" (2 forme na stranici: ime, email);                               slike u lp/b/
 // Slike iz zip-a ručno kopirati u lp/a/ (assets/*) i lp/b/ (images/*). Prijava: lp/prijava.js.
@@ -50,6 +51,12 @@ a = must(a, '<h1 class="h1">Napravi sajt uz AI za 2 dana.<br>Naplati ga <span cl
   '<h1 class="h1">Zaradi od Claude u 2027 - <span class="em">ceo plan</span></h1>', "naslov mobilni");
 a = must(a, "<title>Besplatan trening uživo: sajt uz AI za 2 dana · Nauči Dizajn</title>", "<title>Zaradi od Claude u 2027 - ceo plan · Besplatan trening uživo · Nauči Dizajn</title>", "title");
 a = must(a, '<meta property="og:title" content="Napravi sajt uz AI za 2 dana. Naplati ga 500€.">', '<meta property="og:title" content="Zaradi od Claude u 2027 - ceo plan">', "og:title");
+// Nikolin Loom 05.12: podnaslov kao na B, novi naslovi sekcija pobeda i „nije za svakoga" (desktop + mobilni)
+a = must(a, "Na treningu uživo ti pokazujem kako uz AI praviš sajtove bez kodiranja i kako da nađeš prvog klijenta već ovog meseca.",
+  'Gledaš kako ljudi zarađuju sa <span style="white-space:nowrap">AI-jem</span>, a ne znaš odakle da kreneš? Za 45 minuta ti pokazujem tačan put, od prvog sajta do prve uplate, sa samo 3 sata dnevno.', "A podnaslov");
+a = must(a, 'Prošli su isti put.<br>Evo koliko se <span class="em">isplatilo</span>.',
+  'Oni su došli sa prethodnog webinara.<br>Evo gde su <span class="em">par meseci kasnije</span>.', "A pobede naslov");
+a = must(a, "Da budemo iskreni, ovaj webinar", "Iskreno, ovaj webinar", "A nije za svakoga");
 // popup: kad je forma viša od ekrana (otvorena lista država), kartica raste i skroluje se, ne seče se
 a = must(a, "</head>", "<style>.mf{align-items:flex-start}.mf-d{flex-shrink:0;margin:auto 0}</style>\n</head>", "popup visina");
 // podsetnik ide preko WhatsApp-a (GHL), ne Viber-a
@@ -104,7 +111,7 @@ a =
 a = must(a, "<script>\n(function(){\n  // countdown", '<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti-zaradjujes-thank-you-a"></script>\n<script>\n(function(){\n  // countdown', "skripta");
 if (/6\.12/.test(a.replace(/13\.12/g, ""))) throw new Error("A: ostao datum 6.12");
 if (/(^|[^\d])6\. decemb/i.test(a)) throw new Error("A: ostao datum 6. decembar");
-fs.writeFileSync(path.join(root, "ai-dizajnira-ti-zaradjujes-webinar-a.html"), a);
+fs.writeFileSync(path.join(root, "zaradi-sa-claude-2027-ceo-plan-a.html"), a);
 
 /* ---------------- B ---------------- */
 let b = fs.readFileSync(srcB, "utf8").replace(/\r\n/g, "\n");
@@ -113,6 +120,13 @@ b = b.replace(/(src|href)="images\//g, '$1="/lp/b/').replace(/'images\//g, "'/lp
 b = must(b, 'Napravi sajt uz AI i <span style="color: #D7FF3C">nađi <span style="white-space: nowrap">prvog klijenta</span></span>, za 30 dana</h1>',
   'Zaradi od Claude u 2027 - <span style="color: #D7FF3C">ceo plan</span></h1>', "B naslov");
 b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027 - ceo plan | Nauči dizajn</title>");
+// Nikolin Loom 05.12: logo na sredini, slika u hero-u najviše pola širine (na višim ekranima bila 70%),
+// bez „CEO Nauči dizajna" u „Ko te uči"
+b = must(b, '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">\n<img src="/lp/b/logo.png"',
+  '<div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px">\n<img src="/lp/b/logo.png"', "B logo");
+b = must(b, "flex: 0 1 clamp(380px, calc((min(100svh, 1400px) - 150px) / 1.08), 900px)",
+  "flex: 0 1 clamp(380px, min(calc((min(100svh, 1400px) - 150px) / 1.08), calc(50% - 20px)), 900px)", "B hero slika");
+b = must(b, "Nikola Tripković,<br>CEO Nauči dizajna</h2>", "Nikola Tripković</h2>", "B ko te uči");
 // telefon (za WhatsApp podsetnik) ispod imena i emaila, u obe forme; zastave + pozivni dodaje NDPrijava.phonePicker
 {
   const re = /(<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #BDBDBD">Email<input type="email" placeholder="tvoj@email.com" style="height: (\d+)px;[^"]*"><\/label>)/g;
@@ -190,6 +204,6 @@ b = b.replace("</body>", `<script src="/lp/prijava.js" data-ty="/ai-dizajnira-ti
 })();
 </script>
 </body>`);
-fs.writeFileSync(path.join(root, "ai-dizajnira-ti-zaradjujes-webinar-b.html"), b);
+fs.writeFileSync(path.join(root, "zaradi-sa-claude-2027-ceo-plan-b.html"), b);
 
 console.log("A i B napravljene. Sledeće: node scripts/build.mjs");

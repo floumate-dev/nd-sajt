@@ -18,7 +18,7 @@
   // Referral link vodi na stranicu na kojoj se osoba prijavila (A ili B), ne na /t/ podelu.
   // Svaka TY stranica zadaje svoju preko data-webinar na <script src="/lp/ty.js">.
   var REF_WEBINAR_URL = (document.currentScript && document.currentScript.getAttribute("data-webinar")) ||
-    "https://www.naucidizajn.com/ai-dizajnira-ti-zaradjujes-webinar-a";
+    "https://www.naucidizajn.com/zaradi-sa-claude-2027-ceo-plan-a";
   var REF_FAIL = "Link stiže na tvoj email.";
 
   var wa = document.getElementById("wa-btn");

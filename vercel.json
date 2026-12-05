@@ -70,8 +70,23 @@
       "permanent": false
     },
     {
+      "source": "/zaradi-sa-claude-2027-ceo-plan",
+      "destination": "https://naucidizajn-dashboard.vercel.app/t/zaradi-sa-claude-2027-ceo-plan",
+      "permanent": false
+    },
+    {
       "source": "/ai-dizajnira-ti-zaradjujes-webinar",
-      "destination": "/ai-dizajnira-ti-zaradjujes-webinar-a",
+      "destination": "/zaradi-sa-claude-2027-ceo-plan-a",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-dizajnira-ti-zaradjujes-webinar-a",
+      "destination": "/zaradi-sa-claude-2027-ceo-plan-a",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-dizajnira-ti-zaradjujes-webinar-b",
+      "destination": "/zaradi-sa-claude-2027-ceo-plan-b",
       "statusCode": 301
     },
     {
@@ -86,17 +101,17 @@
     },
     {
       "source": "/ai-dizajnira-ti-zaradujes---webinar-jul-2026",
-      "destination": "/ai-dizajnira-ti-zaradjujes-webinar-a",
+      "destination": "/zaradi-sa-claude-2027-ceo-plan-a",
       "statusCode": 301
     },
     {
       "source": "/ai-dizajnira-ti-zaradjujes-webinar-jul-2026",
-      "destination": "/ai-dizajnira-ti-zaradjujes-webinar-a",
+      "destination": "/zaradi-sa-claude-2027-ceo-plan-a",
       "statusCode": 301
     },
     {
       "source": "/ai-dizajnira-ti-zaradjujes-webinar-septembar-2026",
-      "destination": "/ai-dizajnira-ti-zaradjujes-webinar-a",
+      "destination": "/zaradi-sa-claude-2027-ceo-plan-a",
       "statusCode": 301
     },
     {

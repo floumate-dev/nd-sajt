@@ -19,8 +19,9 @@ export const NIKOLA = {
   "/nadji-dizajnera": "nadji-dizajnera/index.html",
   "/find-a-designer": "en/find-a-designer/index.html",
   // webinar landing A i B (Nikolin dizajn, prijava lp/prijava.js; pravi ih scripts/landing-ab.mjs) od 03.12.2026
-  "/ai-dizajnira-ti-zaradjujes-webinar-a": "ai-dizajnira-ti-zaradjujes-webinar-a.html",
-  "/ai-dizajnira-ti-zaradjujes-webinar-b": "ai-dizajnira-ti-zaradjujes-webinar-b.html",
+  // adrese od 05.12.2026 (tema „Zaradi od Claude u 2027"); stare -a/-b idu ovde preko WEBFLOW_REDIRECTS
+  "/zaradi-sa-claude-2027-ceo-plan-a": "zaradi-sa-claude-2027-ceo-plan-a.html",
+  "/zaradi-sa-claude-2027-ceo-plan-b": "zaradi-sa-claude-2027-ceo-plan-b.html",
   // thank-you posle A i B (svaka u dizajnu svoje stranice, zajednički kod lp/ty.js) od 03.12.2026
   "/ai-dizajnira-ti-zaradjujes-thank-you-a": "ai-dizajnira-ti-zaradjujes-thank-you-a.html",
   "/ai-dizajnira-ti-zaradjujes-thank-you-b": "ai-dizajnira-ti-zaradjujes-thank-you-b.html",
@@ -62,6 +63,9 @@ export const OLD_PREFIXES = [
 /** Postojeći Webflow 301 (stara → nova), tačno kako ih Webflow vraća; relativne putanje. */
 export const WEBFLOW_REDIRECTS = [
   ["/ai-dizajnira-ti-zaradjujes-webinar", "/ai-dizajnira-ti-zaradjujes-webinar-a"],
+  // 05.12.2026: landing A/B preimenovan; stari linkovi (reklame, mejlovi, referral) idu na novu adresu, parametri ostaju
+  ["/ai-dizajnira-ti-zaradjujes-webinar-a", "/zaradi-sa-claude-2027-ceo-plan-a"],
+  ["/ai-dizajnira-ti-zaradjujes-webinar-b", "/zaradi-sa-claude-2027-ceo-plan-b"],
   ["/claude-ty", "/claude-besplatan-video-ty"],
   ["/claude", "/claude-besplatan-video"],
   ["/ai-dizajnira-ti-zaradujes---webinar-jul-2026", "/ai-dizajnira-ti-zaradjujes-webinar"],
@@ -134,6 +138,11 @@ export const WEBFLOW_REDIRECTS = [
 export const EXTERNAL_WILDCARDS = [
   ["/t/:path*", "https://naucidizajn-dashboard.vercel.app/t/:path*"],
   ["/go/:path*", "https://naucidizajn-dashboard.vercel.app/go/:path*"],
+];
+
+/** Link za reklame koji deli posete na A i B: A/B test istog imena u dashboard-u (/ab). Dok testa nema → početna. */
+export const AB_LINKS = [
+  ["/zaradi-sa-claude-2027-ceo-plan", "https://naucidizajn-dashboard.vercel.app/t/zaradi-sa-claude-2027-ceo-plan"],
 ];
 
 /** Fajl zamrznute stranice za adresu: /checkout/ai-web-design → checkout/ai-web-design.html */
