@@ -747,7 +747,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div style="display:flex;flex-direction:column;gap:8px"><label class="mf-lab" for="mf-email">Email</label><input class="mf-in" id="mf-email" type="email" autocomplete="email" placeholder="ime@email.com" required="" aria-required="true" aria-invalid="false" aria-describedby="mf-email-e"><span class="mf-err" hidden id="mf-email-e" role="alert">Proveri email. Treba da izgleda kao ime@email.com.</span></div>
 <div style="display:flex;flex-direction:column;gap:8px"><label class="mf-lab" for="mf-tel">Telefon <span style="color:#B8BAB2;font-weight:400">(za WhatsApp podsetnik)</span></label>
 <div style="display:flex;gap:8px"><select class="mf-in" aria-label="Pozivni broj" style="width:104px;flex-shrink:0;appearance:none;padding-right:8px"><option>+381</option><option>+387</option><option>+385</option><option>+382</option></select><input class="mf-in" id="mf-tel" type="tel" autocomplete="tel-national" placeholder="60 123 4567" required="" aria-required="true" aria-invalid="false" aria-describedby="mf-tel-e"></div><span class="mf-err" hidden id="mf-tel-e" role="alert">Upiši broj telefona, bar 6 cifara.</span></div>
-<div style="display:flex;flex-direction:column;gap:8px"><label class="mf-lab" for="mf-q">Šta te najviše zanima? <span style="color:#B8BAB2;font-weight:400">(opciono)</span></label><textarea class="mf-in" id="mf-q" rows="2" placeholder="npr. kako da nađem prvog klijenta" style="height:76px;padding:14px 16px;line-height:1.35;resize:none;font-family:Raptor,sans-serif"></textarea></div>
 <div style="display:flex;flex-direction:column;gap:8px"><label class="mf-chk"><input type="checkbox" id="mf-ok" required="" aria-required="true" aria-describedby="mf-ok-e"><span>Slažem se da mi Nauči Dizajn šalje emailove o treningu. Odjava jednim klikom.</span></label><span class="mf-err" hidden id="mf-ok-e" role="alert">Označi saglasnost da bismo mogli da ti pošaljemo link.</span></div>
 <span class="mf-err" hidden id="mf-api-e" role="alert"></span>
 <button type="button" class="mf-go" style="margin-top:4px" id="mf-submit">Rezerviši svoje mesto besplatno<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
@@ -808,7 +807,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     apiErr.hidden = true;
     btn.disabled = true; btn.style.opacity = '0.75'; btn.firstChild.nodeValue = 'Prijavljujem… ';
     var dial = (document.querySelector('.mf select') || {}).value || '+381';
-    NDPrijava.submit({ name: val('mf-ime'), email: val('mf-email'), dialCode: dial, phone: val('mf-tel'), extra: { pitanje: val('mf-q') } }).then(function(r){
+    NDPrijava.submit({ name: val('mf-ime'), email: val('mf-email'), dialCode: dial, phone: val('mf-tel') }).then(function(r){
       if (r.ok) return; // dugme ostaje „Prijavljujem…", prijava.js odmah vodi na TY-A
       btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label;
       if (r.field === 'email') { emailChk(); document.getElementById('mf-email').focus(); return; }

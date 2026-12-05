@@ -1,7 +1,7 @@
 // Nikolini webinar landing-zi (zip) -> /zaradi-sa-claude-2027-ceo-plan-a i -b (do 05.12: /ai-dizajnira-ti-zaradjujes-webinar-a i -b), sa pravom prijavom.
 // Pokretanje: node scripts/landing-ab.mjs scripts/landing-src/A-landing-forma.html scripts/landing-src/B-netlify.html
 // (originali iz Nikolinih zip-ova, 02.12.2026, sačuvani u scripts/landing-src)
-//   A = "nauci-dizajn-landing-forma" (forma u popupu: ime, email, telefon, pitanje, saglasnost); slike u lp/a/
+//   A = "nauci-dizajn-landing-forma" (forma u popupu: ime, email, telefon, saglasnost; pitanje skinuto 05.12); slike u lp/a/
 //   B = "nauci-dizajn-netlify" (2 forme na stranici: ime, email);                               slike u lp/b/
 // Slike iz zip-a ručno kopirati u lp/a/ (assets/*) i lp/b/ (images/*). Prijava: lp/prijava.js.
 // Posle ovoga: node scripts/build.mjs (ubacuje praćenje u obe stranice).
@@ -57,6 +57,9 @@ a = must(a, "Na treningu uživo ti pokazujem kako uz AI praviš sajtove bez kodi
 a = must(a, 'Prošli su isti put.<br>Evo koliko se <span class="em">isplatilo</span>.',
   'Oni su došli sa prethodnog webinara.<br>Evo gde su <span class="em">par meseci kasnije</span>.', "A pobede naslov");
 a = must(a, "Da budemo iskreni, ovaj webinar", "Iskreno, ovaj webinar", "A nije za svakoga");
+// Nikola 05.12: bez polja „Šta te najviše zanima? (opciono)" u popup formi
+a = must(a, '<div style="display:flex;flex-direction:column;gap:8px"><label class="mf-lab" for="mf-q">Šta te najviše zanima? <span style="color:#B8BAB2;font-weight:400">(opciono)</span></label><textarea class="mf-in" id="mf-q" rows="2" placeholder="npr. kako da nađem prvog klijenta" style="height:76px;padding:14px 16px;line-height:1.35;resize:none;font-family:Raptor,sans-serif"></textarea></div>\n', "", "A polje pitanje");
+if (a.includes("mf-q")) throw new Error("A: ostalo polje mf-q");
 // popup: kad je forma viša od ekrana (otvorena lista država), kartica raste i skroluje se, ne seče se
 a = must(a, "</head>", "<style>.mf{align-items:flex-start}.mf-d{flex-shrink:0;margin:auto 0}</style>\n</head>", "popup visina");
 // podsetnik ide preko WhatsApp-a (GHL), ne Viber-a
@@ -99,7 +102,7 @@ a =
     apiErr.hidden = true;
     btn.disabled = true; btn.style.opacity = '0.75'; btn.firstChild.nodeValue = 'Prijavljujem… ';
     var dial = (document.querySelector('.mf select') || {}).value || '+381';
-    NDPrijava.submit({ name: val('mf-ime'), email: val('mf-email'), dialCode: dial, phone: val('mf-tel'), extra: { pitanje: val('mf-q') } }).then(function(r){
+    NDPrijava.submit({ name: val('mf-ime'), email: val('mf-email'), dialCode: dial, phone: val('mf-tel') }).then(function(r){
       if (r.ok) return; // dugme ostaje „Prijavljujem…", prijava.js odmah vodi na TY-A
       btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label;
       if (r.field === 'email') { emailChk(); document.getElementById('mf-email').focus(); return; }
