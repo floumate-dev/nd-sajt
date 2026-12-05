@@ -46,11 +46,11 @@ a = a.replace("Sunday 6.12.2026", "Sunday 13.12.2026");
 a = a.replace(/(^|[^\d])6\. (decemb)/gi, "$113. $2");
 // tema webinara 13.12 (Danilo 03.12): naslov, title, og:title
 a = must(a, '<h1 class="h1" style="font-size:76px">Napravi sajt uz<br>AI za 2 dana.<br>Naplati ga <span class="em">500€.</span></h1>',
-  '<h1 class="h1" style="font-size:76px">Zaradi od Claude<br>u 2027 - <span class="em">ceo plan</span></h1>', "naslov desktop");
+  '<h1 class="h1" style="font-size:76px">Zaradi od Claude<br>u 2027. - <span class="em">ceo plan</span></h1>', "naslov desktop");
 a = must(a, '<h1 class="h1">Napravi sajt uz AI za 2 dana.<br>Naplati ga <span class="em">500€.</span></h1>',
-  '<h1 class="h1">Zaradi od Claude u 2027 - <span class="em">ceo plan</span></h1>', "naslov mobilni");
-a = must(a, "<title>Besplatan trening uživo: sajt uz AI za 2 dana · Nauči Dizajn</title>", "<title>Zaradi od Claude u 2027 - ceo plan · Besplatan trening uživo · Nauči Dizajn</title>", "title");
-a = must(a, '<meta property="og:title" content="Napravi sajt uz AI za 2 dana. Naplati ga 500€.">', '<meta property="og:title" content="Zaradi od Claude u 2027 - ceo plan">', "og:title");
+  '<h1 class="h1">Zaradi od Claude u 2027. - <span class="em">ceo plan</span></h1>', "naslov mobilni");
+a = must(a, "<title>Besplatan trening uživo: sajt uz AI za 2 dana · Nauči Dizajn</title>", "<title>Zaradi od Claude u 2027. - ceo plan · Besplatan trening uživo · Nauči Dizajn</title>", "title");
+a = must(a, '<meta property="og:title" content="Napravi sajt uz AI za 2 dana. Naplati ga 500€.">', '<meta property="og:title" content="Zaradi od Claude u 2027. - ceo plan">', "og:title");
 // Nikolin Loom 05.12: podnaslov kao na B, novi naslovi sekcija pobeda i „nije za svakoga" (desktop + mobilni)
 a = must(a, "Na treningu uživo ti pokazujem kako uz AI praviš sajtove bez kodiranja i kako da nađeš prvog klijenta već ovog meseca.",
   'Gledaš kako ljudi zarađuju sa <span style="white-space:nowrap">AI-jem</span>, a ne znaš odakle da kreneš? Za 45 minuta ti pokazujem tačan put, od prvog sajta do prve uplate, sa samo 3 sata dnevno.', "A podnaslov");
@@ -118,8 +118,8 @@ let b = fs.readFileSync(srcB, "utf8").replace(/\r\n/g, "\n");
 b = b.replace(/(src|href)="images\//g, '$1="/lp/b/').replace(/'images\//g, "'/lp/b/").replace(/url\((['"]?)images\//g, "url($1/lp/b/");
 // tema webinara 13.12 (Danilo 03.12)
 b = must(b, 'Napravi sajt uz AI i <span style="color: #D7FF3C">nađi <span style="white-space: nowrap">prvog klijenta</span></span>, za 30 dana</h1>',
-  'Zaradi od Claude u 2027 - <span style="color: #D7FF3C">ceo plan</span></h1>', "B naslov");
-b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027 - ceo plan | Nauči dizajn</title>");
+  'Zaradi od Claude u 2027. - <span style="color: #D7FF3C">ceo plan</span></h1>', "B naslov");
+b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027. - ceo plan | Nauči dizajn</title>");
 // Nikolin Loom 05.12: logo na sredini, slika u hero-u najviše pola širine (na višim ekranima bila 70%),
 // bez „CEO Nauči dizajna" u „Ko te uči"
 b = must(b, '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">\n<img src="/lp/b/logo.png"',
