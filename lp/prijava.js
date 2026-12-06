@@ -173,14 +173,27 @@
     ines: "Ines", nives: "Nives", karmen: "Karmen", doris: "Doris", iris: "Iris", ingrid: "Ingrid",
     dolores: "Dolores", nikol: "Nikol", merjem: "Merjem"
   };
+  var VOK_DICT_CYR = { "петар": "Петре", "александар": "Александре" };
+  /* "" kad ime nije ime (mejl, korisničko ime, inicijal, ukrasna slova, mešano pismo, prezime na -ić):
+     u mejlu se tada piše samo „Zdravo," bez imena */
   function vokativ(raw) {
     if (!raw) return "";
-    var nm = String(raw).trim().split(/\s+/)[0];
+    var nm = String(raw).normalize ? String(raw).normalize("NFKC") : String(raw); // 𝙉𝙚𝙢𝙖𝙣𝙟𝙖, Ｓａ -> obična slova
+    nm = nm.trim().split(/\s+/)[0];
     if (!nm) return "";
-    nm = nm.charAt(0).toLocaleUpperCase("sr") + nm.slice(1).toLocaleLowerCase("sr");
+    var lat = /^[A-Za-zČĆŽŠĐčćžšđ]+(-[A-Za-zČĆŽŠĐčćžšđ]+)*$/.test(nm), cyr = /^[Ѐ-ӿ]+(-[Ѐ-ӿ]+)*$/.test(nm);
+    if ((!lat && !cyr) || nm.length < 3) return "";
+    nm = nm.split("-").map(function (p) { return p.charAt(0).toLocaleUpperCase("sr") + p.slice(1).toLocaleLowerCase("sr"); }).join("-");
     var key = nm.toLocaleLowerCase("sr");
+    if (/(ić|ic|ich|ић)$/.test(key)) return "";
+    if (cyr) {
+      if (VOK_DICT_CYR[key]) return VOK_DICT_CYR[key];
+      var lc = key.slice(-1);
+      if ("аеиоукгхј".indexOf(lc) !== -1) return nm;
+      return nm + "е"; // ćirilično е
+    }
     if (VOK_DICT[key]) return VOK_DICT[key];
-    var last = nm.slice(-1).toLowerCase();
+    var last = key.slice(-1);
     if ("aeiou".indexOf(last) !== -1 || "kgh".indexOf(last) !== -1 || last === "j") return nm;
     return nm + "e";
   }
