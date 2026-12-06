@@ -479,18 +479,28 @@ body{ background:var(--bg); font-family:var(--font-sans); color:var(--white); }
     'ines':'Ines','nives':'Nives','karmen':'Karmen','doris':'Doris','iris':'Iris','ingrid':'Ingrid',
     'dolores':'Dolores','nikol':'Nikol','merjem':'Merjem'
   };
+  var VOK_DICT_CYR = { "петар": "Петре", "александар": "Александре" };
+  /* isto kao lp/prijava.js (06.12.2026): "" kad ime nije ime (mejl, korisničko ime, inicijal,
+     mešano pismo, prezime na -ić) -> u mejlu samo „Zdravo," */
   function vokativ(raw){
-    if(!raw) return '';
-    var nm=String(raw).trim().split(/\s+/)[0];
-    if(!nm) return '';
-    nm=nm.charAt(0).toLocaleUpperCase('sr')+nm.slice(1).toLocaleLowerCase('sr');
-    var key=nm.toLocaleLowerCase('sr');
+    if(!raw) return "";
+    var nm = String(raw).normalize ? String(raw).normalize("NFKC") : String(raw);
+    nm = nm.trim().split(/\s+/)[0];
+    if(!nm) return "";
+    var lat = /^[A-Za-zČĆŽŠĐčćžšđ]+(-[A-Za-zČĆŽŠĐčćžšđ]+)*$/.test(nm), cyr = /^[Ѐ-ӿ]+(-[Ѐ-ӿ]+)*$/.test(nm);
+    if((!lat && !cyr) || nm.length < 3) return "";
+    nm = nm.split("-").map(function(p){ return p.charAt(0).toLocaleUpperCase("sr") + p.slice(1).toLocaleLowerCase("sr"); }).join("-");
+    var key = nm.toLocaleLowerCase("sr");
+    if(/(ić|ic|ich|ић)$/.test(key)) return "";
+    if(cyr){
+      if(VOK_DICT_CYR[key]) return VOK_DICT_CYR[key];
+      if("аеиоукгхј".indexOf(key.slice(-1)) !== -1) return nm;
+      return nm + "е";
+    }
     if(VOK_DICT[key]) return VOK_DICT[key];
-    var last=nm.slice(-1).toLowerCase();
-    if('aeiou'.indexOf(last)!==-1) return nm;
-    if('kgh'.indexOf(last)!==-1) return nm;
-    if(last==='j') return nm;
-    return nm+'e';
+    var last = key.slice(-1);
+    if("aeiou".indexOf(last) !== -1 || "kgh".indexOf(last) !== -1 || last === "j") return nm;
+    return nm + "e";
   }
   function vEmail(v){
     v=(v||"").trim();
