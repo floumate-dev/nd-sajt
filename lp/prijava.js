@@ -198,6 +198,40 @@
     return nm + "e";
   }
 
+  /* nadimak za obraćanje u mejlovima (Kit polje „nadimak"). SAMO imena sa spiska koji su odobrili
+     Nikola/Danilo 07.12.2026; ništa se ne pogađa. Ime koje nije na spisku -> "" (mejl tada koristi vokativ).
+     Ključ: malo, latinica, bez kvačica, đ -> dj (Dusan / Dušan / Душан -> dusan). */
+  var NADIMCI = {
+    aleksandar: "Aco", aleksa: "Aco", marko: "Mare", nikola: "Džoni", dragan: "Gagi", vladimir: "Vlado", vladan: "Vlado",
+    nenad: "Nešo", nebojsa: "Nešo", petar: "Pero", lazar: "Lazo", djordje: "Đole", ognjen: "Ogi", zoran: "Zoki", darko: "Dare",
+    vojislav: "Vojo", bojan: "Boki", dejan: "Deki", predrag: "Peđo", srdjan: "Srki", zarko: "Žare", bozidar: "Božo", dusan: "Dule",
+    antonio: "Toni", branislav: "Bane", branko: "Bane", stevan: "Stevo", tomislav: "Tomo", vasilije: "Vaso", milan: "Miki",
+    jovan: "Joco", filip: "Fićo", arsenije: "Arso", milivoje: "Mile", pavle: "Pajo", veljko: "Veljo", vukasin: "Vule",
+    srboljub: "Srbo", strahinja: "Strale", vujadin: "Vujo", nemanja: "Neco", danilo: "Dačo",
+    sladjana: "Slađo", natasa: "Nato", biljana: "Biljo", danijela: "Daco", daniela: "Daco", gordana: "Goco", ljiljana: "Ljiljo",
+    suzana: "Suzi", tatjana: "Tanja", teodora: "Tea", radmila: "Rado", snezana: "Snežo", zorica: "Zoko", magdalena: "Magi",
+    olivera: "Olja", viktorija: "Viki", marija: "Maki", aleksandra: "Aleks", jovana: "Joko", nikolina: "Nina"
+  };
+  var CYR_LAT = { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ђ": "đ", "е": "e", "ж": "ž", "з": "z", "и": "i", "ј": "j", "к": "k",
+    "л": "l", "љ": "lj", "м": "m", "н": "n", "њ": "nj", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "ћ": "ć", "у": "u", "ф": "f",
+    "х": "h", "ц": "c", "ч": "č", "џ": "dž", "ш": "š" };
+  function latUCyr(s) {
+    var out = s.toLowerCase().replace(/dž/g, "џ").replace(/lj/g, "љ").replace(/nj/g, "њ");
+    var m = {}; for (var c in CYR_LAT) if (CYR_LAT[c].length === 1) m[CYR_LAT[c]] = c;
+    out = out.split("").map(function (ch) { return m[ch] || ch; }).join("");
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+  function nadimak(raw) {
+    if (!vokativ(raw)) return ""; // isti uslov kao vokativ: mora da liči na pravo ime
+    var nm = String(raw).normalize ? String(raw).normalize("NFKC") : String(raw);
+    nm = nm.trim().split(/\s+/)[0].toLocaleLowerCase("sr");
+    var cyr = /^[Ѐ-ӿ]/.test(nm);
+    var key = nm.split("").map(function (ch) { return CYR_LAT[ch] || ch; }).join("")
+      .replace(/đ/g, "dj").replace(/[čć]/g, "c").replace(/š/g, "s").replace(/ž/g, "z");
+    var n = Object.prototype.hasOwnProperty.call(NADIMCI, key) ? NADIMCI[key] : "";
+    return n && cyr ? latUCyr(n) : n;
+  }
+
   function aeventError(body, status) {
     var msg = "";
     try { var j = JSON.parse(body); if (j && j.error) msg = String(j.error); } catch (e) { msg = body || ""; }
@@ -272,7 +306,7 @@
     try { sessionStorage.setItem("nd_signup", JSON.stringify({ email: email, name: name, ref: ref, ts: Date.now() })); } catch (_) {}
 
     var base = {
-      webinar: WEBINAR_ID, step: "prijava", name: name, first_name: sp.first, last_name: sp.last, vokativ: vokativ(sp.first),
+      webinar: WEBINAR_ID, step: "prijava", name: name, first_name: sp.first, last_name: sp.last, vokativ: vokativ(sp.first), nadimak: nadimak(sp.first),
       email: email, phone: phone, ref: ref, page_verzija: PAGE_VERZIJA,
       event_id: newEventId(), event_time: Math.floor(Date.now() / 1000), event_source_url: window.location.href,
       client_user_agent: navigator.userAgent, fbc: getFbc(), fbp: getFbp()
