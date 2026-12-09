@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { AB_LINKS, EXTERNAL_WILDCARDS, FROZEN, NIKOLA, NOT_FOUND, OLD_PREFIXES, SITE, WEBFLOW_REDIRECTS, frozenFile } from "./routing.mjs";
+import { AB_LINKS, EXTERNAL_WILDCARDS, EXTRA_REDIRECTS, FROZEN, NIKOLA, NOT_FOUND, OLD_PREFIXES, SITE, WEBFLOW_REDIRECTS, frozenFile } from "./routing.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OLD = JSON.parse(fs.readFileSync(path.join(root, "scripts/stare-adrese.json"), "utf8"));
@@ -18,6 +18,8 @@ fail("Nedostaje Nikolin fajl", Object.values(NIKOLA).filter((f) => !fs.existsSyn
 const prefixHit = (p) => OLD_PREFIXES.some((x) => p.startsWith(x));
 fail("Stranica koja ostaje je na listi za početnu", [...served].filter((p) => OLD.includes(p) || prefixHit(p)));
 fail("Stranica koja ostaje je izvor Webflow redirect-a", WEBFLOW_REDIRECTS.map(([s]) => s).filter((s) => served.has(s)));
+fail("Dodatni redirect ne vodi na stranicu koja postoji", EXTRA_REDIRECTS.map(([, d]) => d).filter((d) => !served.has(d)));
+fail("Stranica koja ostaje je izvor dodatnog redirect-a", EXTRA_REDIRECTS.map(([s]) => s).filter((s) => served.has(s)));
 fail("Stranica koja ostaje je A/B link", AB_LINKS.map(([s]) => s).filter((s) => served.has(s)));
 fail("Duplikati u stare-adrese.json", OLD.filter((p, i) => OLD.indexOf(p) !== i));
 fail("Isto i u stare-adrese.json i u Webflow redirect-ima", OLD.filter((p) => WEBFLOW_REDIRECTS.some(([s]) => s === p)));
@@ -33,6 +35,7 @@ const redirects = [
   ...EXTERNAL_WILDCARDS.map(([source, destination]) => ({ source, destination, permanent: false })),
   ...AB_LINKS.map(([source, destination]) => ({ source, destination, permanent: false })),
   ...WEBFLOW_REDIRECTS.map(([source, destination]) => ({ source, destination: finalDest(destination), statusCode: 301 })),
+  ...EXTRA_REDIRECTS.map(([source, destination]) => ({ source, destination, statusCode: 301 })),
   { source: "/home", destination: "/", statusCode: 301 },
   ...OLD.map((source) => ({ source, destination: "/", statusCode: 301 })),
   ...OLD_PREFIXES.map((p) => ({ source: `${p}:path*`, destination: "/", statusCode: 301 })),

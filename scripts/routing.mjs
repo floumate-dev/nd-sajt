@@ -58,6 +58,14 @@ export const NOT_FOUND = "/404";
 export const OLD_PREFIXES = [
   "/arsa/", "/blogs/", "/blog-tags/", "/testimonials/", "/rate-checkout/", "/mentorship-checkouts/", "/mentors-information/",
   "/web-career-works/", "/karijera-checkouts/", "/web-karijera-checkouts/", "/courses/", "/legal-page/", "/career/", "/blog/",
+  "/closed-courses/", // skriveni linkovi u futeru starih Webflow stranica (Danilo 09.12.2026)
+];
+
+/** Dodatni 301 (Danilo 09.12.2026): engleske forme žive bez /en, a dugmad su ranije vodila na /en/... */
+export const EXTRA_REDIRECTS = [
+  ["/en/web-project-b", "/web-project-b"],
+  ["/en/web-project", "/web-project"],
+  ["/en/web-project-thank-you", "/web-project-thank-you"],
 ];
 
 /** Postojeći Webflow 301 (stara → nova), tačno kako ih Webflow vraća; relativne putanje. */

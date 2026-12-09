@@ -420,6 +420,21 @@
       "statusCode": 301
     },
     {
+      "source": "/en/web-project-b",
+      "destination": "/web-project-b",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/web-project",
+      "destination": "/web-project",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/web-project-thank-you",
+      "destination": "/web-project-thank-you",
+      "statusCode": 301
+    },
+    {
       "source": "/home",
       "destination": "/",
       "statusCode": 301
@@ -1131,6 +1146,11 @@
     },
     {
       "source": "/blog/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/closed-courses/:path*",
       "destination": "/",
       "statusCode": 301
     }

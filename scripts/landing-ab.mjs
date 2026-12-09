@@ -123,6 +123,8 @@ b = b.replace(/(src|href)="images\//g, '$1="/lp/b/').replace(/'images\//g, "'/lp
 b = must(b, 'Napravi sajt uz AI i <span style="color: #D7FF3C">nađi <span style="white-space: nowrap">prvog klijenta</span></span>, za 30 dana</h1>',
   'Zaradi od Claude u 2027. - <span style="color: #D7FF3C">ceo plan</span></h1>', "B naslov");
 b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027. - ceo plan | Nauči dizajn</title>");
+// meta description isti kao na A (Danilo 09.12.2026)
+b = b.replace("</title>", "</title>\n<meta name=\"description\" content=\"Besplatan trening uživo sa Nikolom Tripkovićem, nedelja 13.12. u 19h na Zoomu. Kako da uz AI napraviš sajt za 2 dana i naplatiš ga 500€.\">");
 // Nikolin Loom 05.12: logo na sredini, slika u hero-u najviše pola širine (na višim ekranima bila 70%),
 // bez „CEO Nauči dizajna" u „Ko te uči"
 b = must(b, '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">\n<img src="/lp/b/logo.png"',

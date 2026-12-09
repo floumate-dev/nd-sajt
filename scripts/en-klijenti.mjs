@@ -11,8 +11,8 @@ const src = path.join(root, "nadji-dizajnera");
 const out = path.join(root, "en", "find-a-designer");
 fs.mkdirSync(out, { recursive: true });
 
-/** Kuda vode dugmad: engleska BESPLATNA forma (web-projekat-forma/en.cjs). Plaćena je /en/web-project. */
-const FORM_URL = "https://www.naucidizajn.com/en/web-project-b";
+/** Kuda vode dugmad: engleska BESPLATNA forma, živi na /web-project-b (bez /en). Plaćena je /web-project. */
+const FORM_URL = "https://www.naucidizajn.com/web-project-b";
 
 const apply = (text, pairs, name) => {
   for (const [from, to, count = 1] of pairs) {
