@@ -13,7 +13,7 @@
    ========================================================================= */
 (function () {
   // Grupa za webinar 13.12.2026 (Nikola 03.12).
-  var WHATSAPP_URL = "https://chat.whatsapp.com/JlmN1rSa4t70Yc4SwxXaFX?mode=gi_t";
+  var WHATSAPP_URL = "https://chat.whatsapp.com/C8r6tfqBstN938WQq7A7Rt?mode=gi_t";
   var REF_API = "https://nauci-dizajnu-referral.vercel.app/api/signup";
   // Referral link vodi na stranicu na kojoj se osoba prijavila (A ili B), ne na /t/ podelu.
   // Svaka TY stranica zadaje svoju preko data-webinar na <script src="/lp/ty.js">.
