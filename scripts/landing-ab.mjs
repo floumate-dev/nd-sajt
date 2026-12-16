@@ -21,10 +21,10 @@ function must(html, from, to, label) {
 /* ---------------- A ---------------- */
 let a = fs.readFileSync(srcA, "utf8").replace(/\r\n/g, "\n");
 a = a.replace(/(src|href)="assets\//g, '$1="/lp/a/').replace(/url\((['"]?)assets\//g, "url($1/lp/a/");
-// datum: 6.12. -> 13.12. (zip je pravljen za 6.12.)
-a = a.replace(/(^|[^\d.])6\.12\./g, "$113.12.");
-a = must(a, "Date.UTC(2026, 11, 6, 18, 0, 0)", "Date.UTC(2026, 11, 13, 18, 0, 0)", "odbrojavanje");
-a = a.replace("Sunday 6.12.2026", "Sunday 13.12.2026");
+// datum: 6.12. -> 20.12. (zip je pravljen za 6.12.; webinar pomeren sa 13.12 na 20.12, Nikola 13.12)
+a = a.replace(/(^|[^\d.])6\.12\./g, "$120.12.");
+a = must(a, "Date.UTC(2026, 11, 6, 18, 0, 0)", "Date.UTC(2026, 11, 20, 18, 0, 0)", "odbrojavanje");
+a = a.replace("Sunday 6.12.2026", "Sunday 20.12.2026");
 // tajmer: sekunde + osvežavanje svake sekunde (inače izgleda kao da stoji)
 {
   const re = /(<div style="display:flex;flex-direction:column;gap:(\d+)px"><span class="h1" style="font-size:(\d+)px;line-height:1;color:#DBFF00"><span data-cd="m">00<\/span><\/span><span class="note">min<\/span><\/div>)/g;
@@ -43,7 +43,7 @@ a = a.replace("Sunday 6.12.2026", "Sunday 13.12.2026");
   a = must(a, "</head>", "<style>[data-cd]{font-variant-numeric:tabular-nums}@media (max-width:959px){.vM [data-cd-aria]{gap:8px!important}.vM [data-cd-aria] .h1{font-size:46px!important}}</style>\n</head>", "tajmer stil");
 }
 // desktop verzija ima datum rečima: "nedelja, 6. decembar"
-a = a.replace(/(^|[^\d])6\. (decemb)/gi, "$113. $2");
+a = a.replace(/(^|[^\d])6\. (decemb)/gi, "$120. $2");
 // tema webinara 13.12 (Danilo 03.12): naslov, title, og:title
 a = must(a, '<h1 class="h1" style="font-size:76px">Napravi sajt uz<br>AI za 2 dana.<br>Naplati ga <span class="em">500€.</span></h1>',
   '<h1 class="h1" style="font-size:76px">Zaradi od Claude<br>u 2027. - <span class="em">ceo plan</span></h1>', "naslov desktop");
@@ -124,7 +124,7 @@ b = must(b, 'Napravi sajt uz AI i <span style="color: #D7FF3C">nađi <span style
   'Zaradi od Claude u 2027. - <span style="color: #D7FF3C">ceo plan</span></h1>', "B naslov");
 b = b.replace(/<title>[^<]*<\/title>/,"<title>Zaradi od Claude u 2027. - ceo plan | Nauči dizajn</title>");
 // meta description isti kao na A (Danilo 09.12.2026)
-b = b.replace("</title>", "</title>\n<meta name=\"description\" content=\"Besplatan trening uživo sa Nikolom Tripkovićem, nedelja 13.12. u 19h na Zoomu. Kako da uz AI napraviš sajt za 2 dana i naplatiš ga 500€.\">");
+b = b.replace("</title>", "</title>\n<meta name=\"description\" content=\"Besplatan trening uživo sa Nikolom Tripkovićem, nedelja 20.12. u 19h na Zoomu. Kako da uz AI napraviš sajt za 2 dana i naplatiš ga 500€.\">");
 // Nikolin Loom 05.12: logo na sredini, slika u hero-u najviše pola širine (na višim ekranima bila 70%),
 // bez „CEO Nauči dizajna" u „Ko te uči"
 b = must(b, '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">\n<img src="/lp/b/logo.png"',
