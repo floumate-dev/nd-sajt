@@ -1,13 +1,45 @@
 /* ============ /nadji-dizajnera page ============ */
 
-/* hero */
+/* hero fan of 5 designs */
 .nd-hero { padding-bottom: clamp(80px, 9vw, 140px); }
-/* color themes for mini designs (guarantee cards) */
+.fan { position: relative; height: clamp(260px, 30vw, 420px); max-width: 1000px; margin: clamp(56px, 7vw, 90px) auto 0; }
+.fan-card { position: absolute; left: 50%; bottom: 0; width: clamp(180px, 22vw, 300px); aspect-ratio: 4/5; margin-left: calc(clamp(180px, 22vw, 300px) / -2);
+  background: var(--bela); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); transform-origin: 50% 120%; display: flex; flex-direction: column; text-align: left; }
+.f1 { transform: translateX(-118%) rotate(-12deg); }
+.f2 { transform: translateX(-60%) rotate(-6deg); }
+.f3 { transform: translateY(-28px); z-index: 3; outline: 3px solid var(--fluo); outline-offset: 4px; }
+.f4 { transform: translateX(60%) rotate(6deg); z-index: 2; }
+.f5 { transform: translateX(118%) rotate(12deg); z-index: 1; }
+.f2 { z-index: 2; } .f1 { z-index: 1; }
+.fc-badge { position: absolute; top: 10px; right: 10px; z-index: 2; background: var(--fluo); color: var(--m400); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+.fc-nav { display: flex; align-items: center; gap: 6px; padding: 10px 12px; font-size: 11px; color: var(--m400); }
+.fc-nav b { margin-right: auto; font-size: 12px; }
+.fc-nav i { width: 16px; height: 3px; border-radius: 2px; background: currentColor; opacity: .35; }
+.fc-nav.dark { background: #111210; color: #f2efe6; }
+.fc-hero { padding: 14px 12px 12px; display: grid; gap: 10px; }
+.fc-hero h6 { margin: 0; font-size: clamp(17px, 1.9vw, 26px); line-height: 1; letter-spacing: -.03em; font-weight: 600; }
+.fc-btn { justify-self: start; font-size: 10px; font-weight: 600; padding: 5px 10px; border-radius: 5px; background: var(--m400); color: var(--bela); }
 .t-light { background: #eef3f6; color: #1d2a33; }
 .t-dark { background: #111210; color: #f2efe6; }
+.t-dark .fc-btn { background: var(--fluo); color: var(--m400); }
 .t-warm { background: #f4e7d3; color: #4a3220; }
+.t-warm .fc-btn { background: #8a5a2b; }
 .t-rose { background: #f6e4e6; color: #4b2530; }
 .t-fluo { background: var(--fluo); color: var(--m400); }
+.fc-img { flex: 1; margin: 0 12px 12px; border-radius: 10px; }
+.fc-img.a { background: linear-gradient(135deg, #b9d6ea, #7689B2); }
+.fc-img.b { background: linear-gradient(160deg, #AD9A78, #3D403C 60%, #111); }
+.fc-img.c { background: radial-gradient(60% 60% at 40% 40%, #e6b980, #8a5a2b); }
+.fc-img.d { background: linear-gradient(135deg, #e9c3c9, #9C73A2); }
+.fc-img.e { background: linear-gradient(135deg, #313330, #111); }
+@media (max-width: 700px) {
+  .fan { height: 250px; }
+  .fan-card { width: 150px; margin-left: -75px; }
+  .f1 { transform: translateX(-95%) rotate(-12deg); }
+  .f2 { transform: translateX(-50%) rotate(-6deg); }
+  .f4 { transform: translateX(50%) rotate(6deg); }
+  .f5 { transform: translateX(95%) rotate(12deg); }
+}
 
 /* steps: 4 columns */
 .nd-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -64,7 +96,11 @@
 .nd-box.dark-box { background: var(--m400); color: var(--bela); }
 .nd-box.dark-box p { color: var(--body-dark) !important; }
 
-/* (gallery: see "radovi" below) */
+/* gallery placeholders */
+.nd-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .nd-gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .nd-gallery { grid-template-columns: 1fr; } }
+.g-ph { aspect-ratio: 16/11; border-radius: 18px; border: 1px dashed var(--line-dark); background: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 12px, transparent 12px 24px); display: grid; place-items: center; color: var(--m100); font-size: 14px; }
 
 .b-track span { white-space: nowrap; }
 
@@ -132,86 +168,5 @@
 
 .b-note { margin-top: 18px; font-size: 13px; color: var(--m100) !important; }
 
-/* FAQ follows the beige "za koga" section */
+/* designers section hidden: FAQ follows the beige guarantee */
 #pitanja { padding-top: clamp(24px, 3vw, 48px); }
-
-/* ============ hero: VSL slot + facts ============ */
-.nd-vsl { max-width: 880px; margin: clamp(40px, 5vw, 56px) auto 0; border-radius: 16px; background: var(--m300);
-  border: 1px solid rgba(219,255,0,.22); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
-.nd-vsl::after { display: none; }
-.nd-vsl.has-video iframe, .nd-vsl.has-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
-.nd-hero .cta-row { margin-top: clamp(32px, 4vw, 44px); }
-.nd-facts { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 0; margin-top: 14px; font-size: 14px; color: var(--body-dark); }
-.nd-facts li { display: inline-flex; align-items: center; }
-.nd-facts li + li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--fluo); margin: 0 14px; }
-@media (max-width: 640px) {
-  .nd-facts { flex-direction: column; align-items: flex-start; gap: 8px; width: max-content; max-width: 100%; margin-inline: auto; }
-  .nd-facts li::before, .nd-facts li + li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--fluo); margin: 0 10px 0 0; }
-}
-
-/* ============ radovi naših dizajnera ============ */
-.nd-work { padding-top: clamp(40px, 6vw, 96px); }
-.nd-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-@media (max-width: 700px) { .nd-gallery { grid-template-columns: 1fr; } }
-.g-card { display: block; background: var(--m300); border-radius: var(--r-xl); overflow: hidden; color: inherit; text-decoration: none; transition: transform .35s var(--ease); }
-.g-card:hover { transform: translateY(-4px); }
-.g-shot { aspect-ratio: 16/10; overflow: hidden; background: var(--m200); }
-.g-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .6s var(--ease); }
-.g-card:hover .g-shot img { transform: scale(1.03); }
-.g-body { padding: 24px 28px 28px; }
-.g-body h3 { font-size: clamp(22px, 2vw, 28px); color: var(--bela); }
-.g-body p { margin-top: 6px; }
-.g-link { display: inline-flex; gap: 6px; margin-top: 16px; color: var(--fluo); font-size: 15px; font-weight: 500; }
-.g-link .arr { transition: transform .25s var(--ease); }
-.g-card:hover .g-link .arr { transform: translateX(4px); }
-.nd-center { text-align: center; margin-top: clamp(40px, 5vw, 64px); }
-
-/* ============ ko stoji iza ovoga ============ */
-.nd-about { grid-template-columns: 1.15fr .85fr; }
-@media (max-width: 960px) { .nd-about { grid-template-columns: 1fr; } }
-.nd-about .guar-tag { background: var(--m300); }
-.nd-about h2 { margin-top: 20px; }
-.nd-about p { margin-top: 20px; }
-.nd-stats { grid-template-columns: 1fr; margin-top: 0; }
-
-/* izbor od 3 rešenja */
-.gx-row { grid-template-columns: repeat(3, 1fr); max-width: 360px; margin-inline: auto; }
-.nd-five i { width: 32px; }
-
-/* ============ hero: stage (traka, luk, snopovi) ============ */
-.nd-topbar { position: relative; z-index: 60; background: var(--fluo); color: var(--m400); text-align: center; padding: 11px var(--gutter); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.35; }
-.nd-hero { padding-top: 130px; }
-.nd-hero .wrap { position: relative; }
-.nd-hero h1, .nd-hero .lead, .nd-free, .nd-stage, .nd-hero .cta-row { position: relative; z-index: 1; }
-.nd-free { margin-top: 10px; font-size: clamp(18px, 1.5vw, 21px); font-weight: 600; color: var(--bela) !important; }
-
-.nd-stage { position: relative; margin-top: clamp(44px, 5vw, 64px); }
-.nd-stage .nd-vsl { margin-top: 0; box-shadow: 0 0 90px rgba(219,255,0,.10), 0 30px 60px rgba(0,0,0,.5); }
-
-.nd-wide { min-width: min(440px, 100%); justify-content: center; }
-.nd-proof { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 15px; color: var(--body-dark); }
-.nd-proof img { height: 30px; width: auto; }
-.nd-proof b { color: var(--bela); font-weight: 600; }
-.nd-hero .nd-facts { margin-top: 12px; }
-@media (max-width: 640px) {
-  .nd-topbar { font-size: 11px; padding: 9px 16px; }
-  .nd-hero { padding-top: 120px; }
-  .nd-wide { width: 100%; }
-  .nd-proof { font-size: 14px; }
-}
-.nd-hero .cta-row { display: flex; flex-direction: column; align-items: center; }
-.nd-proof span { text-align: left; }
-
-/* ============ hero: svetlo koje kruži oko okvira videa ============ */
-@property --nd-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.nd-stage { max-width: 880px; margin-inline: auto; }
-.lb::before { content: ""; position: absolute; z-index: -2; inset: -25% -18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(219,255,0,.28), transparent); filter: blur(40px); pointer-events: none; }
-.lb .nd-vsl { margin: 0; border: 1px solid rgba(219,255,0,.18); box-shadow: 0 0 120px rgba(219,255,0,.14), 0 40px 80px rgba(0,0,0,.6); }
-.lb-ring { position: absolute; z-index: 3; inset: -3px; border-radius: 19px; padding: 3px; pointer-events: none;
-  background: conic-gradient(from var(--nd-a), transparent 0deg, transparent 200deg, rgba(219,255,0,.25) 260deg, var(--fluo) 330deg, #fff 345deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: ndspin 5s linear infinite; }
-.lb-bloom { z-index: -1; inset: -14px; padding: 16px; filter: blur(26px); }
-@keyframes ndspin { to { --nd-a: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .lb-ring { animation: none; --nd-a: 120deg; } }

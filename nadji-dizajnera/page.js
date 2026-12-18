@@ -4,12 +4,8 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
   /* nav */
-  const nav = $("#nav"), topbar = $("#topbar");
-  const onScroll = () => {
-    nav.classList.toggle("scrolled", window.scrollY > 20);
-    nav.style.top = Math.max(0, (topbar ? topbar.offsetHeight : 0) - window.scrollY) + "px";
-  };
-  window.addEventListener("resize", onScroll);
+  const nav = $("#nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* FAQ */
@@ -87,16 +83,16 @@
   };
   splitNode(h1);
   gsap.timeline({ defaults: { ease: "power4.out" } })
-    .from(".split-word > span", { y: 40, opacity: 0, duration: 1, stagger: 0.06 })
-    .from(".hero [data-fade]:not(.pill)", { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, "-=0.7");
+    .from(".hero .pill", { y: 20, opacity: 0, duration: 0.8 })
+    .from(".split-word > span", { y: 40, opacity: 0, duration: 1, stagger: 0.06 }, "-=0.5")
+    .from(".hero [data-fade]:not(.pill)", { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, "-=0.7")
+    .from(".fan-card", { y: 160, opacity: 0, rotate: 0, duration: 1.1, stagger: 0.08 }, "-=0.6");
 
   /* reveals */
   $$("[data-reveal]").forEach((el) => gsap.from(el, { y: 48, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
   const groups = new Map();
   $$("[data-stagger]").forEach((el) => { const p = el.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(el); });
-  // CSS transition na transform (hover) kvari GSAP: posle refresh-a kartice ostanu 60px niže. Gasimo je dok traje ulaz.
-  groups.forEach((els, p) => { els.forEach((e) => { e.style.transition = "none"; });
-    gsap.from(els, { y: 60, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out", clearProps: "transform,transition", scrollTrigger: { trigger: p, start: "top 85%" } }); });
+  groups.forEach((els, p) => gsap.from(els, { y: 60, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: p, start: "top 85%" } }));
   gsap.from("[data-cmp]", { y: 24, opacity: 0, duration: 0.6, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".cmp", start: "top 75%" } });
 
   /* budget grows with scroll */
