@@ -4,8 +4,12 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
   /* nav */
-  const nav = $("#nav");
-  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
+  const nav = $("#nav"), topbar = $("#topbar");
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", window.scrollY > 20);
+    nav.style.top = Math.max(0, (topbar ? topbar.offsetHeight : 0) - window.scrollY) + "px";
+  };
+  window.addEventListener("resize", onScroll);
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* FAQ */
@@ -83,10 +87,8 @@
   };
   splitNode(h1);
   gsap.timeline({ defaults: { ease: "power4.out" } })
-    .from(".hero .pill", { y: 20, opacity: 0, duration: 0.8 })
-    .from(".split-word > span", { y: 40, opacity: 0, duration: 1, stagger: 0.06 }, "-=0.5")
-    .from(".hero [data-fade]:not(.pill)", { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, "-=0.7")
-    .from(".fan-card", { y: 160, opacity: 0, rotate: 0, duration: 1.1, stagger: 0.08 }, "-=0.6");
+    .from(".split-word > span", { y: 40, opacity: 0, duration: 1, stagger: 0.06 })
+    .from(".hero [data-fade]:not(.pill)", { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, "-=0.7");
 
   /* reveals */
   $$("[data-reveal]").forEach((el) => gsap.from(el, { y: 48, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
