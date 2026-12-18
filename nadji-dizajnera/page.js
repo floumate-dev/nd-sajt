@@ -94,7 +94,9 @@
   $$("[data-reveal]").forEach((el) => gsap.from(el, { y: 48, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
   const groups = new Map();
   $$("[data-stagger]").forEach((el) => { const p = el.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(el); });
-  groups.forEach((els, p) => gsap.from(els, { y: 60, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: p, start: "top 85%" } }));
+  // CSS transition na transform (hover) kvari GSAP: posle refresh-a kartice ostanu 60px niže. Gasimo je dok traje ulaz.
+  groups.forEach((els, p) => { els.forEach((e) => { e.style.transition = "none"; });
+    gsap.from(els, { y: 60, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out", clearProps: "transform,transition", scrollTrigger: { trigger: p, start: "top 85%" } }); });
   gsap.from("[data-cmp]", { y: 24, opacity: 0, duration: 0.6, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".cmp", start: "top 75%" } });
 
   /* budget grows with scroll */
